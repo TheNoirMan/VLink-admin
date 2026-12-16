@@ -1,0 +1,28 @@
+{
+  "@@locale": "en",
+  "appTitle": "VLink",
+  "adminTitle": "VLink Admin",
+  "tagline": "Roadside help & vehicle service",
+  "loading": "Loading…",
+  "retry": "Retry",
+  "signInWithGoogle": "Continue with Google",
+  "signOut": "Sign out",
+  "mapPreview": "Map preview",
+  "envLabel": "Environment: {env}",
+  "@envLabel": {
+    "placeholders": {
+      "env": {
+        "type": "String"
+      }
+    }
+  },
+  "offlineBanner": "You are offline. Some actions are unavailable.",
+  "errJobAlreadyTaken": "Another mechanic just accepted this request.",
+  "errActiveJobExists": "You already have an active job in progress.",
+  "errUnpaidFee": "Please clear your pending cancellation fee first.",
+  "errTooManyCancellations": "Too many recent cancellations. Please try again later.",
+  "errServiceUnavailable": "This service is currently unavailable.",
+  "errUnauthorized": "Please sign in again to continue.",
+  "errNetwork": "Network error. Please check your connection.",
+  "errUnknown": "Something went wrong. Please try again."
+}

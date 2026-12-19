@@ -25,6 +25,12 @@ class VLinkLocalizationsEn extends VLinkLocalizations {
   String get retry => 'Retry';
 
   @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get saveAndContinue => 'Save & continue';
+
+  @override
   String get signInWithGoogle => 'Continue with Google';
 
   @override
@@ -42,26 +48,293 @@ class VLinkLocalizationsEn extends VLinkLocalizations {
   String get offlineBanner => 'You are offline. Some actions are unavailable.';
 
   @override
-  String get errJobAlreadyTaken =>
-      'Another mechanic just accepted this request.';
+  String get languageLabel => 'Language';
 
   @override
-  String get errActiveJobExists =>
-      'You already have an active job in progress.';
+  String get languageEnglish => 'English';
 
   @override
-  String get errUnpaidFee =>
-      'Please clear your pending cancellation fee first.';
+  String get languageTamil => 'தமிழ்';
+
+  @override
+  String get welcomeHeadline =>
+      'Fast roadside assistance, wherever you break down';
+
+  @override
+  String get welcomeSubhead =>
+      'Verified nearby mechanics, transparent pricing, and live in-app tracking.';
+
+  @override
+  String get welcomePermLocationTitle => 'Location access';
+
+  @override
+  String get welcomePermLocationBody =>
+      'Used only to centre the map on your breakdown spot and match nearby mechanics.';
+
+  @override
+  String get welcomePermNotifTitle => 'Job & quote updates';
+
+  @override
+  String get welcomePermNotifBody =>
+      'Instant alerts when a mechanic accepts, arrives, or sends a repair quote.';
+
+  @override
+  String get welcomeGetStarted => 'Get started';
+
+  @override
+  String get signInTitle => 'Sign in to VLink';
+
+  @override
+  String get signInSubtitle =>
+      'Use your Google account for quick, passwordless access.';
+
+  @override
+  String get signInCancelled =>
+      'Sign-in was cancelled. Tap below to try again.';
+
+  @override
+  String get signInMissingConfig =>
+      'App backend configuration is missing. Launch with --dart-define keys.';
+
+  @override
+  String get signInUseBrowserFallback => 'Signing in with browser…';
+
+  @override
+  String get completeProfileTitle => 'Complete your profile';
+
+  @override
+  String get completeProfileSubtitle =>
+      'Mechanics call this number after accepting your request.';
+
+  @override
+  String get fullNameLabel => 'Full name';
+
+  @override
+  String get fullNameHint => 'Enter your name';
+
+  @override
+  String get fullNameRequired => 'Please enter your full name.';
+
+  @override
+  String get phoneLabel => 'Mobile number';
+
+  @override
+  String get phoneHint => '10-digit Indian mobile number';
+
+  @override
+  String get phoneInvalid => 'Enter a valid 10-digit mobile number.';
+
+  @override
+  String get emailLabel => 'Google account';
+
+  @override
+  String get accountBlockedTitle => 'Account suspended';
+
+  @override
+  String get accountBlockedBody =>
+      'Your VLink account is currently blocked. Please contact support for assistance.';
+
+  @override
+  String get adminMobileNoticeTitle => 'Use VLink Admin Web';
+
+  @override
+  String get adminMobileNoticeBody =>
+      'Admin accounts manage operations from the VLink Admin web panel.';
+
+  @override
+  String get navHome => 'Home';
+
+  @override
+  String get navHistory => 'History';
+
+  @override
+  String get navProfile => 'Profile';
+
+  @override
+  String get customerHomeTitle => 'Request roadside help';
+
+  @override
+  String get customerHomeReady =>
+      'Signed in as customer. Vehicle & request flow arrives in M2.';
+
+  @override
+  String customerActiveJobFound(String jobId, String status) {
+    return 'Active job #$jobId ($status)';
+  }
+
+  @override
+  String customerOpenFeeWarning(String amount) {
+    return 'You have an open cancellation fee of $amount.';
+  }
+
+  @override
+  String get mechanicPendingTitle => 'Verification in progress';
+
+  @override
+  String get mechanicPendingBody =>
+      'We are reviewing your mechanic documents. You will be notified once approved.';
+
+  @override
+  String get mechanicRejectedBody =>
+      'Your mechanic application was not approved. Please contact VLink support.';
+
+  @override
+  String get mechanicSuspendedBody =>
+      'Your mechanic account is temporarily suspended.';
+
+  @override
+  String get mechanicHomeTitle => 'Mechanic console';
+
+  @override
+  String get mechanicHomeReady =>
+      'Approved mechanic shell ready. Rate card & online mode arrive in M3.';
+
+  @override
+  String get refreshStatus => 'Refresh status';
+
+  @override
+  String get errNotAuthenticated => 'Please sign in again.';
+
+  @override
+  String get errCustomersOnlyOrBlocked =>
+      'This action isn\'t available for your account.';
+
+  @override
+  String get errBadLocation =>
+      'We couldn\'t read your location. Move the pin and try again.';
+
+  @override
+  String get errVehicleNotFound => 'Please choose one of your vehicles.';
+
+  @override
+  String get errServiceUnavailable =>
+      'This service isn\'t available right now.';
+
+  @override
+  String get errUnpaidCancellationFee =>
+      'You have an unpaid cancellation fee. Please pay it to request help.';
 
   @override
   String get errTooManyCancellations =>
-      'Too many recent cancellations. Please try again later.';
+      'You\'ve cancelled several requests today. Please try again later.';
 
   @override
-  String get errServiceUnavailable => 'This service is currently unavailable.';
+  String get errActiveJobExists => 'You already have an active request.';
 
   @override
-  String get errUnauthorized => 'Please sign in again to continue.';
+  String get errNotApprovedMechanic =>
+      'Your mechanic account isn\'t approved yet.';
+
+  @override
+  String get errMechanicOffline => 'Go online to accept requests.';
+
+  @override
+  String get errLocationStale =>
+      'We couldn\'t get a fresh location. Check that GPS is on and try again.';
+
+  @override
+  String get errDuesLimitReached =>
+      'You owe VLink more than the allowed amount. Clear your dues to receive new requests.';
+
+  @override
+  String get errNoValidOffer => 'This request is no longer available.';
+
+  @override
+  String get errJobAlreadyTaken => 'Another mechanic got this job.';
+
+  @override
+  String get errAlreadyOnJob => 'Finish your current job first.';
+
+  @override
+  String get errRateCardMissing => 'Add your price for this service in Rates.';
+
+  @override
+  String get errCannotConfirm => 'This request can\'t be confirmed anymore.';
+
+  @override
+  String get errConfirmWindowActiveOrInvalid =>
+      'Please wait for the customer to confirm.';
+
+  @override
+  String get errInvalidState =>
+      'This step isn\'t available right now. Pull to refresh.';
+
+  @override
+  String get errNotAtPickup =>
+      'You\'re not close enough to the customer\'s location yet.';
+
+  @override
+  String get errInvalidItems =>
+      'Check the items: each needs a description and a price.';
+
+  @override
+  String get errPendingItems =>
+      'Waiting for the customer to decide on the extra items.';
+
+  @override
+  String get errNothingToBill =>
+      'Add at least one approved item before completing.';
+
+  @override
+  String get errCannotCancelNow =>
+      'This job can\'t be cancelled now. Please contact support.';
+
+  @override
+  String get errNotYourJob => 'This job isn\'t yours.';
+
+  @override
+  String get errJobNotFound => 'We couldn\'t find this job.';
+
+  @override
+  String get errNotAwaitingPayment => 'This job isn\'t waiting for payment.';
+
+  @override
+  String get errAlreadyDeclared => 'You\'ve already confirmed this payment.';
+
+  @override
+  String get errDeclarationWindowClosed =>
+      'The time to confirm this payment has passed.';
+
+  @override
+  String get errJobNotReviewable => 'You can review a job after it is paid.';
+
+  @override
+  String get errAlreadyReviewed => 'You\'ve already reviewed this job.';
+
+  @override
+  String get errAlreadyHasRole => 'This account is already set up.';
+
+  @override
+  String get errAccountHasCustomerJobs =>
+      'This account has customer history, so it can\'t become a mechanic account.';
+
+  @override
+  String get errPriceRequired => 'Enter a price.';
+
+  @override
+  String get errPriceBandNotConfigured =>
+      'This service doesn\'t have a price range yet.';
+
+  @override
+  String errPriceOutOfBand(String range) {
+    return 'Price must be inside the allowed range$range.';
+  }
+
+  @override
+  String get errAdminOnly => 'You don\'t have permission to do this.';
+
+  @override
+  String get errMechanicNotFound => 'Mechanic not found.';
+
+  @override
+  String get errNothingToPay =>
+      'There is nothing to pay out for this mechanic.';
+
+  @override
+  String get errReferenceRequired => 'Enter the payment reference.';
+
+  @override
+  String get errNoteRequired => 'Please add a note.';
 
   @override
   String get errNetwork => 'Network error. Please check your connection.';

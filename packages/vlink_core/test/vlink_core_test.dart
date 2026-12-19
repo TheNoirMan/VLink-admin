@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:vlink_core/vlink_core.dart';
 
 void main() {
@@ -32,10 +33,39 @@ void main() {
     });
   });
 
-  group('AppError', () {
-    test('maps known backend codes and preserves unknown ones', () {
-      final known = AppError.fromException(Exception('not postgrest'));
-      expect(known.code, 'unknown');
+  group('VLinkValidators', () {
+    test('normalizes and validates Indian 10-digit mobile numbers', () {
+      expect(VLinkValidators.normalizeIndianPhone('+91 98765-43210'), '9876543210');
+      expect(VLinkValidators.isValidIndianPhone('9876543210'), isTrue);
+      expect(VLinkValidators.isValidIndianPhone('+91 9876543210'), isTrue);
+      expect(VLinkValidators.isValidIndianPhone('1234567890'), isFalse);
+      expect(VLinkValidators.isValidIndianPhone('98765'), isFalse);
+      expect(VLinkValidators.isValidName('Kavin'), isTrue);
+      expect(VLinkValidators.isValidName('A'), isFalse);
+    });
+  });
+
+  group('AppError & Profile', () {
+    test('maps Appendix A backend error codes including price_out_of_band range', () {
+      final taken = AppError.fromException(
+        const PostgrestException(message: 'job_already_taken'),
+      );
+      expect(taken.code, 'job_already_taken');
+      expect(taken.isKnownBackendCode, isTrue);
+
+      final outOfBand = AppError.fromException(
+        const PostgrestException(message: 'price_out_of_band (allowed 100 to 400)'),
+      );
+      expect(outOfBand.code, 'price_out_of_band');
+      expect(outOfBand.extra, ' (allowed 100 to 400)');
+    });
+
+    test('Profile completeness requires name and 10-digit phone', () {
+      const incomplete = Profile(id: 'u1', role: UserRole.customer, fullName: 'Ravi');
+      expect(incomplete.isComplete, isFalse);
+
+      final complete = incomplete.copyWith(phone: '9876543210');
+      expect(complete.isComplete, isTrue);
     });
   });
 }

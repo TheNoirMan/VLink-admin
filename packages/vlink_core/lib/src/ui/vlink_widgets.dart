@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:vlink_core/l10n/generated/app_localizations.dart';
 import 'package:vlink_core/src/theme/vlink_theme.dart';
 import 'package:vlink_core/src/utils/formatters.dart';
 
@@ -55,29 +56,91 @@ class SecondaryButton extends StatelessWidget {
     required this.label,
     required this.onPressed,
     this.icon,
+    this.isLoading = false,
   });
 
   final String label;
   final VoidCallback? onPressed;
   final IconData? icon;
+  final bool isLoading;
 
   @override
   Widget build(BuildContext context) {
     return SizedBox(
       width: double.infinity,
       child: OutlinedButton(
-        onPressed: onPressed,
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            if (icon != null) ...[
-              Icon(icon, size: 20),
-              const SizedBox(width: 8),
-            ],
-            Flexible(child: Text(label)),
-          ],
+        onPressed: isLoading ? null : onPressed,
+        child: isLoading
+            ? SizedBox(
+                height: 20,
+                width: 20,
+                child: CircularProgressIndicator(
+                  strokeWidth: 2,
+                  color: context.vlinkColors.brandDeep,
+                ),
+              )
+            : Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (icon != null) ...[
+                    Icon(icon, size: 20),
+                    const SizedBox(width: 8),
+                  ],
+                  Flexible(child: Text(label)),
+                ],
+              ),
+      ),
+    );
+  }
+}
+
+/// High-emphasis destructive action button with accessible contrast.
+class DangerButton extends StatelessWidget {
+  const DangerButton({
+    super.key,
+    required this.label,
+    required this.onPressed,
+    this.isLoading = false,
+    this.icon,
+  });
+
+  final String label;
+  final VoidCallback? onPressed;
+  final bool isLoading;
+  final IconData? icon;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.vlinkColors;
+    return SizedBox(
+      width: double.infinity,
+      child: FilledButton(
+        style: FilledButton.styleFrom(
+          backgroundColor: c.error,
+          foregroundColor: Colors.white,
         ),
+        onPressed: isLoading ? null : onPressed,
+        child: isLoading
+            ? const SizedBox(
+                height: 20,
+                width: 20,
+                child: CircularProgressIndicator(
+                  strokeWidth: 2,
+                  color: Colors.white,
+                ),
+              )
+            : Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (icon != null) ...[
+                    Icon(icon, size: 20),
+                    const SizedBox(width: 8),
+                  ],
+                  Flexible(child: Text(label)),
+                ],
+              ),
       ),
     );
   }
@@ -112,9 +175,11 @@ class StatusChip extends StatelessWidget {
         children: [
           Icon(icon, size: 16, color: fg),
           const SizedBox(width: 6),
-          Text(
-            label,
-            style: Theme.of(context).textTheme.labelLarge?.copyWith(color: fg),
+          Flexible(
+            child: Text(
+              label,
+              style: Theme.of(context).textTheme.labelLarge?.copyWith(color: fg),
+            ),
           ),
         ],
       ),
@@ -136,4 +201,274 @@ class PriceText extends StatelessWidget {
       style: style ?? Theme.of(context).textTheme.titleMedium,
     );
   }
+}
+
+/// Reusable padded container card adhering to Aqua Splash border styling.
+class InfoCard extends StatelessWidget {
+  const InfoCard({
+    super.key,
+    required this.child,
+    this.padding = const EdgeInsets.all(16),
+    this.color,
+  });
+
+  final Widget child;
+  final EdgeInsetsGeometry padding;
+  final Color? color;
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      color: color,
+      margin: EdgeInsets.zero,
+      child: Padding(padding: padding, child: child),
+    );
+  }
+}
+
+/// Circular avatar that gracefully falls back to initials when no photo URL exists.
+class AvatarWithFallback extends StatelessWidget {
+  const AvatarWithFallback({
+    super.key,
+    this.imageUrl,
+    this.name,
+    this.radius = 24,
+  });
+
+  final String? imageUrl;
+  final String? name;
+  final double radius;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.vlinkColors;
+    final trimmed = name?.trim() ?? '';
+    final initial = trimmed.isNotEmpty ? trimmed[0].toUpperCase() : 'V';
+    final hasUrl = imageUrl != null && imageUrl!.trim().isNotEmpty;
+
+    return CircleAvatar(
+      radius: radius,
+      backgroundColor: c.brand,
+      foregroundImage: hasUrl ? NetworkImage(imageUrl!) : null,
+      child: Text(
+        initial,
+        style: TextStyle(
+          color: c.brandInk,
+          fontWeight: FontWeight.w700,
+          fontSize: radius * 0.75,
+        ),
+      ),
+    );
+  }
+}
+
+/// Offline connectivity banner anchored cleanly above page content.
+class OfflineBanner extends StatelessWidget {
+  const OfflineBanner({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = VLinkLocalizations.of(context);
+    final c = context.vlinkColors;
+    return Material(
+      color: c.warning,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        child: Row(
+          children: [
+            const Icon(Icons.wifi_off, color: Colors.white, size: 18),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Text(
+                l10n.offlineBanner,
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                  color: Colors.white,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Standardized labeled text field with minimum 48 dp touch target.
+class LabeledTextField extends StatelessWidget {
+  const LabeledTextField({
+    super.key,
+    required this.label,
+    required this.controller,
+    this.hintText,
+    this.validator,
+    this.keyboardType,
+    this.textInputAction,
+    this.prefixText,
+    this.maxLength,
+    this.readOnly = false,
+  });
+
+  final String label;
+  final TextEditingController controller;
+  final String? hintText;
+  final String? Function(String?)? validator;
+  final TextInputType? keyboardType;
+  final TextInputAction? textInputAction;
+  final String? prefixText;
+  final int? maxLength;
+  final bool readOnly;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(label, style: Theme.of(context).textTheme.labelLarge),
+        const SizedBox(height: 6),
+        TextFormField(
+          controller: controller,
+          validator: validator,
+          keyboardType: keyboardType,
+          textInputAction: textInputAction,
+          maxLength: maxLength,
+          readOnly: readOnly,
+          decoration: InputDecoration(
+            hintText: hintText,
+            prefixText: prefixText,
+            counterText: '',
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// Centered error view with an icon, localized message, and retry button.
+class ErrorState extends StatelessWidget {
+  const ErrorState({
+    super.key,
+    required this.message,
+    this.onRetry,
+  });
+
+  final String message;
+  final VoidCallback? onRetry;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = VLinkLocalizations.of(context);
+    final c = context.vlinkColors;
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(Icons.error_outline, size: 48, color: c.error),
+            const SizedBox(height: 12),
+            Text(
+              message,
+              textAlign: TextAlign.center,
+              style: Theme.of(context).textTheme.bodyLarge,
+            ),
+            if (onRetry != null) ...[
+              const SizedBox(height: 16),
+              SecondaryButton(
+                label: l10n.retry,
+                icon: Icons.refresh,
+                onPressed: onRetry,
+              ),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Centered empty view for lists with no entries yet.
+class EmptyState extends StatelessWidget {
+  const EmptyState({
+    super.key,
+    required this.icon,
+    required this.title,
+    this.subtitle,
+    this.action,
+  });
+
+  final IconData icon;
+  final String title;
+  final String? subtitle;
+  final Widget? action;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.vlinkColors;
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(icon, size: 48, color: c.brandDeep),
+            const SizedBox(height: 12),
+            Text(
+              title,
+              textAlign: TextAlign.center,
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
+            if (subtitle != null) ...[
+              const SizedBox(height: 6),
+              Text(
+                subtitle!,
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.bodyMedium,
+              ),
+            ],
+            if (action != null) ...[
+              const SizedBox(height: 16),
+              action!,
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Shows an accessible confirmation dialog and returns `true` if confirmed.
+Future<bool> showConfirmDialog(
+  BuildContext context, {
+  required String title,
+  required String message,
+  required String confirmLabel,
+  bool destructive = false,
+}) async {
+  final l10n = VLinkLocalizations.of(context);
+  final c = context.vlinkColors;
+  final result = await showDialog<bool>(
+    context: context,
+    builder: (ctx) => AlertDialog(
+      title: Text(title),
+      content: Text(message),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(ctx).pop(false),
+          child: Text(l10n.cancel),
+        ),
+        FilledButton(
+          style: destructive
+              ? FilledButton.styleFrom(
+                  backgroundColor: c.error,
+                  foregroundColor: Colors.white,
+                )
+              : null,
+          onPressed: () => Navigator.of(ctx).pop(true),
+          child: Text(confirmLabel),
+        ),
+      ],
+    ),
+  );
+  return result ?? false;
 }

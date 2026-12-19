@@ -4,6 +4,14 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
+// Apply Google Services when google-services.json matches the flavor being built.
+if (file("src/dev/google-services.json").exists() ||
+    (file("src/prod/google-services.json").exists() &&
+        gradle.startParameter.taskNames.any { it.contains("Prod", ignoreCase = true) })
+) {
+    apply(plugin = "com.google.gms.google-services")
+}
+
 android {
     namespace = "com.vlink.app.vlink_mobile"
     compileSdk = 37
@@ -16,7 +24,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.vlink.app"
+        applicationId = "com.vlink.app.vlink"
         minSdk = maxOf(flutter.minSdkVersion, 21)
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode

@@ -193,6 +193,181 @@ class VLinkLocalizationsEn extends VLinkLocalizations {
   String get refreshStatus => 'Refresh status';
 
   @override
+  String get vehiclesTitle => 'My vehicles';
+
+  @override
+  String get manageVehicles => 'Manage vehicles';
+
+  @override
+  String get addVehicle => 'Add vehicle';
+
+  @override
+  String get editVehicle => 'Edit vehicle';
+
+  @override
+  String get deleteVehicle => 'Delete vehicle';
+
+  @override
+  String get deleteVehicleConfirm => 'Remove this vehicle from your account?';
+
+  @override
+  String get vehicleTypeLabel => 'Vehicle type';
+
+  @override
+  String get vehicleBike => 'Two-wheeler';
+
+  @override
+  String get vehicleCar => 'Four-wheeler';
+
+  @override
+  String get makeLabel => 'Brand / Make';
+
+  @override
+  String get makeHint => 'e.g. Honda, Hyundai';
+
+  @override
+  String get modelLabel => 'Model';
+
+  @override
+  String get modelHint => 'e.g. Activa, i20';
+
+  @override
+  String get regNumberLabel => 'Registration number';
+
+  @override
+  String get regNumberHint => 'e.g. TN09AB1234';
+
+  @override
+  String get noVehiclesTitle => 'No vehicles added yet';
+
+  @override
+  String get noVehiclesSubtitle =>
+      'Add your bike or car so mechanics bring the right tools.';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get delete => 'Delete';
+
+  @override
+  String get getHelpNow => 'Get help now';
+
+  @override
+  String get recenterMap => 'Recentre map';
+
+  @override
+  String get locationDisabledBanner =>
+      'Location off. Drag the map pin or search an address.';
+
+  @override
+  String get requestHelpTitle => 'Request roadside help';
+
+  @override
+  String stepCounter(int current, int total) {
+    return 'Step $current of $total';
+  }
+
+  @override
+  String get stepChooseVehicle => 'Choose vehicle';
+
+  @override
+  String get stepChooseService => 'Choose service';
+
+  @override
+  String get stepConfirmPin => 'Confirm breakdown pin';
+
+  @override
+  String get stepReviewSend => 'Review & send';
+
+  @override
+  String get nextStep => 'Next';
+
+  @override
+  String get backStep => 'Back';
+
+  @override
+  String usuallyRange(String min, String max) {
+    return 'Usually $min – $max';
+  }
+
+  @override
+  String get quoteAfterInspection => 'Quote after inspection';
+
+  @override
+  String get searchAddressHint => 'Search street or landmark…';
+
+  @override
+  String get selectedAddressLabel => 'Pickup location';
+
+  @override
+  String get fetchingAddress => 'Finding address…';
+
+  @override
+  String get landmarkNoteLabel => 'Landmark / issue note (optional)';
+
+  @override
+  String get landmarkNoteHint => 'e.g. Parked near Toll Plaza, rear flat tyre';
+
+  @override
+  String get addIssuePhoto => 'Add issue photo (optional)';
+
+  @override
+  String get photoAttached => 'Photo attached';
+
+  @override
+  String get removePhoto => 'Remove photo';
+
+  @override
+  String get photoTooLargeError =>
+      'Image could not be compressed under 500 KB. Try another photo.';
+
+  @override
+  String cancelFeeNotice(String amount) {
+    return 'Cancelling after the mechanic arrives costs about $amount (based on distance). Cancelling before arrival is free.';
+  }
+
+  @override
+  String get sendRequest => 'Send request';
+
+  @override
+  String get searchingTitle => 'Finding a mechanic nearby';
+
+  @override
+  String get searchingSubtitle => 'Notifying online mechanics near your pin…';
+
+  @override
+  String timeLeftLabel(String mmSs) {
+    return 'Expires in $mmSs';
+  }
+
+  @override
+  String get cancelRequest => 'Cancel request (free)';
+
+  @override
+  String get confirmCancelSearchTitle => 'Cancel help request?';
+
+  @override
+  String get confirmCancelSearchBody =>
+      'Cancelling while searching is completely free.';
+
+  @override
+  String get confirmCancelAction => 'Yes, cancel';
+
+  @override
+  String get noMechanicAvailable => 'No mechanic available right now';
+
+  @override
+  String get noMechanicAvailableHint =>
+      'All nearby mechanics may be busy. You can try sending the request again.';
+
+  @override
+  String get tryAgain => 'Try again';
+
+  @override
+  String get payFeeNow => 'Pay pending fee';
+
+  @override
   String get errNotAuthenticated => 'Please sign in again.';
 
   @override

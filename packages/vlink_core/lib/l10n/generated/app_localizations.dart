@@ -422,6 +422,330 @@ abstract class VLinkLocalizations {
   /// **'Refresh status'**
   String get refreshStatus;
 
+  /// No description provided for @vehiclesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My vehicles'**
+  String get vehiclesTitle;
+
+  /// No description provided for @manageVehicles.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage vehicles'**
+  String get manageVehicles;
+
+  /// No description provided for @addVehicle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add vehicle'**
+  String get addVehicle;
+
+  /// No description provided for @editVehicle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit vehicle'**
+  String get editVehicle;
+
+  /// No description provided for @deleteVehicle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete vehicle'**
+  String get deleteVehicle;
+
+  /// No description provided for @deleteVehicleConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this vehicle from your account?'**
+  String get deleteVehicleConfirm;
+
+  /// No description provided for @vehicleTypeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle type'**
+  String get vehicleTypeLabel;
+
+  /// No description provided for @vehicleBike.
+  ///
+  /// In en, this message translates to:
+  /// **'Two-wheeler'**
+  String get vehicleBike;
+
+  /// No description provided for @vehicleCar.
+  ///
+  /// In en, this message translates to:
+  /// **'Four-wheeler'**
+  String get vehicleCar;
+
+  /// No description provided for @makeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Brand / Make'**
+  String get makeLabel;
+
+  /// No description provided for @makeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Honda, Hyundai'**
+  String get makeHint;
+
+  /// No description provided for @modelLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Model'**
+  String get modelLabel;
+
+  /// No description provided for @modelHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Activa, i20'**
+  String get modelHint;
+
+  /// No description provided for @regNumberLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Registration number'**
+  String get regNumberLabel;
+
+  /// No description provided for @regNumberHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. TN09AB1234'**
+  String get regNumberHint;
+
+  /// No description provided for @noVehiclesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No vehicles added yet'**
+  String get noVehiclesTitle;
+
+  /// No description provided for @noVehiclesSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your bike or car so mechanics bring the right tools.'**
+  String get noVehiclesSubtitle;
+
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+
+  /// No description provided for @delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get delete;
+
+  /// No description provided for @getHelpNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Get help now'**
+  String get getHelpNow;
+
+  /// No description provided for @recenterMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Recentre map'**
+  String get recenterMap;
+
+  /// No description provided for @locationDisabledBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Location off. Drag the map pin or search an address.'**
+  String get locationDisabledBanner;
+
+  /// No description provided for @requestHelpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Request roadside help'**
+  String get requestHelpTitle;
+
+  /// No description provided for @stepCounter.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {current} of {total}'**
+  String stepCounter(int current, int total);
+
+  /// No description provided for @stepChooseVehicle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose vehicle'**
+  String get stepChooseVehicle;
+
+  /// No description provided for @stepChooseService.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose service'**
+  String get stepChooseService;
+
+  /// No description provided for @stepConfirmPin.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm breakdown pin'**
+  String get stepConfirmPin;
+
+  /// No description provided for @stepReviewSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Review & send'**
+  String get stepReviewSend;
+
+  /// No description provided for @nextStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get nextStep;
+
+  /// No description provided for @backStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get backStep;
+
+  /// No description provided for @usuallyRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Usually {min} – {max}'**
+  String usuallyRange(String min, String max);
+
+  /// No description provided for @quoteAfterInspection.
+  ///
+  /// In en, this message translates to:
+  /// **'Quote after inspection'**
+  String get quoteAfterInspection;
+
+  /// No description provided for @searchAddressHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search street or landmark…'**
+  String get searchAddressHint;
+
+  /// No description provided for @selectedAddressLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup location'**
+  String get selectedAddressLabel;
+
+  /// No description provided for @fetchingAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Finding address…'**
+  String get fetchingAddress;
+
+  /// No description provided for @landmarkNoteLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Landmark / issue note (optional)'**
+  String get landmarkNoteLabel;
+
+  /// No description provided for @landmarkNoteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Parked near Toll Plaza, rear flat tyre'**
+  String get landmarkNoteHint;
+
+  /// No description provided for @addIssuePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Add issue photo (optional)'**
+  String get addIssuePhoto;
+
+  /// No description provided for @photoAttached.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo attached'**
+  String get photoAttached;
+
+  /// No description provided for @removePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove photo'**
+  String get removePhoto;
+
+  /// No description provided for @photoTooLargeError.
+  ///
+  /// In en, this message translates to:
+  /// **'Image could not be compressed under 500 KB. Try another photo.'**
+  String get photoTooLargeError;
+
+  /// No description provided for @cancelFeeNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelling after the mechanic arrives costs about {amount} (based on distance). Cancelling before arrival is free.'**
+  String cancelFeeNotice(String amount);
+
+  /// No description provided for @sendRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Send request'**
+  String get sendRequest;
+
+  /// No description provided for @searchingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Finding a mechanic nearby'**
+  String get searchingTitle;
+
+  /// No description provided for @searchingSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifying online mechanics near your pin…'**
+  String get searchingSubtitle;
+
+  /// No description provided for @timeLeftLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Expires in {mmSs}'**
+  String timeLeftLabel(String mmSs);
+
+  /// No description provided for @cancelRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel request (free)'**
+  String get cancelRequest;
+
+  /// No description provided for @confirmCancelSearchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel help request?'**
+  String get confirmCancelSearchTitle;
+
+  /// No description provided for @confirmCancelSearchBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelling while searching is completely free.'**
+  String get confirmCancelSearchBody;
+
+  /// No description provided for @confirmCancelAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, cancel'**
+  String get confirmCancelAction;
+
+  /// No description provided for @noMechanicAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No mechanic available right now'**
+  String get noMechanicAvailable;
+
+  /// No description provided for @noMechanicAvailableHint.
+  ///
+  /// In en, this message translates to:
+  /// **'All nearby mechanics may be busy. You can try sending the request again.'**
+  String get noMechanicAvailableHint;
+
+  /// No description provided for @tryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get tryAgain;
+
+  /// No description provided for @payFeeNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay pending fee'**
+  String get payFeeNow;
+
   /// No description provided for @errNotAuthenticated.
   ///
   /// In en, this message translates to:

@@ -1,11 +1,17 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart';
 import 'package:vlink_core/vlink_core.dart';
 import 'package:vlink_mobile/core/auth/session_controller.dart';
+import 'package:vlink_mobile/core/location/location_service.dart';
+import 'package:vlink_mobile/core/router/app_router.dart';
 import 'package:vlink_mobile/core/supabase/supabase_provider.dart';
 import 'package:vlink_mobile/main.dart' show localeProvider;
 
-/// Customer shell (M1 placeholder structure expanded in M2/M4/M6/M8).
+/// C4 Customer Home map shell + History + Profile tabs.
 class CustomerShell extends ConsumerStatefulWidget {
   const CustomerShell({super.key});
 
@@ -15,6 +21,38 @@ class CustomerShell extends ConsumerStatefulWidget {
 
 class _CustomerShellState extends ConsumerState<CustomerShell> {
   int _tabIndex = 0;
+  GeoPoint _userCenter = LocationService.defaultFallbackChennai;
+  bool _hasLocationPermission = true;
+  final ViewportController _viewportController = ViewportController();
+
+  @override
+  void initState() {
+    super.initState();
+    Future.microtask(_locateUser);
+  }
+
+  @override
+  void dispose() {
+    _viewportController.dispose();
+    super.dispose();
+  }
+
+  Future<void> _locateUser() async {
+    final res = await ref.read(locationServiceProvider).getCurrentOrFallback();
+    if (!mounted) return;
+    setState(() {
+      _userCenter = res.point;
+      _hasLocationPermission = res.hasPermission;
+    });
+    _viewportController.moveTo(
+      CameraViewportState(
+        center: Point(
+          coordinates: Position(res.point.lng, res.point.lat),
+        ),
+        zoom: 14.5,
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -45,101 +83,11 @@ class _CustomerShellState extends ConsumerState<CustomerShell> {
         children: [
           if (isOffline) const OfflineBanner(),
           Expanded(
-            child: Padding(
-              padding: const EdgeInsets.all(20),
-              child: switch (_tabIndex) {
-                0 => Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    if (session.openFees.isNotEmpty) ...[
-                      InfoCard(
-                        color: colors.warning.withAlpha(24),
-                        child: Row(
-                          children: [
-                            Icon(Icons.warning_amber, color: colors.warning),
-                            const SizedBox(width: 10),
-                            Expanded(
-                              child: Text(
-                                l10n.customerOpenFeeWarning(
-                                  VLinkFormatters.inr(
-                                    session.openFees.first.amount,
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      const SizedBox(height: 12),
-                    ],
-                    if (session.activeJob != null) ...[
-                      InfoCard(
-                        color: colors.brand.withAlpha(65),
-                        child: StatusChip(
-                          label: l10n.customerActiveJobFound(
-                            session.activeJob!.id.substring(0, 8),
-                            session.activeJob!.status.wireValue,
-                          ),
-                          icon: Icons.directions_car_outlined,
-                        ),
-                      ),
-                      const SizedBox(height: 12),
-                    ],
-                    Text(
-                      l10n.customerHomeTitle,
-                      style: Theme.of(context).textTheme.titleLarge,
-                    ),
-                    const SizedBox(height: 8),
-                    Text(
-                      l10n.customerHomeReady,
-                      style: Theme.of(context).textTheme.bodyMedium,
-                    ),
-                  ],
-                ),
-                1 => EmptyState(
-                  icon: Icons.history,
-                  title: l10n.navHistory,
-                ),
-                _ => Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    InfoCard(
-                      child: Row(
-                        children: [
-                          AvatarWithFallback(
-                            imageUrl: session.profile?.avatarUrl,
-                            name: session.profile?.fullName,
-                          ),
-                          const SizedBox(width: 12),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  session.profile?.fullName ?? '',
-                                  style: Theme.of(
-                                    context,
-                                  ).textTheme.titleMedium,
-                                ),
-                                Text(session.profile?.phone ?? ''),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    const Spacer(),
-                    SecondaryButton(
-                      label: l10n.signOut,
-                      icon: Icons.logout,
-                      onPressed: () => ref
-                          .read(sessionControllerProvider.notifier)
-                          .signOut(),
-                    ),
-                  ],
-                ),
-              },
-            ),
+            child: switch (_tabIndex) {
+              0 => _buildHomeTab(l10n, colors, session, isOffline),
+              1 => EmptyState(icon: Icons.history, title: l10n.navHistory),
+              _ => _buildProfileTab(l10n, session),
+            },
           ),
         ],
       ),
@@ -161,6 +109,189 @@ class _CustomerShellState extends ConsumerState<CustomerShell> {
             icon: const Icon(Icons.person_outline),
             selectedIcon: const Icon(Icons.person),
             label: l10n.navProfile,
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildHomeTab(
+    VLinkLocalizations l10n,
+    VLinkColors colors,
+    VLinkSessionState session,
+    bool isOffline,
+  ) {
+    return Stack(
+      children: [
+        if (EnvConfig.hasMapboxToken)
+          MapWidget(
+            styleUri: EnvConfig.mapboxStyleUrl,
+            viewport: CameraViewportState(
+              center: Point(
+                coordinates: Position(_userCenter.lng, _userCenter.lat),
+              ),
+              zoom: 14.5,
+            ),
+            viewportController: _viewportController,
+          )
+        else
+          Container(
+            color: colors.brandTint,
+            alignment: Alignment.center,
+            child: Icon(
+              Icons.map_outlined,
+              size: 72,
+              color: colors.brandDeep.withAlpha(110),
+            ),
+          ),
+        Positioned(
+          top: 12,
+          left: 16,
+          right: 16,
+          child: Column(
+            children: [
+              if (!_hasLocationPermission)
+                InfoCard(
+                  color: colors.warning.withAlpha(30),
+                  child: Row(
+                    children: [
+                      Icon(Icons.location_off, color: colors.warning),
+                      const SizedBox(width: 8),
+                      Expanded(child: Text(l10n.locationDisabledBanner)),
+                    ],
+                  ),
+                ),
+              if (session.openFees.isNotEmpty) ...[
+                const SizedBox(height: 8),
+                InfoCard(
+                  color: colors.warning.withAlpha(32),
+                  child: Row(
+                    children: [
+                      Icon(Icons.warning_amber, color: colors.warning),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Text(
+                          l10n.customerOpenFeeWarning(
+                            VLinkFormatters.inr(session.openFees.first.amount),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+              if (session.activeJob != null) ...[
+                const SizedBox(height: 8),
+                InfoCard(
+                  color: colors.brand.withAlpha(90),
+                  child: InkWell(
+                    onTap: () {
+                      final job = session.activeJob!;
+                      if (job.status == JobStatus.requested) {
+                        context.push('/customer/searching/${job.id}');
+                      }
+                    },
+                    child: StatusChip(
+                      label: l10n.customerActiveJobFound(
+                        session.activeJob!.id.substring(0, 8),
+                        session.activeJob!.status.wireValue,
+                      ),
+                      icon: Icons.directions_car_outlined,
+                    ),
+                  ),
+                ),
+              ],
+            ],
+          ),
+        ),
+        Positioned(
+          right: 16,
+          bottom: 112,
+          child: FloatingActionButton.small(
+            heroTag: 'recenter_home',
+            backgroundColor: Colors.white,
+            foregroundColor: colors.brandDeep,
+            tooltip: l10n.recenterMap,
+            onPressed: _locateUser,
+            child: const Icon(Icons.my_location),
+          ),
+        ),
+        Positioned(
+          left: 16,
+          right: 16,
+          bottom: 16,
+          child: InfoCard(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  l10n.customerHomeTitle,
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
+                const SizedBox(height: 10),
+                PrimaryButton(
+                  label: l10n.getHelpNow,
+                  icon: Icons.sos,
+                  onPressed: isOffline
+                      ? null
+                      : () => context.push(
+                          AppRoutes.requestFlow,
+                          extra: _userCenter,
+                        ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildProfileTab(
+    VLinkLocalizations l10n,
+    VLinkSessionState session,
+  ) {
+    return Padding(
+      padding: const EdgeInsets.all(20),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          InfoCard(
+            child: Row(
+              children: [
+                AvatarWithFallback(
+                  imageUrl: session.profile?.avatarUrl,
+                  name: session.profile?.fullName,
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        session.profile?.fullName ?? '',
+                        style: Theme.of(context).textTheme.titleMedium,
+                      ),
+                      Text(session.profile?.phone ?? ''),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 16),
+          SecondaryButton(
+            label: l10n.manageVehicles,
+            icon: Icons.directions_car_outlined,
+            onPressed: () => context.push(AppRoutes.vehicles),
+          ),
+          const Spacer(),
+          SecondaryButton(
+            label: l10n.signOut,
+            icon: Icons.logout,
+            onPressed: () =>
+                ref.read(sessionControllerProvider.notifier).signOut(),
           ),
         ],
       ),

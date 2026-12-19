@@ -1,13 +1,17 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:vlink_core/vlink_core.dart';
 import 'package:vlink_mobile/core/auth/session_controller.dart';
 import 'package:vlink_mobile/features/auth/presentation/sign_in_screen.dart';
 import 'package:vlink_mobile/features/auth/presentation/status_screens.dart';
 import 'package:vlink_mobile/features/auth/presentation/welcome_screen.dart';
 import 'package:vlink_mobile/features/customer_home/presentation/customer_shell.dart';
+import 'package:vlink_mobile/features/customer_request/presentation/request_flow_screen.dart';
+import 'package:vlink_mobile/features/customer_request/presentation/searching_screen.dart';
 import 'package:vlink_mobile/features/mechanic_home/presentation/mechanic_shell.dart';
 import 'package:vlink_mobile/features/profile/presentation/complete_profile_screen.dart';
+import 'package:vlink_mobile/features/vehicles/presentation/vehicles_screen.dart';
 
 class AppRoutes {
   const AppRoutes._();
@@ -20,6 +24,8 @@ class AppRoutes {
   static const adminNotice = '/admin-notice';
   static const error = '/session-error';
   static const customer = '/customer';
+  static const vehicles = '/customer/vehicles';
+  static const requestFlow = '/customer/request';
   static const mechanicPending = '/mechanic/pending';
   static const mechanic = '/mechanic';
 }
@@ -43,6 +49,19 @@ final mobileRouterProvider = Provider<GoRouter>((ref) {
     refreshListenable: notifier,
     redirect: (context, state) {
       final session = ref.read(sessionControllerProvider);
+      final loc = state.matchedLocation;
+
+      if (session.phase == AuthPhase.customer) {
+        final active = session.activeJob;
+        if (active != null &&
+            active.status == JobStatus.requested &&
+            !loc.startsWith('/customer/searching/')) {
+          return '/customer/searching/${active.id}';
+        }
+        if (loc.startsWith('/customer')) return null;
+        return AppRoutes.customer;
+      }
+
       final target = switch (session.phase) {
         AuthPhase.initializing => AppRoutes.splash,
         AuthPhase.welcome => AppRoutes.welcome,
@@ -56,7 +75,6 @@ final mobileRouterProvider = Provider<GoRouter>((ref) {
         AuthPhase.error => AppRoutes.error,
       };
 
-      final loc = state.matchedLocation;
       if (loc == target) return null;
       return target;
     },
@@ -92,6 +110,24 @@ final mobileRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRoutes.customer,
         builder: (_, _) => const CustomerShell(),
+      ),
+      GoRoute(
+        path: AppRoutes.vehicles,
+        builder: (_, _) => const VehiclesScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.requestFlow,
+        builder: (_, state) => RequestFlowScreen(
+          initialPoint: state.extra is GeoPoint
+              ? state.extra! as GeoPoint
+              : null,
+        ),
+      ),
+      GoRoute(
+        path: '/customer/searching/:jobId',
+        builder: (_, state) => SearchingScreen(
+          jobId: state.pathParameters['jobId']!,
+        ),
       ),
       GoRoute(
         path: AppRoutes.mechanicPending,

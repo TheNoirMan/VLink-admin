@@ -193,6 +193,184 @@ class VLinkLocalizationsTa extends VLinkLocalizations {
   String get refreshStatus => 'நிலையைப் புதுப்பிக்கவும்';
 
   @override
+  String get vehiclesTitle => 'என் வாகனங்கள்';
+
+  @override
+  String get manageVehicles => 'வாகனங்களை நிர்வகிக்கவும்';
+
+  @override
+  String get addVehicle => 'வாகனம் சேர்க்கவும்';
+
+  @override
+  String get editVehicle => 'வாகனத்தைத் திருத்தவும்';
+
+  @override
+  String get deleteVehicle => 'வாகனத்தை நீக்கவும்';
+
+  @override
+  String get deleteVehicleConfirm =>
+      'இந்த வாகனத்தை உங்கள் கணக்கிலிருந்து நீக்கவா?';
+
+  @override
+  String get vehicleTypeLabel => 'வாகன வகை';
+
+  @override
+  String get vehicleBike => 'இருசக்கர வாகனம்';
+
+  @override
+  String get vehicleCar => 'நான்கு சக்கர வாகனம்';
+
+  @override
+  String get makeLabel => 'நிறுவனம்';
+
+  @override
+  String get makeHint => 'எ.கா. Honda, Hyundai';
+
+  @override
+  String get modelLabel => 'மாடல்';
+
+  @override
+  String get modelHint => 'எ.கா. Activa, i20';
+
+  @override
+  String get regNumberLabel => 'பதிவு எண்';
+
+  @override
+  String get regNumberHint => 'எ.கா. TN09AB1234';
+
+  @override
+  String get noVehiclesTitle => 'வாகனங்கள் இன்னும் சேர்க்கப்படவில்லை';
+
+  @override
+  String get noVehiclesSubtitle =>
+      'மெக்கானிக் சரியான கருவிகளுடன் வர உங்கள் வாகனத்தைச் சேர்க்கவும்.';
+
+  @override
+  String get save => 'சேமி';
+
+  @override
+  String get delete => 'நீக்கு';
+
+  @override
+  String get getHelpNow => 'உடனே உதவி பெறவும்';
+
+  @override
+  String get recenterMap => 'வரைபடத்தை மையப்படுத்தவும்';
+
+  @override
+  String get locationDisabledBanner =>
+      'இருப்பிடம் முடக்கப்பட்டுள்ளது. பின் இடத்தை நகர்த்தவும் அல்லது முகவரியைத் தேடவும்.';
+
+  @override
+  String get requestHelpTitle => 'சாலையோர உதவி கோரவும்';
+
+  @override
+  String stepCounter(int current, int total) {
+    return 'படி $current / $total';
+  }
+
+  @override
+  String get stepChooseVehicle => 'வாகனத்தைத் தேர்ந்தெடுக்கவும்';
+
+  @override
+  String get stepChooseService => 'சேவையைத் தேர்ந்தெடுக்கவும்';
+
+  @override
+  String get stepConfirmPin => 'இடத்தை உறுதிப்படுத்தவும்';
+
+  @override
+  String get stepReviewSend => 'சரிபார்த்து அனுப்பவும்';
+
+  @override
+  String get nextStep => 'அடுத்து';
+
+  @override
+  String get backStep => 'பின்செல்';
+
+  @override
+  String usuallyRange(String min, String max) {
+    return 'பொதுவாக $min – $max';
+  }
+
+  @override
+  String get quoteAfterInspection => 'பரிசோதனைக்குப் பிறகு மதிப்பீடு';
+
+  @override
+  String get searchAddressHint => 'தெரு அல்லது அடையாளத்தைத் தேடவும்…';
+
+  @override
+  String get selectedAddressLabel => 'உதவி இடம்';
+
+  @override
+  String get fetchingAddress => 'முகவரியைக் கண்டறிகிறது…';
+
+  @override
+  String get landmarkNoteLabel => 'அடையாளம் / பழுது குறிப்பு (விருப்பம்)';
+
+  @override
+  String get landmarkNoteHint =>
+      'எ.கா. டோல் பிளாசா அருகில், பின்புற டயர் பஞ்சர்';
+
+  @override
+  String get addIssuePhoto => 'புகைப்படம் சேர்க்கவும் (விருப்பம்)';
+
+  @override
+  String get photoAttached => 'புகைப்படம் இணைக்கப்பட்டது';
+
+  @override
+  String get removePhoto => 'புகைப்படத்தை நீக்கு';
+
+  @override
+  String get photoTooLargeError =>
+      'படத்தை 500 KB-க்குள் சுருக்க முடியவில்லை. வேறு படத்தை முயற்சிக்கவும்.';
+
+  @override
+  String cancelFeeNotice(String amount) {
+    return 'மெக்கானிக் வந்த பிறகு ரத்து செய்தால் தூரத்தைப் பொறுத்து சுமார் $amount கட்டணம் வசூலிக்கப்படும். வருவதற்கு முன் ரத்து இலவசம்.';
+  }
+
+  @override
+  String get sendRequest => 'கோரிக்கையை அனுப்பவும்';
+
+  @override
+  String get searchingTitle => 'அருகிலுள்ள மெக்கானிக்கைத் தேடுகிறது';
+
+  @override
+  String get searchingSubtitle =>
+      'உங்கள் இடத்திற்கு அருகிலுள்ள மெக்கானிக்குகளுக்குத் தகவல் அனுப்பப்படுகிறது…';
+
+  @override
+  String timeLeftLabel(String mmSs) {
+    return 'முடியும் நேரம்: $mmSs';
+  }
+
+  @override
+  String get cancelRequest => 'கோரிக்கையை ரத்து செய் (இலவசம்)';
+
+  @override
+  String get confirmCancelSearchTitle => 'உதவி கோரிக்கையை ரத்து செய்யவா?';
+
+  @override
+  String get confirmCancelSearchBody =>
+      'தேடும் போது ரத்து செய்வது முற்றிலும் இலவசம்.';
+
+  @override
+  String get confirmCancelAction => 'ஆம், ரத்து செய்';
+
+  @override
+  String get noMechanicAvailable => 'தற்போது மெக்கானிக் கிடைக்கவில்லை';
+
+  @override
+  String get noMechanicAvailableHint =>
+      'அருகிலுள்ள அனைத்து மெக்கானிக்குகளும் பணியில் இருக்கலாம். மீண்டும் முயற்சிக்கலாம்.';
+
+  @override
+  String get tryAgain => 'மீண்டும் முயற்சிக்கவும்';
+
+  @override
+  String get payFeeNow => 'நிலுவைக் கட்டணத்தைச் செலுத்தவும்';
+
+  @override
   String get errNotAuthenticated => 'மீண்டும் உள்நுழையவும்.';
 
   @override

@@ -35,7 +35,10 @@ void main() {
 
   group('VLinkValidators', () {
     test('normalizes and validates Indian 10-digit mobile numbers', () {
-      expect(VLinkValidators.normalizeIndianPhone('+91 98765-43210'), '9876543210');
+      expect(
+        VLinkValidators.normalizeIndianPhone('+91 98765-43210'),
+        '9876543210',
+      );
       expect(VLinkValidators.isValidIndianPhone('9876543210'), isTrue);
       expect(VLinkValidators.isValidIndianPhone('+91 9876543210'), isTrue);
       expect(VLinkValidators.isValidIndianPhone('1234567890'), isFalse);
@@ -46,7 +49,7 @@ void main() {
   });
 
   group('AppError & Profile', () {
-    test('maps Appendix A backend error codes including price_out_of_band range', () {
+    test('maps Appendix A backend error codes including price_out_of_band', () {
       final taken = AppError.fromException(
         const PostgrestException(message: 'job_already_taken'),
       );
@@ -54,18 +57,75 @@ void main() {
       expect(taken.isKnownBackendCode, isTrue);
 
       final outOfBand = AppError.fromException(
-        const PostgrestException(message: 'price_out_of_band (allowed 100 to 400)'),
+        const PostgrestException(
+          message: 'price_out_of_band (allowed 100 to 400)',
+        ),
       );
       expect(outOfBand.code, 'price_out_of_band');
       expect(outOfBand.extra, ' (allowed 100 to 400)');
     });
 
     test('Profile completeness requires name and 10-digit phone', () {
-      const incomplete = Profile(id: 'u1', role: UserRole.customer, fullName: 'Ravi');
+      const incomplete = Profile(
+        id: 'u1',
+        role: UserRole.customer,
+        fullName: 'Ravi',
+      );
       expect(incomplete.isComplete, isFalse);
 
       final complete = incomplete.copyWith(phone: '9876543210');
       expect(complete.isComplete, isTrue);
+    });
+  });
+
+  group('Geo, AppSettings & ServerClock', () {
+    test('parses GeoJSON, WKT, and PostGIS EWKB hex coordinates', () {
+      expect(
+        parseGeographyPoint({
+          'type': 'Point',
+          'coordinates': [79.9419, 12.9675],
+        }),
+        const GeoPoint(12.9675, 79.9419),
+      );
+      expect(
+        parseGeographyPoint('SRID=4326;POINT(80.2707 13.0827)'),
+        const GeoPoint(13.0827, 80.2707),
+      );
+      // ST_SetSRID(ST_MakePoint(80.0, 13.0), 4326) little-endian EWKB
+      expect(
+        parseGeographyPoint(
+          '0101000020E610000000000000000054400000000000002A40',
+        ),
+        const GeoPoint(13.0, 80.0),
+      );
+    });
+
+    test('computes Haversine and off-route distance accurately', () {
+      const a = GeoPoint(13.0000, 80.0000);
+      const b = GeoPoint(13.0000, 80.0010);
+      final d = haversineMeters(a, b);
+      expect(d, greaterThan(100));
+      expect(d, lessThan(120));
+
+      final offRoute = distanceToPolylineMeters(
+        const GeoPoint(13.0015, 80.0005),
+        const [a, b],
+      );
+      expect(offRoute, greaterThan(150));
+    });
+
+    test('estimates cancel fee within cap and tracks server clock drift', () {
+      const settings = AppSettings(
+        cancelFeeBase: 20,
+        cancelFeePerKm: 5,
+        cancelFeeCap: 80,
+      );
+      expect(settings.estimateCancelFee(distanceKm: 4), 40);
+      expect(settings.estimateCancelFee(distanceKm: 30), 80);
+
+      final clock = ServerClock();
+      final target = DateTime.now().toUtc().add(const Duration(seconds: 60));
+      expect(clock.remainingUntil(target).inSeconds, inInclusiveRange(58, 60));
     });
   });
 }

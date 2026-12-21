@@ -9,9 +9,19 @@ import 'package:vlink_mobile/features/auth/presentation/welcome_screen.dart';
 import 'package:vlink_mobile/features/customer_home/presentation/customer_shell.dart';
 import 'package:vlink_mobile/features/customer_request/presentation/request_flow_screen.dart';
 import 'package:vlink_mobile/features/customer_request/presentation/searching_screen.dart';
+import 'package:vlink_mobile/features/customer_payment/presentation/payment_screen.dart';
 import 'package:vlink_mobile/features/mechanic_home/presentation/mechanic_shell.dart';
 import 'package:vlink_mobile/features/profile/presentation/complete_profile_screen.dart';
 import 'package:vlink_mobile/features/vehicles/presentation/vehicles_screen.dart';
+import 'package:vlink_mobile/features/mechanic_rates/presentation/rate_card_screen.dart';
+import 'package:vlink_mobile/features/customer_tracking/presentation/tracking_screen.dart';
+import 'package:vlink_mobile/features/mechanic_job/presentation/job_service_screen.dart';
+import 'package:vlink_mobile/features/chat/presentation/chat_screen.dart';
+import 'package:vlink_mobile/features/notifications/presentation/notifications_screen.dart';
+import 'package:vlink_mobile/features/reviews/presentation/review_screen.dart';
+import 'package:vlink_mobile/features/mechanic_earnings/presentation/earnings_screen.dart';
+import 'package:vlink_mobile/features/history/presentation/history_screen.dart';
+import 'package:vlink_mobile/features/mechanic_profile/presentation/mechanic_profile_screen.dart';
 
 class AppRoutes {
   const AppRoutes._();
@@ -26,6 +36,7 @@ class AppRoutes {
   static const customer = '/customer';
   static const vehicles = '/customer/vehicles';
   static const requestFlow = '/customer/request';
+  static const payment = '/customer/payment';
   static const mechanicPending = '/mechanic/pending';
   static const mechanic = '/mechanic';
 }
@@ -57,6 +68,12 @@ final mobileRouterProvider = Provider<GoRouter>((ref) {
             active.status == JobStatus.requested &&
             !loc.startsWith('/customer/searching/')) {
           return '/customer/searching/${active.id}';
+        }
+        if (active != null &&
+            active.status != JobStatus.requested &&
+            active.status != JobStatus.completed &&
+            !loc.startsWith('/customer/tracking/')) {
+          return '/customer/tracking/${active.id}';
         }
         if (loc.startsWith('/customer')) return null;
         return AppRoutes.customer;
@@ -124,11 +141,16 @@ final mobileRouterProvider = Provider<GoRouter>((ref) {
         ),
       ),
       GoRoute(
+        path: AppRoutes.payment,
+        builder: (_, state) => PaymentScreen(job: state.extra! as JobDetail),
+      ),
+      GoRoute(
         path: '/customer/searching/:jobId',
         builder: (_, state) => SearchingScreen(
           jobId: state.pathParameters['jobId']!,
         ),
       ),
+      GoRoute(path: '/customer/tracking/:jobId', builder: (_, state) => TrackingScreen(jobId: state.pathParameters['jobId']!)),
       GoRoute(
         path: AppRoutes.mechanicPending,
         builder: (_, _) => const MechanicPendingScreen(),
@@ -137,6 +159,14 @@ final mobileRouterProvider = Provider<GoRouter>((ref) {
         path: AppRoutes.mechanic,
         builder: (_, _) => const MechanicShell(),
       ),
+      GoRoute(path: '/mechanic/rates', builder: (_, _) => const RateCardScreen()),
+      GoRoute(path: '/mechanic/job/:jobId', builder: (_, state) => JobServiceScreen(jobId: state.pathParameters['jobId']!)),
+      GoRoute(path: '/job/:jobId/chat', builder: (_, state) => ChatScreen(jobId: state.pathParameters['jobId']!)),
+      GoRoute(path: '/notifications', builder: (_, _) => const NotificationsScreen()),
+      GoRoute(path: '/review/:jobId', builder: (_, state) => ReviewScreen(jobId: state.pathParameters['jobId']!)),
+      GoRoute(path: '/mechanic/earnings', builder: (_, _) => const EarningsScreen()),
+      GoRoute(path: '/history', builder: (_, _) => const HistoryScreen()),
+      GoRoute(path: '/mechanic/profile', builder: (_, _) => const MechanicProfileScreen()),
     ],
   );
 });

@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'dart:async';
+import 'package:go_router/go_router.dart';
 import 'package:vlink_core/vlink_core.dart';
 import 'package:vlink_mobile/core/auth/session_controller.dart';
 import 'package:vlink_mobile/core/supabase/supabase_provider.dart';
+import 'package:vlink_mobile/core/location/mechanic_foreground_service.dart';
+import 'package:vlink_mobile/features/mechanic_onboarding/data/mechanic_repository.dart';
 
 /// M3 Pending / Rejected / Suspended status screen.
 class MechanicPendingScreen extends ConsumerWidget {
@@ -67,11 +71,70 @@ class MechanicPendingScreen extends ConsumerWidget {
 }
 
 /// Approved Mechanic shell (M1 placeholder expanded in M3/M4/M5/M8).
-class MechanicShell extends ConsumerWidget {
+class MechanicShell extends ConsumerStatefulWidget {
   const MechanicShell({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<MechanicShell> createState() => _MechanicShellState();
+}
+
+class _MechanicShellState extends ConsumerState<MechanicShell> {
+  StreamSubscription<void>? _offerSubscription;
+  List<MechanicOffer> _offers = const [];
+  bool _busy = false;
+
+  @override
+  void initState() {
+    super.initState();
+    Future.microtask(_subscribeToOffers);
+  }
+
+  Future<void> _subscribeToOffers() async {
+    final repo = ref.read(mechanicRepositoryProvider);
+    final id = ref.read(sessionControllerProvider).profile?.id;
+    if (repo == null || id == null) return;
+    _offerSubscription = repo.watchOffers(id).listen((_) async {
+      final result = await repo.fetchNearbyRequests();
+      if (!mounted) return;
+      result.when(ok: (offers) => setState(() => _offers = offers), err: (_) {});
+    });
+    final result = await repo.fetchNearbyRequests();
+    if (mounted) result.when(ok: (offers) => setState(() => _offers = offers), err: (_) {});
+  }
+
+  @override
+  void dispose() {
+    _offerSubscription?.cancel();
+    super.dispose();
+  }
+
+  Future<void> _setOnline(bool online) async {
+    final repo = ref.read(mechanicRepositoryProvider);
+    final client = ref.read(supabaseClientProvider);
+    if (repo == null || client == null) return;
+    setState(() => _busy = true);
+    if (online) {
+      final started = await ref.read(mechanicForegroundServiceProvider).startOnlineTracking(
+        client: client,
+        onState: (_) {},
+      );
+      if (!started) {
+        if (mounted) setState(() => _busy = false);
+        return;
+      }
+    } else {
+      await ref.read(mechanicForegroundServiceProvider).stop();
+    }
+    final result = await repo.setOnline(online);
+    if (!mounted) return;
+    result.when(
+      ok: (_) { setState(() => _busy = false); unawaited(ref.read(sessionControllerProvider.notifier).refresh()); },
+      err: (error) { setState(() => _busy = false); ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(localizeAppError(error, VLinkLocalizations.of(context))))); },
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final l10n = VLinkLocalizations.of(context);
     final session = ref.watch(sessionControllerProvider);
     final isOffline = ref.watch(isOfflineProvider).value ?? false;
@@ -108,6 +171,49 @@ class MechanicShell extends ConsumerWidget {
                     l10n.mechanicHomeReady,
                     style: Theme.of(context).textTheme.bodyMedium,
                   ),
+                  const SizedBox(height: 20),
+                  SwitchListTile(
+                    contentPadding: EdgeInsets.zero,
+                    title: const Text('Online'),
+                    subtitle: const Text('Receive nearby service requests'),
+                    value: session.mechanic?.isOnline ?? false,
+                    onChanged: isOffline || _busy ? null : _setOnline,
+                  ),
+                  OutlinedButton.icon(
+                    onPressed: () => context.push('/mechanic/rates'),
+                    icon: const Icon(Icons.price_change_outlined),
+                    label: const Text('Manage rate card'),
+                  ),
+                  OutlinedButton.icon(
+                    onPressed: () => context.push('/mechanic/earnings'),
+                    icon: const Icon(Icons.account_balance_wallet_outlined),
+                    label: const Text('Earnings & payouts'),
+                  ),
+                  const SizedBox(height: 20),
+                  Text('Incoming requests', style: Theme.of(context).textTheme.titleMedium),
+                  const SizedBox(height: 8),
+                  if (_offers.isEmpty)
+                    const InfoCard(child: Text('No nearby requests right now.')),
+                  ..._offers.map((offer) => Card(
+                    child: ListTile(
+                      title: Text(offer.serviceName),
+                      subtitle: Text('${offer.distanceKm.toStringAsFixed(1)} km away'),
+                      trailing: FilledButton(
+                        onPressed: _busy ? null : () async {
+                          final repo = ref.read(mechanicRepositoryProvider);
+                          if (repo == null) return;
+                          setState(() => _busy = true);
+                          final result = await repo.acceptJob(offer.jobId);
+                          if (!mounted) return;
+                          result.when(
+                            ok: (_) { setState(() => _busy = false); unawaited(ref.read(sessionControllerProvider.notifier).refresh()); },
+                            err: (e) { setState(() => _busy = false); ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(localizeAppError(e, l10n)))); },
+                          );
+                        },
+                        child: const Text('Accept'),
+                      ),
+                    ),
+                  )),
                 ],
               ),
             ),

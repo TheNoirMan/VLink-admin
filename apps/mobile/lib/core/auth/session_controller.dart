@@ -91,6 +91,7 @@ final sessionControllerProvider =
 class SessionController extends Notifier<VLinkSessionState> {
   StreamSubscription<AuthState>? _authSub;
   bool _hasCompletedWelcome = false;
+  bool _awaitingEmailConfirmation = false;
 
   @override
   VLinkSessionState build() {
@@ -138,6 +139,13 @@ class SessionController extends Notifier<VLinkSessionState> {
     final user = client.auth.currentUser;
     if (user == null) {
       await Sentry.configureScope((s) => s.setUser(null));
+      if (_awaitingEmailConfirmation) {
+        state = const VLinkSessionState(
+          phase: AuthPhase.unauthenticated,
+          infoMessageKey: 'emailConfirmationRequired',
+        );
+        return;
+      }
       state = VLinkSessionState(
         phase: _hasCompletedWelcome
             ? AuthPhase.unauthenticated
@@ -247,6 +255,24 @@ class SessionController extends Notifier<VLinkSessionState> {
         }
       },
     );
+  }
+
+  Future<void> signInWithEmail({required String email, required String password}) async {
+    _hasCompletedWelcome = true;
+    _awaitingEmailConfirmation = false;
+    state = state.copyWith(clearError: true, clearInfo: true);
+    final result = await ref.read(authServiceProvider).signInWithEmail(ref.read(supabaseClientProvider), email: email, password: password);
+    await result.when(err: (error) async => state = state.copyWith(error: error), ok: (_) async => refresh());
+  }
+
+  Future<void> signUpWithEmail({required String email, required String password}) async {
+    _hasCompletedWelcome = true;
+    _awaitingEmailConfirmation = false;
+    state = state.copyWith(clearError: true, clearInfo: true);
+    final result = await ref.read(authServiceProvider).signUpWithEmail(ref.read(supabaseClientProvider), email: email, password: password);
+    await result.when(err: (error) async => state = state.copyWith(error: error), ok: (created) async {
+      if (created) { await refresh(); } else { _awaitingEmailConfirmation = true; state = state.copyWith(infoMessageKey: 'emailConfirmationRequired'); }
+    });
   }
 
   Future<Result<Profile>> saveProfile({

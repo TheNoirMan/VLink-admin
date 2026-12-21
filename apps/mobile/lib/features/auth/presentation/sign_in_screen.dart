@@ -14,6 +14,12 @@ class SignInScreen extends ConsumerStatefulWidget {
 
 class _SignInScreenState extends ConsumerState<SignInScreen> {
   bool _signingIn = false;
+  bool _createAccount = false;
+  final _emailController = TextEditingController();
+  final _passwordController = TextEditingController();
+
+  @override
+  void dispose() { _emailController.dispose(); _passwordController.dispose(); super.dispose(); }
 
   Future<void> _handleSignIn() async {
     if (_signingIn) return;
@@ -22,6 +28,20 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
     if (mounted) {
       setState(() => _signingIn = false);
     }
+  }
+
+  Future<void> _handleEmail() async {
+    final email = _emailController.text.trim();
+    final password = _passwordController.text;
+    if (!email.contains('@') || password.length < 6) {
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Enter a valid email and a password of at least 6 characters.')));
+      return;
+    }
+    setState(() => _signingIn = true);
+    final controller = ref.read(sessionControllerProvider.notifier);
+    if (_createAccount) { await controller.signUpWithEmail(email: email, password: password); }
+    else { await controller.signInWithEmail(email: email, password: password); }
+    if (mounted) setState(() => _signingIn = false);
   }
 
   @override
@@ -35,13 +55,17 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
     bool isError = false;
     if (session.error != null) {
       isError = true;
-      feedbackMessage = session.error!.code == 'sign_in_missing_config'
+      feedbackMessage = session.error!.code == 'email_confirmation_required'
+          ? 'Please confirm your email address before signing in.'
+          : session.error!.code == 'sign_in_missing_config'
           ? l10n.signInMissingConfig
           : localizeAppError(session.error!, l10n);
     } else if (session.infoMessageKey == 'signInCancelled') {
       feedbackMessage = l10n.signInCancelled;
     } else if (session.infoMessageKey == 'signInUseBrowserFallback') {
       feedbackMessage = l10n.signInUseBrowserFallback;
+    } else if (session.infoMessageKey == 'emailConfirmationRequired') {
+      feedbackMessage = 'Account created. Check your email to confirm your address, then sign in.';
     }
 
     return Scaffold(
@@ -93,11 +117,50 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
                       ),
                     ],
                     const Spacer(),
+                    TextField(
+                      controller: _emailController,
+                      keyboardType: TextInputType.emailAddress,
+                      autofillHints: const [AutofillHints.email],
+                      decoration: const InputDecoration(
+                        labelText: 'Email address',
+                        prefixIcon: Icon(Icons.email_outlined),
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    TextField(
+                      controller: _passwordController,
+                      obscureText: true,
+                      autofillHints: const [AutofillHints.password],
+                      decoration: const InputDecoration(
+                        labelText: 'Password',
+                        helperText: 'At least 6 characters',
+                        prefixIcon: Icon(Icons.lock_outline),
+                      ),
+                    ),
+                    const SizedBox(height: 12),
                     PrimaryButton(
-                      label: l10n.signInWithGoogle,
-                      icon: Icons.login,
+                      label: _createAccount ? 'Create account' : 'Sign in with email',
+                      icon: _createAccount ? Icons.person_add_alt_1 : Icons.login,
                       isLoading: _signingIn,
-                      onPressed: isOffline ? null : _handleSignIn,
+                      onPressed: isOffline ? null : _handleEmail,
+                    ),
+                    Center(
+                      child: TextButton(
+                        onPressed: _signingIn ? null : () => setState(() => _createAccount = !_createAccount),
+                        child: Text(_createAccount ? 'Already have an account? Sign in' : 'New to VLink? Create an account'),
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    Row(children: [
+                      const Expanded(child: Divider()),
+                      Padding(padding: const EdgeInsets.symmetric(horizontal: 12), child: Text('OR', style: TextStyle(color: colors.brandDeep, fontWeight: FontWeight.w700))),
+                      const Expanded(child: Divider()),
+                    ]),
+                    const SizedBox(height: 8),
+                    OutlinedButton.icon(
+                      onPressed: isOffline || _signingIn ? null : _handleSignIn,
+                      icon: const Icon(Icons.login),
+                      label: Text(l10n.signInWithGoogle),
                     ),
                   ],
                 ),

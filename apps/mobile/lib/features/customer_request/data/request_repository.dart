@@ -114,6 +114,56 @@ class RequestRepository {
     );
   }
 
+  Future<Result<JobDetail>> customerConfirmJob(String jobId) => callRpc<JobDetail>(
+    _client, 'customer_confirm_job', params: {'p_job_id': jobId},
+    parse: (data) => JobDetail.fromJson(data as Map<String, dynamic>),
+  );
+
+  Future<Result<JobDetail>> startTravel(String jobId) => callRpc<JobDetail>(
+    _client, 'start_travel', params: {'p_job_id': jobId},
+    parse: (data) => JobDetail.fromJson(data as Map<String, dynamic>),
+  );
+
+  Future<Result<JobDetail>> markArrived(String jobId) => callRpc<JobDetail>(
+    _client, 'mark_arrived', params: {'p_job_id': jobId},
+    parse: (data) => JobDetail.fromJson(data as Map<String, dynamic>),
+  );
+
+  Future<Result<JobDetail>> startInspection(String jobId) => callRpc<JobDetail>(
+    _client, 'start_inspection', params: {'p_job_id': jobId},
+    parse: (data) => JobDetail.fromJson(data as Map<String, dynamic>),
+  );
+
+  Future<Result<JobDetail>> beginService(String jobId) => callRpc<JobDetail>(
+    _client, 'begin_service', params: {'p_job_id': jobId},
+    parse: (data) => JobDetail.fromJson(data as Map<String, dynamic>),
+  );
+
+  Future<Result<JobDetail>> submitQuote(String jobId, List<Map<String, dynamic>> items) => callRpc<JobDetail>(
+    _client, 'submit_quote', params: {'p_job_id': jobId, 'p_items': items},
+    parse: (data) => JobDetail.fromJson(data as Map<String, dynamic>),
+  );
+
+  Future<Result<JobDetail>> respondQuote(String jobId, bool approve) => callRpc<JobDetail>(
+    _client, 'respond_quote', params: {'p_job_id': jobId, 'p_approve': approve},
+    parse: (data) => JobDetail.fromJson(data as Map<String, dynamic>),
+  );
+
+  Future<Result<JobDetail>> addExtraItems(String jobId, List<Map<String, dynamic>> items) => callRpc<JobDetail>(
+    _client, 'add_extra_items', params: {'p_job_id': jobId, 'p_items': items},
+    parse: (data) => JobDetail.fromJson(data as Map<String, dynamic>),
+  );
+
+  Future<Result<JobDetail>> respondExtraItems(String jobId, bool approve) => callRpc<JobDetail>(
+    _client, 'respond_extra_items', params: {'p_job_id': jobId, 'p_approve': approve},
+    parse: (data) => JobDetail.fromJson(data as Map<String, dynamic>),
+  );
+
+  Future<Result<JobDetail>> completeJob(String jobId) => callRpc<JobDetail>(
+    _client, 'complete_job', params: {'p_job_id': jobId},
+    parse: (data) => JobDetail.fromJson(data as Map<String, dynamic>),
+  );
+
   Future<Result<JobDetail?>> fetchJob(String jobId) async {
     try {
       final row = await _client

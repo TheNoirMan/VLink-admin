@@ -368,6 +368,491 @@ class VLinkLocalizationsEn extends VLinkLocalizations {
   String get payFeeNow => 'Pay pending fee';
 
   @override
+  String get becomeMechanicTitle => 'Become a mechanic';
+
+  @override
+  String get becomeMechanicSubtitle =>
+      'Register your workshop or mobile service to receive nearby breakdown jobs.';
+
+  @override
+  String get shopNameLabel => 'Shop / service name';
+
+  @override
+  String get experienceYearsLabel => 'Experience (years)';
+
+  @override
+  String get vehicleTypesServed => 'Vehicles you service';
+
+  @override
+  String serviceRadiusLabel(int km) {
+    return 'Service radius ($km km)';
+  }
+
+  @override
+  String get uploadDocumentsTitle => 'Verification documents & photos';
+
+  @override
+  String get idProofLabel => 'ID proof';
+
+  @override
+  String get licenseProofLabel => 'Mechanic licence';
+
+  @override
+  String get shopProofLabel => 'Shop proof';
+
+  @override
+  String get profilePhotoLabel => 'Profile photo';
+
+  @override
+  String get shopPhotoLabel => 'Shop photo';
+
+  @override
+  String get submitApplication => 'Submit application';
+
+  @override
+  String get becomeMechanicWarning =>
+      'Applying switches this account to mechanic mode permanently. Accounts with customer job history cannot convert.';
+
+  @override
+  String get rateCardTitle => 'My rate card';
+
+  @override
+  String get rateCardMissingBanner =>
+      'Add prices to your rate card before going online so customers can book you.';
+
+  @override
+  String get offerThisService => 'Offer this service';
+
+  @override
+  String allowedRangeHint(String min, String max) {
+    return 'Allowed range: $min – $max';
+  }
+
+  @override
+  String get rateCardSaved => 'Rate card updated.';
+
+  @override
+  String get goOnline => 'Go online';
+
+  @override
+  String get goOffline => 'Go offline';
+
+  @override
+  String get onlineStatus => 'Online · Receiving requests';
+
+  @override
+  String get offlineStatus => 'Offline';
+
+  @override
+  String get locationBackgroundExplainerTitle =>
+      'Keep location active while online';
+
+  @override
+  String get locationBackgroundExplainerBody =>
+      'VLink uses a foreground service notification while you are online to send nearby job offers and verify pickup arrival.';
+
+  @override
+  String get batteryOptHelpTitle => 'Keep VLink running';
+
+  @override
+  String get batteryOptHelpBody =>
+      'Disable battery optimization for VLink in Android Settings so your GPS keeps updating while your screen is locked.';
+
+  @override
+  String duesWarningBanner(String amount, String limit) {
+    return 'Balance owed ($amount) is nearing the $limit limit. Clear dues to keep receiving requests.';
+  }
+
+  @override
+  String get incomingRequestsTitle => 'Nearby requests';
+
+  @override
+  String get noIncomingRequests => 'No nearby requests right now';
+
+  @override
+  String distanceKmLabel(String km) {
+    return '$km km away';
+  }
+
+  @override
+  String get acceptRequest => 'Accept';
+
+  @override
+  String get declineOffer => 'Decline';
+
+  @override
+  String get approxAreaNotice => 'Exact pickup pin is shared after you accept.';
+
+  @override
+  String get mechanicFoundTitle => 'Mechanic found';
+
+  @override
+  String get confirmMechanic => 'Confirm mechanic';
+
+  @override
+  String get cancelFree => 'Cancel (free)';
+
+  @override
+  String get newOnVlink => 'New on VLink';
+
+  @override
+  String experienceLabel(int years) {
+    return '$years yrs exp';
+  }
+
+  @override
+  String get waitingCustomerConfirmTitle => 'Waiting for customer to confirm';
+
+  @override
+  String get waitingCustomerConfirmBody =>
+      'Customer has about 60 seconds to confirm or cancel free.';
+
+  @override
+  String get startNavigation => 'Start navigation';
+
+  @override
+  String get callUser => 'Call';
+
+  @override
+  String get messageUser => 'Message';
+
+  @override
+  String etaMinutes(int mins, String km) {
+    return '$mins min · $km km';
+  }
+
+  @override
+  String get iveArrived => 'I\'ve arrived';
+
+  @override
+  String moveWithinArrivalRange(int meters, int dist) {
+    return 'Move within $meters m of pin ($dist m away)';
+  }
+
+  @override
+  String get mechanicArrivedTitle => 'Your mechanic has arrived';
+
+  @override
+  String get inspectingVehicleStatus =>
+      'Inspecting your vehicle to prepare a quote…';
+
+  @override
+  String get cancelWithFeeTitle => 'Cancel after arrival?';
+
+  @override
+  String cancelWithFeeBody(String amount) {
+    return 'Cancelling now charges a distance convenience fee of about $amount.';
+  }
+
+  @override
+  String get mechanicCancelWarning =>
+      'Cancelling returns the job to other mechanics and increases your cancel counter.';
+
+  @override
+  String get reconnectingMechanic => 'Reconnecting to mechanic location…';
+
+  @override
+  String get startService => 'Start service';
+
+  @override
+  String get startInspection => 'Start inspection';
+
+  @override
+  String get quoteBuilderTitle => 'Build inspection quote';
+
+  @override
+  String get addItem => 'Add item';
+
+  @override
+  String get itemKindLabel => 'Type';
+
+  @override
+  String get kindLabour => 'Labour';
+
+  @override
+  String get kindPart => 'Part';
+
+  @override
+  String get kindOther => 'Other';
+
+  @override
+  String get itemDescLabel => 'Description';
+
+  @override
+  String get itemQtyLabel => 'Qty';
+
+  @override
+  String get itemUnitPriceLabel => 'Unit price (₹)';
+
+  @override
+  String get sendQuote => 'Send quote';
+
+  @override
+  String get waitingQuoteApproval => 'Waiting for customer approval';
+
+  @override
+  String get reviewQuoteTitle => 'Review inspection quote';
+
+  @override
+  String get approveQuote => 'Approve quote';
+
+  @override
+  String get rejectQuote => 'Reject quote';
+
+  @override
+  String rejectQuoteFeeWarning(String amount) {
+    return 'Rejecting this quote cancels the job and charges a convenience fee of about $amount.';
+  }
+
+  @override
+  String get workInProgressTitle => 'Work in progress';
+
+  @override
+  String get addExtraItems => 'Add extra items';
+
+  @override
+  String get extraItemsNeedApproval =>
+      'Mechanic added extra items for approval';
+
+  @override
+  String get approveExtraItems => 'Approve extras';
+
+  @override
+  String get declineExtraItems => 'Decline extras';
+
+  @override
+  String get completeJob => 'Complete job';
+
+  @override
+  String get paymentTitle => 'Payment';
+
+  @override
+  String get totalBillLabel => 'Total payable';
+
+  @override
+  String get payWithRazorpay => 'Pay with UPI / Razorpay';
+
+  @override
+  String get payCash => 'I\'ll pay cash';
+
+  @override
+  String get cashInstructionHint =>
+      'Hand the cash to your mechanic and wait for his confirmation.';
+
+  @override
+  String get confirmingPayment => 'Confirming your payment…';
+
+  @override
+  String get paymentPendingWebhook =>
+      'Payment received; confirmation pending. You will be notified shortly.';
+
+  @override
+  String get awaitingCustomerPayment => 'Awaiting customer payment';
+
+  @override
+  String get confirmCashReceived => 'Cash received';
+
+  @override
+  String get cashReceivedAmountLabel => 'Cash received (₹)';
+
+  @override
+  String get cashCommissionNotice =>
+      'VLink\'s commission will be deducted from your balance for cash jobs.';
+
+  @override
+  String get cashCheckTitle => 'Confirm cash paid';
+
+  @override
+  String didYouPayQuestion(String amount) {
+    return 'Did you pay $amount in cash?';
+  }
+
+  @override
+  String get confirmCashAmount => 'Confirm amount';
+
+  @override
+  String get jobSummaryTitle => 'Job completed & paid';
+
+  @override
+  String get grossAmount => 'Gross bill';
+
+  @override
+  String get vlinkCommission => 'VLink commission';
+
+  @override
+  String get netEarnings => 'Net earnings';
+
+  @override
+  String get unpaidFeeTitle => 'Pending cancellation fee';
+
+  @override
+  String get payNow => 'Pay now';
+
+  @override
+  String get chatTitle => 'Job chat';
+
+  @override
+  String get typeMessageHint => 'Write a message…';
+
+  @override
+  String get chatReadOnlyNotice =>
+      'Chat is closed for completed or ended jobs.';
+
+  @override
+  String get leaveReviewTitle => 'Rate your mechanic';
+
+  @override
+  String get ratingLabel => 'Tap a star to rate';
+
+  @override
+  String get commentOptionalLabel => 'Review comment (optional)';
+
+  @override
+  String get submitReview => 'Submit review';
+
+  @override
+  String get skipReview => 'Skip';
+
+  @override
+  String get replyToReview => 'Reply to review';
+
+  @override
+  String get sendReply => 'Send reply';
+
+  @override
+  String get reportReview => 'Report';
+
+  @override
+  String get notificationsTitle => 'Notifications';
+
+  @override
+  String get markAllRead => 'Mark all read';
+
+  @override
+  String get earningsTitle => 'Earnings & payouts';
+
+  @override
+  String get currentBalance => 'Current balance';
+
+  @override
+  String get balancePayableHint =>
+      'Positive balance is payable to your UPI ID.';
+
+  @override
+  String get balanceOwedHint =>
+      'Negative balance is commission owed to VLink from cash jobs.';
+
+  @override
+  String get ledgerTitle => 'Ledger entries';
+
+  @override
+  String get payoutsTitle => 'Payout history';
+
+  @override
+  String get payoutUpiLabel => 'Payout UPI ID';
+
+  @override
+  String get saveUpi => 'Save UPI ID';
+
+  @override
+  String get reviewsTab => 'Reviews';
+
+  @override
+  String get jobDetailTitle => 'Job details';
+
+  @override
+  String get timelineTitle => 'Timeline';
+
+  @override
+  String get deleteAccount => 'Delete account';
+
+  @override
+  String get deleteAccountConfirm =>
+      'Request account deletion? Financial records remain archived for tax compliance.';
+
+  @override
+  String get privacyPolicy => 'Privacy policy';
+
+  @override
+  String get termsOfService => 'Terms of service';
+
+  @override
+  String get adminDashboard => 'Dashboard';
+
+  @override
+  String get adminMechanics => 'Mechanics';
+
+  @override
+  String get adminCustomers => 'Customers';
+
+  @override
+  String get adminLiveJobs => 'Live jobs';
+
+  @override
+  String get adminServices => 'Services & bands';
+
+  @override
+  String get adminSettings => 'Settings';
+
+  @override
+  String get adminFlags => 'Payment flags';
+
+  @override
+  String get adminFees => 'Customer fees';
+
+  @override
+  String get adminPayouts => 'Payouts';
+
+  @override
+  String get adminLedger => 'Ledger';
+
+  @override
+  String get adminReviews => 'Reviews';
+
+  @override
+  String get adminAuditLog => 'Audit log';
+
+  @override
+  String get approveAction => 'Approve';
+
+  @override
+  String get rejectAction => 'Reject';
+
+  @override
+  String get suspendAction => 'Suspend';
+
+  @override
+  String get blockUser => 'Block';
+
+  @override
+  String get unblockUser => 'Unblock';
+
+  @override
+  String get waiveFee => 'Waive fee';
+
+  @override
+  String get resolveFlag => 'Resolve flag';
+
+  @override
+  String get createPayout => 'Create payout';
+
+  @override
+  String get markPaid => 'Mark paid';
+
+  @override
+  String get failPayout => 'Mark failed';
+
+  @override
+  String get addAdjustment => 'Add adjustment';
+
+  @override
+  String get exportCsv => 'Export CSV';
+
+  @override
+  String get placeholderWarning =>
+      'Placeholder value — verify before production launch.';
+
+  @override
   String get errNotAuthenticated => 'Please sign in again.';
 
   @override

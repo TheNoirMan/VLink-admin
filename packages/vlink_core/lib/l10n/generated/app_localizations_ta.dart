@@ -371,6 +371,494 @@ class VLinkLocalizationsTa extends VLinkLocalizations {
   String get payFeeNow => 'நிலுவைக் கட்டணத்தைச் செலுத்தவும்';
 
   @override
+  String get becomeMechanicTitle => 'மெக்கானிக்காக சேரவும்';
+
+  @override
+  String get becomeMechanicSubtitle =>
+      'அருகிலுள்ள வாகன உதவி கோரிக்கைகளைப் பெற உங்கள் கடையைப் பதிவு செய்யவும்.';
+
+  @override
+  String get shopNameLabel => 'கடை / சேவை பெயர்';
+
+  @override
+  String get experienceYearsLabel => 'அனுபவம் (ஆண்டுகள்)';
+
+  @override
+  String get vehicleTypesServed => 'சேவை செய்யும் வாகனங்கள்';
+
+  @override
+  String serviceRadiusLabel(int km) {
+    return 'சேவை தூரம் ($km கி.மீ)';
+  }
+
+  @override
+  String get uploadDocumentsTitle => 'சரிபார்ப்பு ஆவணங்கள் & புகைப்படங்கள்';
+
+  @override
+  String get idProofLabel => 'அடையாளச் சான்று';
+
+  @override
+  String get licenseProofLabel => 'உரிமம்';
+
+  @override
+  String get shopProofLabel => 'கடை சான்று';
+
+  @override
+  String get profilePhotoLabel => 'சுயவிவரப் படம்';
+
+  @override
+  String get shopPhotoLabel => 'கடைப் படம்';
+
+  @override
+  String get submitApplication => 'விண்ணப்பத்தைச் சமர்ப்பிக்கவும்';
+
+  @override
+  String get becomeMechanicWarning =>
+      'விண்ணப்பித்தால் இந்த கணக்கு மெக்கானிக் கணக்காக மாற்றப்படும்.';
+
+  @override
+  String get rateCardTitle => 'என் கட்டண அட்டை';
+
+  @override
+  String get rateCardMissingBanner =>
+      'ஆன்லைனுக்குச் செல்வதற்கு முன் சேவை விலையைச் சேர்க்கவும்.';
+
+  @override
+  String get offerThisService => 'இந்த சேவையை வழங்கவும்';
+
+  @override
+  String allowedRangeHint(String min, String max) {
+    return 'அனுமதிக்கப்பட்ட வரம்பு: $min – $max';
+  }
+
+  @override
+  String get rateCardSaved => 'கட்டண அட்டை புதுப்பிக்கப்பட்டது.';
+
+  @override
+  String get goOnline => 'ஆன்லைனுக்குச் செல்';
+
+  @override
+  String get goOffline => 'ஆஃப்லைனுக்குச் செல்';
+
+  @override
+  String get onlineStatus => 'ஆன்லைன் · கோரிக்கைகள் வருகின்றன';
+
+  @override
+  String get offlineStatus => 'ஆஃப்லைன்';
+
+  @override
+  String get locationBackgroundExplainerTitle =>
+      'ஆன்லைனில் இருப்பிடத்தை இயக்கத்தில் வைக்கவும்';
+
+  @override
+  String get locationBackgroundExplainerBody =>
+      'அருகிலுள்ள கோரிக்கைகளை அனுப்பவும் வருகையைச் சரிபார்க்கவும் VLink முன்புற சேவையைப் பயன்படுத்துகிறது.';
+
+  @override
+  String get batteryOptHelpTitle => 'VLink இயங்கிக்கொண்டிருக்கட்டும்';
+
+  @override
+  String get batteryOptHelpBody =>
+      'திரை அணைந்தபோதும் GPS இயங்க Android அமைப்புகளில் பேட்டரி கட்டுப்பாட்டை நீக்கவும்.';
+
+  @override
+  String duesWarningBanner(String amount, String limit) {
+    return 'செலுத்த வேண்டிய தொகை ($amount) $limit வரம்பை நெருங்குகிறது.';
+  }
+
+  @override
+  String get incomingRequestsTitle => 'அருகிலுள்ள கோரிக்கைகள்';
+
+  @override
+  String get noIncomingRequests => 'தற்போது அருகில் கோரிக்கைகள் இல்லை';
+
+  @override
+  String distanceKmLabel(String km) {
+    return '$km கி.மீ தொலைவில்';
+  }
+
+  @override
+  String get acceptRequest => 'ஏற்கவும்';
+
+  @override
+  String get declineOffer => 'மறுக்கவும்';
+
+  @override
+  String get approxAreaNotice => 'ஏற்ற பிறகே சரியான இடம் பகிரப்படும்.';
+
+  @override
+  String get mechanicFoundTitle => 'மெக்கானிக் கிடைத்தார்';
+
+  @override
+  String get confirmMechanic => 'உறுதிப்படுத்தவும்';
+
+  @override
+  String get cancelFree => 'ரத்து (இலவசம்)';
+
+  @override
+  String get newOnVlink => 'VLink-இல் புதியவர்';
+
+  @override
+  String experienceLabel(int years) {
+    return '$years வருட அனுபவம்';
+  }
+
+  @override
+  String get waitingCustomerConfirmTitle =>
+      'வாடிக்கையாளர் உறுதிப்படுத்த காத்திருக்கிறது';
+
+  @override
+  String get waitingCustomerConfirmBody =>
+      'வாடிக்கையாளருக்கு உறுதி செய்ய 60 வினாடிகள் உள்ளன.';
+
+  @override
+  String get startNavigation => 'பயணத்தைத் தொடங்கு';
+
+  @override
+  String get callUser => 'அழை';
+
+  @override
+  String get messageUser => 'செய்தி';
+
+  @override
+  String etaMinutes(int mins, String km) {
+    return '$mins நிமிடம் · $km கி.மீ';
+  }
+
+  @override
+  String get iveArrived => 'நான் வந்துவிட்டேன்';
+
+  @override
+  String moveWithinArrivalRange(int meters, int dist) {
+    return 'இடத்திலிருந்து $meters மீ-க்குள் வரவும் ($dist மீ)';
+  }
+
+  @override
+  String get mechanicArrivedTitle => 'உங்கள் மெக்கானிக் வந்துவிட்டார்';
+
+  @override
+  String get inspectingVehicleStatus =>
+      'மதிப்பீடு தயாரிக்க வாகனத்தைப் பரிசோதிக்கிறார்…';
+
+  @override
+  String get cancelWithFeeTitle => 'வந்த பிறகு ரத்து செய்யவா?';
+
+  @override
+  String cancelWithFeeBody(String amount) {
+    return 'இப்போது ரத்து செய்தால் சுமார் $amount கட்டணம் வசூலிக்கப்படும்.';
+  }
+
+  @override
+  String get mechanicCancelWarning =>
+      'ரத்து செய்தால் வேலை வேறு மெக்கானிக்கிற்குச் செல்லும்.';
+
+  @override
+  String get reconnectingMechanic =>
+      'மெக்கானிக் இருப்பிடத்துடன் மீண்டும் இணைகிறது…';
+
+  @override
+  String get startService => 'சேவையைத் தொடங்கு';
+
+  @override
+  String get startInspection => 'பரிசோதனையைத் தொடங்கு';
+
+  @override
+  String get quoteBuilderTitle => 'மதிப்பீடு உருவாக்கவும்';
+
+  @override
+  String get addItem => 'பொருள் சேர்க்கவும்';
+
+  @override
+  String get itemKindLabel => 'வகை';
+
+  @override
+  String get kindLabour => 'கூலி';
+
+  @override
+  String get kindPart => 'உதிரிபாகம்';
+
+  @override
+  String get kindOther => 'மற்றவை';
+
+  @override
+  String get itemDescLabel => 'விவரம்';
+
+  @override
+  String get itemQtyLabel => 'எண்ணிக்கை';
+
+  @override
+  String get itemUnitPriceLabel => 'ஒற்றை விலை (₹)';
+
+  @override
+  String get sendQuote => 'மதிப்பீட்டை அனுப்பு';
+
+  @override
+  String get waitingQuoteApproval =>
+      'வாடிக்கையாளர் ஒப்புதலுக்காகக் காத்திருக்கிறது';
+
+  @override
+  String get reviewQuoteTitle => 'மதிப்பீட்டைச் சரிபார்க்கவும்';
+
+  @override
+  String get approveQuote => 'ஒப்புதல் அளி';
+
+  @override
+  String get rejectQuote => 'மறுக்கவும்';
+
+  @override
+  String rejectQuoteFeeWarning(String amount) {
+    return 'மதிப்பீட்டை மறுத்தால் வேலை ரத்தாகி சுமார் $amount கட்டணம் வசூலிக்கப்படும்.';
+  }
+
+  @override
+  String get workInProgressTitle => 'பணி நடைபெறுகிறது';
+
+  @override
+  String get addExtraItems => 'கூடுதல் பொருட்கள் சேர்க்கவும்';
+
+  @override
+  String get extraItemsNeedApproval => 'கூடுதல் பொருட்களுக்கு ஒப்புதல் தேவை';
+
+  @override
+  String get approveExtraItems => 'கூடுதல் பொருட்களை ஏற்பு';
+
+  @override
+  String get declineExtraItems => 'மறுக்கவும்';
+
+  @override
+  String get completeJob => 'பணியை முடி';
+
+  @override
+  String get paymentTitle => 'கட்டணம்';
+
+  @override
+  String get totalBillLabel => 'மொத்தத் தொகை';
+
+  @override
+  String get payWithRazorpay => 'UPI / Razorpay மூலம் செலுத்தவும்';
+
+  @override
+  String get payCash => 'பணமாகச் செலுத்துகிறேன்';
+
+  @override
+  String get cashInstructionHint =>
+      'மெக்கானிக்கிடம் பணத்தைக் கொடுத்து அவர் உறுதிப்படுத்தும் வரை காத்திருக்கவும்.';
+
+  @override
+  String get confirmingPayment => 'உங்கள் கட்டணத்தை உறுதிப்படுத்துகிறது…';
+
+  @override
+  String get paymentPendingWebhook =>
+      'கட்டணம் பெறப்பட்டது; உறுதிப்படுத்தல் நிலுவையில் உள்ளது.';
+
+  @override
+  String get awaitingCustomerPayment =>
+      'வாடிக்கையாளர் கட்டணத்திற்காகக் காத்திருக்கிறது';
+
+  @override
+  String get confirmCashReceived => 'பணம் பெறப்பட்டது';
+
+  @override
+  String get cashReceivedAmountLabel => 'பெற்ற பணம் (₹)';
+
+  @override
+  String get cashCommissionNotice =>
+      'பணப் பணிகளுக்கு VLink கமிஷன் உங்கள் இருப்பிலிருந்து கழிக்கப்படும்.';
+
+  @override
+  String get cashCheckTitle => 'செலுத்திய பணத்தை உறுதிப்படுத்து';
+
+  @override
+  String didYouPayQuestion(String amount) {
+    return 'நீங்கள் $amount பணமாகச் செலுத்தினீர்களா?';
+  }
+
+  @override
+  String get confirmCashAmount => 'தொகையை உறுதிப்படுத்து';
+
+  @override
+  String get jobSummaryTitle => 'பணி முடிந்து கட்டணம் செலுத்தப்பட்டது';
+
+  @override
+  String get grossAmount => 'மொத்த பில்';
+
+  @override
+  String get vlinkCommission => 'VLink கமிஷன்';
+
+  @override
+  String get netEarnings => 'நிகர வருமானம்';
+
+  @override
+  String get unpaidFeeTitle => 'நிலுவை ரத்து கட்டணம்';
+
+  @override
+  String get payNow => 'இப்போது செலுத்து';
+
+  @override
+  String get chatTitle => 'சேவை உரையாடல்';
+
+  @override
+  String get typeMessageHint => 'செய்தியை எழுதுங்கள்…';
+
+  @override
+  String get chatReadOnlyNotice =>
+      'முடிந்த பணிகளுக்கு உரையாடல் மூடப்பட்டுள்ளது.';
+
+  @override
+  String get leaveReviewTitle => 'மதிப்பீடு வழங்கவும்';
+
+  @override
+  String get ratingLabel => 'நட்சத்திரத்தைத் தட்டவும்';
+
+  @override
+  String get commentOptionalLabel => 'கருத்து (விருப்பம்)';
+
+  @override
+  String get submitReview => 'மதிப்பீட்டைச் சமர்ப்பி';
+
+  @override
+  String get skipReview => 'தவிர்';
+
+  @override
+  String get replyToReview => 'பதில் எழுது';
+
+  @override
+  String get sendReply => 'பதில் அனுப்பு';
+
+  @override
+  String get reportReview => 'புகார்';
+
+  @override
+  String get notificationsTitle => 'அறிவிப்புகள்';
+
+  @override
+  String get markAllRead => 'அனைத்தையும் படித்ததாகக் குறி';
+
+  @override
+  String get earningsTitle => 'வருமானம் & பணம் பெறுதல்';
+
+  @override
+  String get currentBalance => 'தற்போதைய இருப்பு';
+
+  @override
+  String get balancePayableHint =>
+      'நேர்மறை இருப்பு உங்கள் UPI-க்கு அனுப்பப்படும்.';
+
+  @override
+  String get balanceOwedHint =>
+      'எதிர்மறை இருப்பு VLink-க்கு செலுத்த வேண்டிய கமிஷன்.';
+
+  @override
+  String get ledgerTitle => 'கணக்குப் பதிவுகள்';
+
+  @override
+  String get payoutsTitle => 'பணம் வழங்கல் வரலாறு';
+
+  @override
+  String get payoutUpiLabel => 'UPI ஐடி';
+
+  @override
+  String get saveUpi => 'UPI ஐடியைச் சேமி';
+
+  @override
+  String get reviewsTab => 'மதிப்பீடுகள்';
+
+  @override
+  String get jobDetailTitle => 'பணி விவரம்';
+
+  @override
+  String get timelineTitle => 'காலவரிசை';
+
+  @override
+  String get deleteAccount => 'கணக்கை நீக்கு';
+
+  @override
+  String get deleteAccountConfirm =>
+      'கணக்கு நீக்கத்தைக் கோரவா? நிதிப் பதிவுகள் பாதுகாக்கப்படும்.';
+
+  @override
+  String get privacyPolicy => 'தனியுரிமைக் கொள்கை';
+
+  @override
+  String get termsOfService => 'சேவை விதிமுறைகள்';
+
+  @override
+  String get adminDashboard => 'டாஷ்போர்டு';
+
+  @override
+  String get adminMechanics => 'மெக்கானிக்குகள்';
+
+  @override
+  String get adminCustomers => 'வாடிக்கையாளர்கள்';
+
+  @override
+  String get adminLiveJobs => 'நடக்கும் பணிகள்';
+
+  @override
+  String get adminServices => 'சேவைகள் & வரம்புகள்';
+
+  @override
+  String get adminSettings => 'அமைப்புகள்';
+
+  @override
+  String get adminFlags => 'கட்டண எச்சரிக்கைகள்';
+
+  @override
+  String get adminFees => 'வாடிக்கையாளர் கட்டணங்கள்';
+
+  @override
+  String get adminPayouts => 'பணம் வழங்கல்';
+
+  @override
+  String get adminLedger => 'லெட்ஜர்';
+
+  @override
+  String get adminReviews => 'மதிப்பீடுகள்';
+
+  @override
+  String get adminAuditLog => 'தணிக்கை பதிவு';
+
+  @override
+  String get approveAction => 'ஒப்புதல்';
+
+  @override
+  String get rejectAction => 'நிராகரி';
+
+  @override
+  String get suspendAction => 'நிறுத்து';
+
+  @override
+  String get blockUser => 'தடை செய்';
+
+  @override
+  String get unblockUser => 'தடை நீக்கு';
+
+  @override
+  String get waiveFee => 'கட்டணம் தள்ளுபடி';
+
+  @override
+  String get resolveFlag => 'தீர்க்கப்பட்டது';
+
+  @override
+  String get createPayout => 'பணம் வழங்கல் உருவாக்கு';
+
+  @override
+  String get markPaid => 'செலுத்தப்பட்டதாகக் குறி';
+
+  @override
+  String get failPayout => 'தோல்வி எனக் குறி';
+
+  @override
+  String get addAdjustment => 'திருத்தம் சேர்';
+
+  @override
+  String get exportCsv => 'CSV ஏற்றுமதி';
+
+  @override
+  String get placeholderWarning =>
+      'தற்காலிக மதிப்பு — வெளியீட்டிற்கு முன் சரிபார்க்கவும்.';
+
+  @override
   String get errNotAuthenticated => 'மீண்டும் உள்நுழையவும்.';
 
   @override

@@ -4,6 +4,10 @@ import 'package:go_router/go_router.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:vlink_core/vlink_core.dart';
+import 'admin_dashboard.dart';
+import 'admin_records.dart';
+import 'admin_finance.dart';
+import 'admin_audit.dart';
 
 final adminRouterProvider = Provider<GoRouter>((ref) {
   return GoRouter(
@@ -11,8 +15,11 @@ final adminRouterProvider = Provider<GoRouter>((ref) {
     routes: [
       GoRoute(
         path: '/',
-        builder: (context, state) => const _AdminHomeScreen(),
+        builder: (context, state) => const AdminDashboard(),
       ),
+      GoRoute(path: '/records', builder: (_, _) => const AdminRecords()),
+      GoRoute(path: '/finance', builder: (_, _) => const AdminFinance()),
+      GoRoute(path: '/audit', builder: (_, _) => const AdminAudit()),
     ],
   );
 });
@@ -36,7 +43,6 @@ Future<void> main() async {
     runApp(const ProviderScope(child: VLinkAdminApp()));
   }
 }
-
 class VLinkAdminApp extends ConsumerWidget {
   const VLinkAdminApp({super.key});
 
@@ -51,37 +57,6 @@ class VLinkAdminApp extends ConsumerWidget {
       supportedLocales: VLinkLocalizations.supportedLocales,
       localizationsDelegates: VLinkLocalizations.localizationsDelegates,
       routerConfig: router,
-    );
-  }
-}
-
-class _AdminHomeScreen extends StatelessWidget {
-  const _AdminHomeScreen();
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = VLinkLocalizations.of(context);
-    return Scaffold(
-      appBar: AppBar(title: Text(l10n.adminTitle)),
-      body: Padding(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            StatusChip(
-              label: l10n.envLabel(EnvConfig.env),
-              icon: Icons.admin_panel_settings_outlined,
-            ),
-            const SizedBox(height: 16),
-            Text(
-              l10n.tagline,
-              style: Theme.of(context).textTheme.titleLarge,
-            ),
-            const SizedBox(height: 12),
-            const PriceText(4500),
-          ],
-        ),
-      ),
     );
   }
 }

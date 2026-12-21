@@ -96,13 +96,14 @@ Recommendation: retain the old navy/green direction for continuity and contrast 
 
 ## Phase 2 gate
 
-Please approve or revise:
+Approved gate decisions (owner, 2026-12-21):
 
-1. The KEEP/REMOVE proposal.
-2. The old navy/green colour decision versus Aqua Splash.
-3. Whether branded fonts and launch videos remain after size review.
+1. KEEP/REMOVE proposal approved with all out-of-v1 features removed.
+2. Colour decision **B**: retain old layout/components, apply Aqua Splash tokens with dark text on aqua controls; never white text on `#85CED1`.
+3. Do not bundle custom fonts unless a kept screen demonstrably requires one; if required, use one family with minimal weights and measure size.
+4. Remove all videos and heavy animation assets.
 
-No Phase 3 porting, deletion, dependency removal, or UI restructuring has been performed.
+Phase 3 is now authorized. No porting or cleanup has been performed yet.
 
 ## Command evidence
 

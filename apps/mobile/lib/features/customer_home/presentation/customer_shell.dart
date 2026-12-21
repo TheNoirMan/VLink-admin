@@ -189,6 +189,9 @@ class _CustomerShellState extends ConsumerState<CustomerShell> {
                       final job = session.activeJob!;
                       if (job.status == JobStatus.requested) {
                         context.push('/customer/searching/${job.id}');
+                      } else if (job.status == JobStatus.completed &&
+                          job.paymentStatus == PaymentStatus.pending) {
+                        context.push(AppRoutes.payment, extra: job);
                       }
                     },
                     child: StatusChip(

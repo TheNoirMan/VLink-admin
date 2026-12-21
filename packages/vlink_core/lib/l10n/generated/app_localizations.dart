@@ -746,6 +746,900 @@ abstract class VLinkLocalizations {
   /// **'Pay pending fee'**
   String get payFeeNow;
 
+  /// No description provided for @becomeMechanicTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Become a mechanic'**
+  String get becomeMechanicTitle;
+
+  /// No description provided for @becomeMechanicSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Register your workshop or mobile service to receive nearby breakdown jobs.'**
+  String get becomeMechanicSubtitle;
+
+  /// No description provided for @shopNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop / service name'**
+  String get shopNameLabel;
+
+  /// No description provided for @experienceYearsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Experience (years)'**
+  String get experienceYearsLabel;
+
+  /// No description provided for @vehicleTypesServed.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicles you service'**
+  String get vehicleTypesServed;
+
+  /// No description provided for @serviceRadiusLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Service radius ({km} km)'**
+  String serviceRadiusLabel(int km);
+
+  /// No description provided for @uploadDocumentsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Verification documents & photos'**
+  String get uploadDocumentsTitle;
+
+  /// No description provided for @idProofLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'ID proof'**
+  String get idProofLabel;
+
+  /// No description provided for @licenseProofLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Mechanic licence'**
+  String get licenseProofLabel;
+
+  /// No description provided for @shopProofLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop proof'**
+  String get shopProofLabel;
+
+  /// No description provided for @profilePhotoLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile photo'**
+  String get profilePhotoLabel;
+
+  /// No description provided for @shopPhotoLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop photo'**
+  String get shopPhotoLabel;
+
+  /// No description provided for @submitApplication.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit application'**
+  String get submitApplication;
+
+  /// No description provided for @becomeMechanicWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Applying switches this account to mechanic mode permanently. Accounts with customer job history cannot convert.'**
+  String get becomeMechanicWarning;
+
+  /// No description provided for @rateCardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My rate card'**
+  String get rateCardTitle;
+
+  /// No description provided for @rateCardMissingBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Add prices to your rate card before going online so customers can book you.'**
+  String get rateCardMissingBanner;
+
+  /// No description provided for @offerThisService.
+  ///
+  /// In en, this message translates to:
+  /// **'Offer this service'**
+  String get offerThisService;
+
+  /// No description provided for @allowedRangeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Allowed range: {min} – {max}'**
+  String allowedRangeHint(String min, String max);
+
+  /// No description provided for @rateCardSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate card updated.'**
+  String get rateCardSaved;
+
+  /// No description provided for @goOnline.
+  ///
+  /// In en, this message translates to:
+  /// **'Go online'**
+  String get goOnline;
+
+  /// No description provided for @goOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Go offline'**
+  String get goOffline;
+
+  /// No description provided for @onlineStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Online · Receiving requests'**
+  String get onlineStatus;
+
+  /// No description provided for @offlineStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline'**
+  String get offlineStatus;
+
+  /// No description provided for @locationBackgroundExplainerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep location active while online'**
+  String get locationBackgroundExplainerTitle;
+
+  /// No description provided for @locationBackgroundExplainerBody.
+  ///
+  /// In en, this message translates to:
+  /// **'VLink uses a foreground service notification while you are online to send nearby job offers and verify pickup arrival.'**
+  String get locationBackgroundExplainerBody;
+
+  /// No description provided for @batteryOptHelpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep VLink running'**
+  String get batteryOptHelpTitle;
+
+  /// No description provided for @batteryOptHelpBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Disable battery optimization for VLink in Android Settings so your GPS keeps updating while your screen is locked.'**
+  String get batteryOptHelpBody;
+
+  /// No description provided for @duesWarningBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance owed ({amount}) is nearing the {limit} limit. Clear dues to keep receiving requests.'**
+  String duesWarningBanner(String amount, String limit);
+
+  /// No description provided for @incomingRequestsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nearby requests'**
+  String get incomingRequestsTitle;
+
+  /// No description provided for @noIncomingRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'No nearby requests right now'**
+  String get noIncomingRequests;
+
+  /// No description provided for @distanceKmLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{km} km away'**
+  String distanceKmLabel(String km);
+
+  /// No description provided for @acceptRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept'**
+  String get acceptRequest;
+
+  /// No description provided for @declineOffer.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline'**
+  String get declineOffer;
+
+  /// No description provided for @approxAreaNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Exact pickup pin is shared after you accept.'**
+  String get approxAreaNotice;
+
+  /// No description provided for @mechanicFoundTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Mechanic found'**
+  String get mechanicFoundTitle;
+
+  /// No description provided for @confirmMechanic.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm mechanic'**
+  String get confirmMechanic;
+
+  /// No description provided for @cancelFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel (free)'**
+  String get cancelFree;
+
+  /// No description provided for @newOnVlink.
+  ///
+  /// In en, this message translates to:
+  /// **'New on VLink'**
+  String get newOnVlink;
+
+  /// No description provided for @experienceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{years} yrs exp'**
+  String experienceLabel(int years);
+
+  /// No description provided for @waitingCustomerConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for customer to confirm'**
+  String get waitingCustomerConfirmTitle;
+
+  /// No description provided for @waitingCustomerConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer has about 60 seconds to confirm or cancel free.'**
+  String get waitingCustomerConfirmBody;
+
+  /// No description provided for @startNavigation.
+  ///
+  /// In en, this message translates to:
+  /// **'Start navigation'**
+  String get startNavigation;
+
+  /// No description provided for @callUser.
+  ///
+  /// In en, this message translates to:
+  /// **'Call'**
+  String get callUser;
+
+  /// No description provided for @messageUser.
+  ///
+  /// In en, this message translates to:
+  /// **'Message'**
+  String get messageUser;
+
+  /// No description provided for @etaMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{mins} min · {km} km'**
+  String etaMinutes(int mins, String km);
+
+  /// No description provided for @iveArrived.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'ve arrived'**
+  String get iveArrived;
+
+  /// No description provided for @moveWithinArrivalRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Move within {meters} m of pin ({dist} m away)'**
+  String moveWithinArrivalRange(int meters, int dist);
+
+  /// No description provided for @mechanicArrivedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your mechanic has arrived'**
+  String get mechanicArrivedTitle;
+
+  /// No description provided for @inspectingVehicleStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Inspecting your vehicle to prepare a quote…'**
+  String get inspectingVehicleStatus;
+
+  /// No description provided for @cancelWithFeeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel after arrival?'**
+  String get cancelWithFeeTitle;
+
+  /// No description provided for @cancelWithFeeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelling now charges a distance convenience fee of about {amount}.'**
+  String cancelWithFeeBody(String amount);
+
+  /// No description provided for @mechanicCancelWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelling returns the job to other mechanics and increases your cancel counter.'**
+  String get mechanicCancelWarning;
+
+  /// No description provided for @reconnectingMechanic.
+  ///
+  /// In en, this message translates to:
+  /// **'Reconnecting to mechanic location…'**
+  String get reconnectingMechanic;
+
+  /// No description provided for @startService.
+  ///
+  /// In en, this message translates to:
+  /// **'Start service'**
+  String get startService;
+
+  /// No description provided for @startInspection.
+  ///
+  /// In en, this message translates to:
+  /// **'Start inspection'**
+  String get startInspection;
+
+  /// No description provided for @quoteBuilderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Build inspection quote'**
+  String get quoteBuilderTitle;
+
+  /// No description provided for @addItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Add item'**
+  String get addItem;
+
+  /// No description provided for @itemKindLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get itemKindLabel;
+
+  /// No description provided for @kindLabour.
+  ///
+  /// In en, this message translates to:
+  /// **'Labour'**
+  String get kindLabour;
+
+  /// No description provided for @kindPart.
+  ///
+  /// In en, this message translates to:
+  /// **'Part'**
+  String get kindPart;
+
+  /// No description provided for @kindOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get kindOther;
+
+  /// No description provided for @itemDescLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get itemDescLabel;
+
+  /// No description provided for @itemQtyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Qty'**
+  String get itemQtyLabel;
+
+  /// No description provided for @itemUnitPriceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit price (₹)'**
+  String get itemUnitPriceLabel;
+
+  /// No description provided for @sendQuote.
+  ///
+  /// In en, this message translates to:
+  /// **'Send quote'**
+  String get sendQuote;
+
+  /// No description provided for @waitingQuoteApproval.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for customer approval'**
+  String get waitingQuoteApproval;
+
+  /// No description provided for @reviewQuoteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Review inspection quote'**
+  String get reviewQuoteTitle;
+
+  /// No description provided for @approveQuote.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve quote'**
+  String get approveQuote;
+
+  /// No description provided for @rejectQuote.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject quote'**
+  String get rejectQuote;
+
+  /// No description provided for @rejectQuoteFeeWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejecting this quote cancels the job and charges a convenience fee of about {amount}.'**
+  String rejectQuoteFeeWarning(String amount);
+
+  /// No description provided for @workInProgressTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Work in progress'**
+  String get workInProgressTitle;
+
+  /// No description provided for @addExtraItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Add extra items'**
+  String get addExtraItems;
+
+  /// No description provided for @extraItemsNeedApproval.
+  ///
+  /// In en, this message translates to:
+  /// **'Mechanic added extra items for approval'**
+  String get extraItemsNeedApproval;
+
+  /// No description provided for @approveExtraItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve extras'**
+  String get approveExtraItems;
+
+  /// No description provided for @declineExtraItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline extras'**
+  String get declineExtraItems;
+
+  /// No description provided for @completeJob.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete job'**
+  String get completeJob;
+
+  /// No description provided for @paymentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment'**
+  String get paymentTitle;
+
+  /// No description provided for @totalBillLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Total payable'**
+  String get totalBillLabel;
+
+  /// No description provided for @payWithRazorpay.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay with UPI / Razorpay'**
+  String get payWithRazorpay;
+
+  /// No description provided for @payCash.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'ll pay cash'**
+  String get payCash;
+
+  /// No description provided for @cashInstructionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Hand the cash to your mechanic and wait for his confirmation.'**
+  String get cashInstructionHint;
+
+  /// No description provided for @confirmingPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirming your payment…'**
+  String get confirmingPayment;
+
+  /// No description provided for @paymentPendingWebhook.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment received; confirmation pending. You will be notified shortly.'**
+  String get paymentPendingWebhook;
+
+  /// No description provided for @awaitingCustomerPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Awaiting customer payment'**
+  String get awaitingCustomerPayment;
+
+  /// No description provided for @confirmCashReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash received'**
+  String get confirmCashReceived;
+
+  /// No description provided for @cashReceivedAmountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash received (₹)'**
+  String get cashReceivedAmountLabel;
+
+  /// No description provided for @cashCommissionNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'VLink\'s commission will be deducted from your balance for cash jobs.'**
+  String get cashCommissionNotice;
+
+  /// No description provided for @cashCheckTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm cash paid'**
+  String get cashCheckTitle;
+
+  /// No description provided for @didYouPayQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Did you pay {amount} in cash?'**
+  String didYouPayQuestion(String amount);
+
+  /// No description provided for @confirmCashAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm amount'**
+  String get confirmCashAmount;
+
+  /// No description provided for @jobSummaryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Job completed & paid'**
+  String get jobSummaryTitle;
+
+  /// No description provided for @grossAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Gross bill'**
+  String get grossAmount;
+
+  /// No description provided for @vlinkCommission.
+  ///
+  /// In en, this message translates to:
+  /// **'VLink commission'**
+  String get vlinkCommission;
+
+  /// No description provided for @netEarnings.
+  ///
+  /// In en, this message translates to:
+  /// **'Net earnings'**
+  String get netEarnings;
+
+  /// No description provided for @unpaidFeeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending cancellation fee'**
+  String get unpaidFeeTitle;
+
+  /// No description provided for @payNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay now'**
+  String get payNow;
+
+  /// No description provided for @chatTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Job chat'**
+  String get chatTitle;
+
+  /// No description provided for @typeMessageHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a message…'**
+  String get typeMessageHint;
+
+  /// No description provided for @chatReadOnlyNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat is closed for completed or ended jobs.'**
+  String get chatReadOnlyNotice;
+
+  /// No description provided for @leaveReviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate your mechanic'**
+  String get leaveReviewTitle;
+
+  /// No description provided for @ratingLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a star to rate'**
+  String get ratingLabel;
+
+  /// No description provided for @commentOptionalLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Review comment (optional)'**
+  String get commentOptionalLabel;
+
+  /// No description provided for @submitReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit review'**
+  String get submitReview;
+
+  /// No description provided for @skipReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get skipReview;
+
+  /// No description provided for @replyToReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Reply to review'**
+  String get replyToReview;
+
+  /// No description provided for @sendReply.
+  ///
+  /// In en, this message translates to:
+  /// **'Send reply'**
+  String get sendReply;
+
+  /// No description provided for @reportReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Report'**
+  String get reportReview;
+
+  /// No description provided for @notificationsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get notificationsTitle;
+
+  /// No description provided for @markAllRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark all read'**
+  String get markAllRead;
+
+  /// No description provided for @earningsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Earnings & payouts'**
+  String get earningsTitle;
+
+  /// No description provided for @currentBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Current balance'**
+  String get currentBalance;
+
+  /// No description provided for @balancePayableHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Positive balance is payable to your UPI ID.'**
+  String get balancePayableHint;
+
+  /// No description provided for @balanceOwedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Negative balance is commission owed to VLink from cash jobs.'**
+  String get balanceOwedHint;
+
+  /// No description provided for @ledgerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ledger entries'**
+  String get ledgerTitle;
+
+  /// No description provided for @payoutsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Payout history'**
+  String get payoutsTitle;
+
+  /// No description provided for @payoutUpiLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Payout UPI ID'**
+  String get payoutUpiLabel;
+
+  /// No description provided for @saveUpi.
+  ///
+  /// In en, this message translates to:
+  /// **'Save UPI ID'**
+  String get saveUpi;
+
+  /// No description provided for @reviewsTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviews'**
+  String get reviewsTab;
+
+  /// No description provided for @jobDetailTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Job details'**
+  String get jobDetailTitle;
+
+  /// No description provided for @timelineTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Timeline'**
+  String get timelineTitle;
+
+  /// No description provided for @deleteAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account'**
+  String get deleteAccount;
+
+  /// No description provided for @deleteAccountConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Request account deletion? Financial records remain archived for tax compliance.'**
+  String get deleteAccountConfirm;
+
+  /// No description provided for @privacyPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy'**
+  String get privacyPolicy;
+
+  /// No description provided for @termsOfService.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of service'**
+  String get termsOfService;
+
+  /// No description provided for @adminDashboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Dashboard'**
+  String get adminDashboard;
+
+  /// No description provided for @adminMechanics.
+  ///
+  /// In en, this message translates to:
+  /// **'Mechanics'**
+  String get adminMechanics;
+
+  /// No description provided for @adminCustomers.
+  ///
+  /// In en, this message translates to:
+  /// **'Customers'**
+  String get adminCustomers;
+
+  /// No description provided for @adminLiveJobs.
+  ///
+  /// In en, this message translates to:
+  /// **'Live jobs'**
+  String get adminLiveJobs;
+
+  /// No description provided for @adminServices.
+  ///
+  /// In en, this message translates to:
+  /// **'Services & bands'**
+  String get adminServices;
+
+  /// No description provided for @adminSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get adminSettings;
+
+  /// No description provided for @adminFlags.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment flags'**
+  String get adminFlags;
+
+  /// No description provided for @adminFees.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer fees'**
+  String get adminFees;
+
+  /// No description provided for @adminPayouts.
+  ///
+  /// In en, this message translates to:
+  /// **'Payouts'**
+  String get adminPayouts;
+
+  /// No description provided for @adminLedger.
+  ///
+  /// In en, this message translates to:
+  /// **'Ledger'**
+  String get adminLedger;
+
+  /// No description provided for @adminReviews.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviews'**
+  String get adminReviews;
+
+  /// No description provided for @adminAuditLog.
+  ///
+  /// In en, this message translates to:
+  /// **'Audit log'**
+  String get adminAuditLog;
+
+  /// No description provided for @approveAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve'**
+  String get approveAction;
+
+  /// No description provided for @rejectAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject'**
+  String get rejectAction;
+
+  /// No description provided for @suspendAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Suspend'**
+  String get suspendAction;
+
+  /// No description provided for @blockUser.
+  ///
+  /// In en, this message translates to:
+  /// **'Block'**
+  String get blockUser;
+
+  /// No description provided for @unblockUser.
+  ///
+  /// In en, this message translates to:
+  /// **'Unblock'**
+  String get unblockUser;
+
+  /// No description provided for @waiveFee.
+  ///
+  /// In en, this message translates to:
+  /// **'Waive fee'**
+  String get waiveFee;
+
+  /// No description provided for @resolveFlag.
+  ///
+  /// In en, this message translates to:
+  /// **'Resolve flag'**
+  String get resolveFlag;
+
+  /// No description provided for @createPayout.
+  ///
+  /// In en, this message translates to:
+  /// **'Create payout'**
+  String get createPayout;
+
+  /// No description provided for @markPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark paid'**
+  String get markPaid;
+
+  /// No description provided for @failPayout.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark failed'**
+  String get failPayout;
+
+  /// No description provided for @addAdjustment.
+  ///
+  /// In en, this message translates to:
+  /// **'Add adjustment'**
+  String get addAdjustment;
+
+  /// No description provided for @exportCsv.
+  ///
+  /// In en, this message translates to:
+  /// **'Export CSV'**
+  String get exportCsv;
+
+  /// No description provided for @placeholderWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Placeholder value — verify before production launch.'**
+  String get placeholderWarning;
+
   /// No description provided for @errNotAuthenticated.
   ///
   /// In en, this message translates to:

@@ -9,6 +9,8 @@ build/
 **/.dart_tool/
 .env
 **/.env
+env/*.json
+!env/*.example.json
 *.jks
 *.keystore
 **/key.properties

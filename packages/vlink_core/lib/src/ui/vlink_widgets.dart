@@ -472,3 +472,154 @@ Future<bool> showConfirmDialog(
   );
   return result ?? false;
 }
+
+/// Circular countdown ring for the 60 s accept/confirm window (Spec §4).
+class CountdownRing extends StatelessWidget {
+  const CountdownRing({
+    super.key,
+    required this.remainingSeconds,
+    required this.totalSeconds,
+  });
+
+  final int remainingSeconds;
+  final int totalSeconds;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.vlinkColors;
+    final clamped = remainingSeconds.clamp(0, totalSeconds);
+    final progress = totalSeconds > 0 ? clamped / totalSeconds : 0.0;
+    return Semantics(
+      label: '$clamped seconds remaining',
+      child: SizedBox(
+        width: 64,
+        height: 64,
+        child: Stack(
+          alignment: Alignment.center,
+          children: [
+            SizedBox(
+              width: 64,
+              height: 64,
+              child: CircularProgressIndicator(
+                value: progress,
+                strokeWidth: 5,
+                backgroundColor: c.brand.withAlpha(70),
+                color: c.brandDeep,
+              ),
+            ),
+            Text(
+              '${clamped}s',
+              style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                color: c.brandInk,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Star rating display / selector supporting accessibility semantics.
+class RatingStars extends StatelessWidget {
+  const RatingStars({
+    super.key,
+    required this.rating,
+    this.onChanged,
+    this.size = 24,
+  });
+
+  final double rating;
+  final ValueChanged<int>? onChanged;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.vlinkColors;
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: List.generate(5, (index) {
+        final star = index + 1;
+        final filled = rating >= star - 0.25;
+        final icon = Icon(
+          filled ? Icons.star : Icons.star_border,
+          color: filled ? c.warning : c.brandDeep,
+          size: size,
+        );
+        if (onChanged == null) return icon;
+        return IconButton(
+          onPressed: () => onChanged!(star),
+          icon: icon,
+          tooltip: '$star',
+          constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
+        );
+      }),
+    );
+  }
+}
+
+/// Reusable bottom sheet container with consistent Aqua Splash padding and handle.
+class BottomSheetScaffold extends StatelessWidget {
+  const BottomSheetScaffold({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.vlinkColors;
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+        boxShadow: [
+          BoxShadow(
+            color: c.brandInk.withAlpha(30),
+            blurRadius: 16,
+            offset: const Offset(0, -4),
+          ),
+        ],
+      ),
+      padding: const EdgeInsets.fromLTRB(20, 10, 20, 20),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            width: 40,
+            height: 4,
+            decoration: BoxDecoration(
+              color: c.brand,
+              borderRadius: BorderRadius.circular(2),
+            ),
+          ),
+          const SizedBox(height: 12),
+          child,
+        ],
+      ),
+    );
+  }
+}
+
+/// Lightweight shimmer-free skeleton placeholder box to save bundle size.
+class LoadingSkeleton extends StatelessWidget {
+  const LoadingSkeleton({
+    super.key,
+    this.height = 20,
+    this.width = double.infinity,
+  });
+
+  final double height;
+  final double width;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      height: height,
+      width: width,
+      decoration: BoxDecoration(
+        color: context.vlinkColors.brand.withAlpha(65),
+        borderRadius: BorderRadius.circular(8),
+      ),
+    );
+  }
+}

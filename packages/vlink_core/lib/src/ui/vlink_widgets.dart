@@ -178,7 +178,8 @@ class StatusChip extends StatelessWidget {
           Flexible(
             child: Text(
               label,
-              style: Theme.of(context).textTheme.labelLarge?.copyWith(color: fg),
+              style: Theme.of(context).textTheme.labelLarge
+                  ?.copyWith(color: fg),
             ),
           ),
         ],
@@ -346,11 +347,7 @@ class LabeledTextField extends StatelessWidget {
 
 /// Centered error view with an icon, localized message, and retry button.
 class ErrorState extends StatelessWidget {
-  const ErrorState({
-    super.key,
-    required this.message,
-    this.onRetry,
-  });
+  const ErrorState({super.key, required this.message, this.onRetry});
 
   final String message;
   final VoidCallback? onRetry;
@@ -426,10 +423,7 @@ class EmptyState extends StatelessWidget {
                 style: Theme.of(context).textTheme.bodyMedium,
               ),
             ],
-            if (action != null) ...[
-              const SizedBox(height: 16),
-              action!,
-            ],
+            if (action != null) ...[const SizedBox(height: 16), action!],
           ],
         ),
       ),
@@ -509,10 +503,8 @@ class CountdownRing extends StatelessWidget {
             ),
             Text(
               '${clamped}s',
-              style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                color: c.brandInk,
-                fontWeight: FontWeight.w700,
-              ),
+              style: Theme.of(context).textTheme.titleMedium
+                  ?.copyWith(color: c.brandInk, fontWeight: FontWeight.w700),
             ),
           ],
         ),

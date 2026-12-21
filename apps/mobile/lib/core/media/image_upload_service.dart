@@ -58,9 +58,7 @@ class ImageUploadService {
         return const Err(AppError(code: 'photo_too_large'));
       }
 
-      return Ok(
-        CompressedPhoto(bytes: compressed, previewName: picked.name),
-      );
+      return Ok(CompressedPhoto(bytes: compressed, previewName: picked.name));
     } catch (error) {
       return Err(AppError.fromException(error));
     }
@@ -82,7 +80,9 @@ class ImageUploadService {
       ).join();
       final objectPath =
           '$userId/${DateTime.now().millisecondsSinceEpoch}-$suffix.$extension';
-      await client.storage.from(bucket).uploadBinary(
+      await client.storage
+          .from(bucket)
+          .uploadBinary(
             objectPath,
             bytes,
             fileOptions: FileOptions(contentType: contentType, upsert: false),

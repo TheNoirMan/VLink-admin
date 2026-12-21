@@ -69,22 +69,46 @@ class AuthService {
     }
   }
 
-  Future<Result<bool>> signInWithEmail(SupabaseClient? client, {required String email, required String password}) async {
-    if (client == null) return const Err(AppError(code: 'sign_in_missing_config'));
-    try { await client.auth.signInWithPassword(email: email.trim(), password: password); return const Ok(true); }
-    catch (error, stack) {
+  Future<Result<bool>> signInWithEmail(
+    SupabaseClient? client, {
+    required String email,
+    required String password,
+  }) async {
+    if (client == null)
+      return const Err(AppError(code: 'sign_in_missing_config'));
+    try {
+      await client.auth.signInWithPassword(
+        email: email.trim(),
+        password: password,
+      );
+      return const Ok(true);
+    } catch (error, stack) {
       await Sentry.captureException(error, stackTrace: stack);
-      if (error is AuthException && error.message.toLowerCase().contains('email not confirmed')) {
+      if (error is AuthException &&
+          error.message.toLowerCase().contains('email not confirmed')) {
         return const Err(AppError(code: 'email_confirmation_required'));
       }
       return Err(AppError.fromException(error));
     }
   }
 
-  Future<Result<bool>> signUpWithEmail(SupabaseClient? client, {required String email, required String password}) async {
-    if (client == null) return const Err(AppError(code: 'sign_in_missing_config'));
-    try { final result = await client.auth.signUp(email: email.trim(), password: password); return Ok(result.session != null); }
-    catch (error, stack) { await Sentry.captureException(error, stackTrace: stack); return Err(AppError.fromException(error)); }
+  Future<Result<bool>> signUpWithEmail(
+    SupabaseClient? client, {
+    required String email,
+    required String password,
+  }) async {
+    if (client == null)
+      return const Err(AppError(code: 'sign_in_missing_config'));
+    try {
+      final result = await client.auth.signUp(
+        email: email.trim(),
+        password: password,
+      );
+      return Ok(result.session != null);
+    } catch (error, stack) {
+      await Sentry.captureException(error, stackTrace: stack);
+      return Err(AppError.fromException(error));
+    }
   }
 
   Future<void> signOut(SupabaseClient? client) async {

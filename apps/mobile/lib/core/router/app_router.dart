@@ -96,18 +96,12 @@ final mobileRouterProvider = Provider<GoRouter>((ref) {
       return target;
     },
     routes: [
-      GoRoute(
-        path: AppRoutes.splash,
-        builder: (_, _) => const SplashScreen(),
-      ),
+      GoRoute(path: AppRoutes.splash, builder: (_, _) => const SplashScreen()),
       GoRoute(
         path: AppRoutes.welcome,
         builder: (_, _) => const WelcomeScreen(),
       ),
-      GoRoute(
-        path: AppRoutes.signIn,
-        builder: (_, _) => const SignInScreen(),
-      ),
+      GoRoute(path: AppRoutes.signIn, builder: (_, _) => const SignInScreen()),
       GoRoute(
         path: AppRoutes.completeProfile,
         builder: (_, _) => const CompleteProfileScreen(),
@@ -146,11 +140,14 @@ final mobileRouterProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: '/customer/searching/:jobId',
-        builder: (_, state) => SearchingScreen(
-          jobId: state.pathParameters['jobId']!,
-        ),
+        builder: (_, state) =>
+            SearchingScreen(jobId: state.pathParameters['jobId']!),
       ),
-      GoRoute(path: '/customer/tracking/:jobId', builder: (_, state) => TrackingScreen(jobId: state.pathParameters['jobId']!)),
+      GoRoute(
+        path: '/customer/tracking/:jobId',
+        builder: (_, state) =>
+            TrackingScreen(jobId: state.pathParameters['jobId']!),
+      ),
       GoRoute(
         path: AppRoutes.mechanicPending,
         builder: (_, _) => const MechanicPendingScreen(),
@@ -159,14 +156,38 @@ final mobileRouterProvider = Provider<GoRouter>((ref) {
         path: AppRoutes.mechanic,
         builder: (_, _) => const MechanicShell(),
       ),
-      GoRoute(path: '/mechanic/rates', builder: (_, _) => const RateCardScreen()),
-      GoRoute(path: '/mechanic/job/:jobId', builder: (_, state) => JobServiceScreen(jobId: state.pathParameters['jobId']!)),
-      GoRoute(path: '/job/:jobId/chat', builder: (_, state) => ChatScreen(jobId: state.pathParameters['jobId']!)),
-      GoRoute(path: '/notifications', builder: (_, _) => const NotificationsScreen()),
-      GoRoute(path: '/review/:jobId', builder: (_, state) => ReviewScreen(jobId: state.pathParameters['jobId']!)),
-      GoRoute(path: '/mechanic/earnings', builder: (_, _) => const EarningsScreen()),
+      GoRoute(
+        path: '/mechanic/rates',
+        builder: (_, _) => const RateCardScreen(),
+      ),
+      GoRoute(
+        path: '/mechanic/job/:jobId',
+        builder: (_, state) =>
+            JobServiceScreen(jobId: state.pathParameters['jobId']!),
+      ),
+      GoRoute(
+        path: '/job/:jobId/chat',
+        builder: (_, state) =>
+            ChatScreen(jobId: state.pathParameters['jobId']!),
+      ),
+      GoRoute(
+        path: '/notifications',
+        builder: (_, _) => const NotificationsScreen(),
+      ),
+      GoRoute(
+        path: '/review/:jobId',
+        builder: (_, state) =>
+            ReviewScreen(jobId: state.pathParameters['jobId']!),
+      ),
+      GoRoute(
+        path: '/mechanic/earnings',
+        builder: (_, _) => const EarningsScreen(),
+      ),
       GoRoute(path: '/history', builder: (_, _) => const HistoryScreen()),
-      GoRoute(path: '/mechanic/profile', builder: (_, _) => const MechanicProfileScreen()),
+      GoRoute(
+        path: '/mechanic/profile',
+        builder: (_, _) => const MechanicProfileScreen(),
+      ),
     ],
   );
 });

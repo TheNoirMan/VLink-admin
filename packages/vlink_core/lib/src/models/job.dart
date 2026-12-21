@@ -78,7 +78,8 @@ class JobDetail {
   final DateTime? cancelledAt;
 
   factory JobDetail.fromJson(Map<String, dynamic> json) {
-    final rawRejected = json['rejected_mechanic_ids'] as List<dynamic>? ?? const [];
+    final rawRejected =
+        json['rejected_mechanic_ids'] as List<dynamic>? ?? const [];
     return JobDetail(
       id: json['id'] as String,
       customerId: json['customer_id'] as String,
@@ -98,10 +99,10 @@ class JobDetail {
       routeDistanceKm: (json['route_distance_km'] as num?)?.toDouble(),
       paymentMethod: PaymentMethod.fromWire(json['payment_method'] as String?),
       paymentStatus: PaymentStatus.fromWire(json['payment_status'] as String?),
-      mechanicReportedCash:
-          (json['mechanic_reported_cash'] as num?)?.toDouble(),
-      customerDeclaredAmount:
-          (json['customer_declared_amount'] as num?)?.toDouble(),
+      mechanicReportedCash: (json['mechanic_reported_cash'] as num?)
+          ?.toDouble(),
+      customerDeclaredAmount: (json['customer_declared_amount'] as num?)
+          ?.toDouble(),
       customerDeclaredAt: _dt(json['customer_declared_at']),
       cancelFeeAmount: (json['cancel_fee_amount'] as num?)?.toDouble() ?? 0,
       cancelledBy: json['cancelled_by'] as String?,

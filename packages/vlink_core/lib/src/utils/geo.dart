@@ -16,7 +16,8 @@ class GeoPoint {
       (other.lng - lng).abs() < 1e-7;
 
   @override
-  int get hashCode => Object.hash(lat.toStringAsFixed(6), lng.toStringAsFixed(6));
+  int get hashCode =>
+      Object.hash(lat.toStringAsFixed(6), lng.toStringAsFixed(6));
 
   @override
   String toString() => 'GeoPoint($lat, $lng)';
@@ -44,7 +45,8 @@ GeoPoint? parseGeographyPoint(Object? raw) {
     if (trimmed.startsWith('{')) {
       try {
         final decoded = jsonDecode(trimmed);
-        if (decoded is Map<String, dynamic>) return parseGeographyPoint(decoded);
+        if (decoded is Map<String, dynamic>)
+          return parseGeographyPoint(decoded);
       } catch (_) {
         return null;
       }

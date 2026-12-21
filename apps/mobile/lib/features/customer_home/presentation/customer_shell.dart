@@ -46,9 +46,7 @@ class _CustomerShellState extends ConsumerState<CustomerShell> {
     });
     _viewportController.moveTo(
       CameraViewportState(
-        center: Point(
-          coordinates: Position(res.point.lng, res.point.lat),
-        ),
+        center: Point(coordinates: Position(res.point.lng, res.point.lat)),
         zoom: 14.5,
       ),
     );
@@ -251,10 +249,7 @@ class _CustomerShellState extends ConsumerState<CustomerShell> {
     );
   }
 
-  Widget _buildProfileTab(
-    VLinkLocalizations l10n,
-    VLinkSessionState session,
-  ) {
+  Widget _buildProfileTab(VLinkLocalizations l10n, VLinkSessionState session) {
     return Padding(
       padding: const EdgeInsets.all(20),
       child: Column(

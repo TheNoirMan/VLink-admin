@@ -44,12 +44,10 @@ class MechanicProfile {
       vehicleTypes: rawTypes
           .map((e) => VehicleType.fromWire(e?.toString()))
           .toList(growable: false),
-      serviceRadiusKm:
-          (json['service_radius_km'] as num?)?.toDouble() ?? 10.0,
+      serviceRadiusKm: (json['service_radius_km'] as num?)?.toDouble() ?? 10.0,
       ratingAvg: (json['rating_avg'] as num?)?.toDouble() ?? 0.0,
       ratingCount: (json['rating_count'] as num?)?.toInt() ?? 0,
-      completedJobsCount:
-          (json['completed_jobs_count'] as num?)?.toInt() ?? 0,
+      completedJobsCount: (json['completed_jobs_count'] as num?)?.toInt() ?? 0,
       cancelAfterAcceptCount:
           (json['cancel_after_accept_count'] as num?)?.toInt() ?? 0,
       payoutUpiId: json['payout_upi_id'] as String?,

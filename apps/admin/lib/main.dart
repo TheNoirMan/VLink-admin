@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:vlink_core/vlink_core.dart';
+
 import 'admin_dashboard.dart';
 import 'admin_records.dart';
 import 'admin_finance.dart';
@@ -13,10 +14,7 @@ final adminRouterProvider = Provider<GoRouter>((ref) {
   return GoRouter(
     initialLocation: '/',
     routes: [
-      GoRoute(
-        path: '/',
-        builder: (context, state) => const AdminDashboard(),
-      ),
+      GoRoute(path: '/', builder: (context, state) => const AdminDashboard()),
       GoRoute(path: '/records', builder: (_, _) => const AdminRecords()),
       GoRoute(path: '/finance', builder: (_, _) => const AdminFinance()),
       GoRoute(path: '/audit', builder: (_, _) => const AdminAudit()),
@@ -43,6 +41,7 @@ Future<void> main() async {
     runApp(const ProviderScope(child: VLinkAdminApp()));
   }
 }
+
 class VLinkAdminApp extends ConsumerWidget {
   const VLinkAdminApp({super.key});
 

@@ -49,7 +49,9 @@ class _RequestFlowScreenState extends ConsumerState<RequestFlowScreen> {
     _pin = widget.initialPoint ?? LocationService.defaultFallbackChennai;
     Future.microtask(() async {
       if (widget.initialPoint == null) {
-        final loc = await ref.read(locationServiceProvider).getCurrentOrFallback();
+        final loc = await ref
+            .read(locationServiceProvider)
+            .getCurrentOrFallback();
         if (!mounted) return;
         setState(() => _pin = loc.point);
         _moveCameraTo(_pin);
@@ -78,7 +80,9 @@ class _RequestFlowScreenState extends ConsumerState<RequestFlowScreen> {
 
   Future<void> _reverseGeocode(GeoPoint point) async {
     setState(() => _loadingAddress = true);
-    final addr = await ref.read(mapboxRestServiceProvider).reverseGeocode(point);
+    final addr = await ref
+        .read(mapboxRestServiceProvider)
+        .reverseGeocode(point);
     if (!mounted) return;
     setState(() {
       _address = addr;
@@ -114,7 +118,8 @@ class _RequestFlowScreenState extends ConsumerState<RequestFlowScreen> {
         final msg = e.code == 'photo_too_large'
             ? l10n.photoTooLargeError
             : localizeAppError(e, l10n);
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(msg)));
       },
     );
   }
@@ -135,7 +140,9 @@ class _RequestFlowScreenState extends ConsumerState<RequestFlowScreen> {
 
     String? photoPath;
     if (_photo != null) {
-      final up = await ref.read(imageUploadServiceProvider).uploadBytes(
+      final up = await ref
+          .read(imageUploadServiceProvider)
+          .uploadBytes(
             client: client,
             bucket: 'issue-photos',
             userId: userId,
@@ -223,9 +230,8 @@ class _RequestFlowScreenState extends ConsumerState<RequestFlowScreen> {
                 children: [
                   Text(
                     l10n.stepCounter(_step + 1, 4),
-                    style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                      color: colors.brandDeep,
-                    ),
+                    style: Theme.of(context).textTheme.labelLarge
+                        ?.copyWith(color: colors.brandDeep),
                   ),
                   const SizedBox(height: 4),
                   Text(
@@ -299,9 +305,8 @@ class _RequestFlowScreenState extends ConsumerState<RequestFlowScreen> {
     AsyncValue<List<Vehicle>> vehiclesAsync,
   ) {
     return vehiclesAsync.when(
-      loading: () => Center(
-        child: CircularProgressIndicator(color: colors.brandDeep),
-      ),
+      loading: () =>
+          Center(child: CircularProgressIndicator(color: colors.brandDeep)),
       error: (err, _) => ErrorState(
         message: localizeAppError(AppError.fromException(err), l10n),
         onRetry: () => ref.invalidate(myVehiclesProvider),
@@ -373,9 +378,8 @@ class _RequestFlowScreenState extends ConsumerState<RequestFlowScreen> {
     List<ServicePriceBand> bands,
   ) {
     return servicesAsync.when(
-      loading: () => Center(
-        child: CircularProgressIndicator(color: colors.brandDeep),
-      ),
+      loading: () =>
+          Center(child: CircularProgressIndicator(color: colors.brandDeep)),
       error: (err, _) => ErrorState(
         message: localizeAppError(AppError.fromException(err), l10n),
         onRetry: () => ref.invalidate(catalogServicesProvider),

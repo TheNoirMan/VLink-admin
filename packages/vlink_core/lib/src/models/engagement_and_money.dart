@@ -1,4 +1,3 @@
-
 /// Chat message matching `public.messages`.
 class ChatMessage {
   const ChatMessage({

@@ -43,8 +43,7 @@ class VLinkSessionState {
   final AppError? error;
   final String? infoMessageKey;
 
-  const VLinkSessionState.initializing()
-    : this(phase: AuthPhase.initializing);
+  const VLinkSessionState.initializing() : this(phase: AuthPhase.initializing);
 
   VLinkSessionState copyWith({
     AuthPhase? phase,
@@ -155,7 +154,9 @@ class SessionController extends Notifier<VLinkSessionState> {
     }
 
     await Sentry.configureScope((s) => s.setUser(SentryUser(id: user.id)));
-    unawaited(ref.read(pushTokenServiceProvider).syncTokenForUser(client, user.id));
+    unawaited(
+      ref.read(pushTokenServiceProvider).syncTokenForUser(client, user.id),
+    );
 
     final profileResult = await repo.fetchMyProfile(user.id);
     await profileResult.when(
@@ -171,10 +172,7 @@ class SessionController extends Notifier<VLinkSessionState> {
           return;
         }
         if (profile.isBlocked) {
-          state = VLinkSessionState(
-            phase: AuthPhase.blocked,
-            profile: profile,
-          );
+          state = VLinkSessionState(phase: AuthPhase.blocked, profile: profile);
           return;
         }
         if (!profile.isComplete) {
@@ -257,22 +255,51 @@ class SessionController extends Notifier<VLinkSessionState> {
     );
   }
 
-  Future<void> signInWithEmail({required String email, required String password}) async {
+  Future<void> signInWithEmail({
+    required String email,
+    required String password,
+  }) async {
     _hasCompletedWelcome = true;
     _awaitingEmailConfirmation = false;
     state = state.copyWith(clearError: true, clearInfo: true);
-    final result = await ref.read(authServiceProvider).signInWithEmail(ref.read(supabaseClientProvider), email: email, password: password);
-    await result.when(err: (error) async => state = state.copyWith(error: error), ok: (_) async => refresh());
+    final result = await ref
+        .read(authServiceProvider)
+        .signInWithEmail(
+          ref.read(supabaseClientProvider),
+          email: email,
+          password: password,
+        );
+    await result.when(
+      err: (error) async => state = state.copyWith(error: error),
+      ok: (_) async => refresh(),
+    );
   }
 
-  Future<void> signUpWithEmail({required String email, required String password}) async {
+  Future<void> signUpWithEmail({
+    required String email,
+    required String password,
+  }) async {
     _hasCompletedWelcome = true;
     _awaitingEmailConfirmation = false;
     state = state.copyWith(clearError: true, clearInfo: true);
-    final result = await ref.read(authServiceProvider).signUpWithEmail(ref.read(supabaseClientProvider), email: email, password: password);
-    await result.when(err: (error) async => state = state.copyWith(error: error), ok: (created) async {
-      if (created) { await refresh(); } else { _awaitingEmailConfirmation = true; state = state.copyWith(infoMessageKey: 'emailConfirmationRequired'); }
-    });
+    final result = await ref
+        .read(authServiceProvider)
+        .signUpWithEmail(
+          ref.read(supabaseClientProvider),
+          email: email,
+          password: password,
+        );
+    await result.when(
+      err: (error) async => state = state.copyWith(error: error),
+      ok: (created) async {
+        if (created) {
+          await refresh();
+        } else {
+          _awaitingEmailConfirmation = true;
+          state = state.copyWith(infoMessageKey: 'emailConfirmationRequired');
+        }
+      },
+    );
   }
 
   Future<Result<Profile>> saveProfile({
@@ -280,7 +307,8 @@ class SessionController extends Notifier<VLinkSessionState> {
     required String phone,
   }) async {
     final repo = ref.read(profileRepositoryProvider);
-    final userId = state.profile?.id ??
+    final userId =
+        state.profile?.id ??
         ref.read(supabaseClientProvider)?.auth.currentUser?.id;
     if (repo == null || userId == null) {
       return const Err(AppError(code: 'not_authenticated'));
@@ -291,10 +319,7 @@ class SessionController extends Notifier<VLinkSessionState> {
       fullName: fullName,
       phone: phone,
     );
-    await result.when(
-      ok: (_) => refresh(),
-      err: (_) async {},
-    );
+    await result.when(ok: (_) => refresh(), err: (_) async {});
     return result;
   }
 

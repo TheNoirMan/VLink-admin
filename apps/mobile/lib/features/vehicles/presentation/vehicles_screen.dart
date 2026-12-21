@@ -46,9 +46,8 @@ class _VehiclesScreenState extends ConsumerState<VehiclesScreen> {
     res.when(
       ok: (_) => ref.invalidate(myVehiclesProvider),
       err: (err) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(localizeAppError(err, l10n))),
-        );
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(localizeAppError(err, l10n))));
       },
     );
   }
@@ -69,9 +68,8 @@ class _VehiclesScreenState extends ConsumerState<VehiclesScreen> {
         label: Text(l10n.addVehicle),
       ),
       body: vehiclesAsync.when(
-        loading: () => Center(
-          child: CircularProgressIndicator(color: colors.brandDeep),
-        ),
+        loading: () =>
+            Center(child: CircularProgressIndicator(color: colors.brandDeep)),
         error: (err, _) => ErrorState(
           message: localizeAppError(AppError.fromException(err), l10n),
           onRetry: () => ref.invalidate(myVehiclesProvider),

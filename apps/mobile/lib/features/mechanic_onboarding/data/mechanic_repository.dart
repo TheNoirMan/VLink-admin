@@ -221,13 +221,11 @@ class MechanicRepository {
             .map((e) => e.wireValue)
             .toList();
       }
-      if (serviceRadiusKm != null) updates['service_radius_km'] = serviceRadiusKm;
+      if (serviceRadiusKm != null)
+        updates['service_radius_km'] = serviceRadiusKm;
       if (payoutUpiId != null) updates['payout_upi_id'] = payoutUpiId.trim();
 
-      await _client
-          .from('mechanics')
-          .update(updates)
-          .eq('user_id', mechanicId);
+      await _client.from('mechanics').update(updates).eq('user_id', mechanicId);
       return const Ok(null);
     } catch (error) {
       return Err(AppError.fromException(error));

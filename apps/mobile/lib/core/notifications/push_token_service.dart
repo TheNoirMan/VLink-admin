@@ -51,7 +51,8 @@ class PushTokenService {
     if (Firebase.apps.isEmpty) return;
     try {
       // ignore: deprecated_member_use
-      final token = _currentToken ?? await FirebaseMessaging.instance.getToken();
+      final token =
+          _currentToken ?? await FirebaseMessaging.instance.getToken();
       if (token != null && token.isNotEmpty) {
         await client.from('device_tokens').delete().eq('token', token);
       }

@@ -107,15 +107,15 @@ class _CompleteProfileScreenState extends ConsumerState<CompleteProfileScreen> {
                                 if (profile?.email != null) ...[
                                   Text(
                                     l10n.emailLabel,
-                                    style: Theme.of(
-                                      context,
-                                    ).textTheme.labelLarge,
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .labelLarge,
                                   ),
                                   Text(
                                     profile!.email!,
-                                    style: Theme.of(
-                                      context,
-                                    ).textTheme.bodyMedium,
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .bodyMedium,
                                   ),
                                 ],
                               ],

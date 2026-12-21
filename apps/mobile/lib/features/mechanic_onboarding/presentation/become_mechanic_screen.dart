@@ -61,9 +61,8 @@ class _BecomeMechanicScreenState extends ConsumerState<BecomeMechanicScreen> {
         if (photo != null) setState(() => assign(photo));
       },
       err: (e) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(localizeAppError(e, l10n))),
-        );
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(localizeAppError(e, l10n))));
       },
     );
   }
@@ -145,11 +144,8 @@ class _BecomeMechanicScreenState extends ConsumerState<BecomeMechanicScreen> {
         bytes: _shopPhoto!.bytes,
       );
       await up.when(
-        ok: (p) => repo.savePhotoRow(
-          mechanicId: userId,
-          kind: 'shop',
-          storagePath: p,
-        ),
+        ok: (p) =>
+            repo.savePhotoRow(mechanicId: userId, kind: 'shop', storagePath: p),
         err: (_) async {},
       );
     }
@@ -186,8 +182,9 @@ class _BecomeMechanicScreenState extends ConsumerState<BecomeMechanicScreen> {
                 LabeledTextField(
                   label: l10n.shopNameLabel,
                   controller: _shopCtrl,
-                  validator: (v) =>
-                      VLinkValidators.isValidName(v) ? null : l10n.shopNameLabel,
+                  validator: (v) => VLinkValidators.isValidName(v)
+                      ? null
+                      : l10n.shopNameLabel,
                 ),
                 const SizedBox(height: 14),
                 LabeledTextField(

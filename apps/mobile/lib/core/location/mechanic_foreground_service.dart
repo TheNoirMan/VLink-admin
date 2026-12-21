@@ -119,26 +119,27 @@ class MechanicForegroundService {
     await setActiveBroadcastJob(client, activeJobId);
 
     await _posSub?.cancel();
-    _posSub = Geolocator.getPositionStream(
-      locationSettings: const LocationSettings(
-        accuracy: LocationAccuracy.high,
-        distanceFilter: 5,
-      ),
-    ).listen((pos) {
-      _latestPosition = pos;
-      final point = GeoPoint(pos.latitude, pos.longitude);
-      onState(
-        MechanicPresenceState(
-          isOnline: true,
-          gpsDisabled: false,
-          lowAccuracy: pos.accuracy > 50,
-          currentPoint: point,
-          accuracyMeters: pos.accuracy,
-          activeBroadcastJobId: _broadcastJobId,
-        ),
-      );
-      _maybeBroadcastLocation(pos);
-    });
+    _posSub =
+        Geolocator.getPositionStream(
+          locationSettings: const LocationSettings(
+            accuracy: LocationAccuracy.high,
+            distanceFilter: 5,
+          ),
+        ).listen((pos) {
+          _latestPosition = pos;
+          final point = GeoPoint(pos.latitude, pos.longitude);
+          onState(
+            MechanicPresenceState(
+              isOnline: true,
+              gpsDisabled: false,
+              lowAccuracy: pos.accuracy > 50,
+              currentPoint: point,
+              accuracyMeters: pos.accuracy,
+              activeBroadcastJobId: _broadcastJobId,
+            ),
+          );
+          _maybeBroadcastLocation(pos);
+        });
 
     // Immediate initial location push + 18s server heartbeat.
     try {
@@ -184,10 +185,7 @@ class MechanicForegroundService {
     if (jobId == null) return;
 
     _broadcastChannel = client
-        .channel(
-          'job:$jobId',
-          opts: const RealtimeChannelConfig(private: true),
-        )
+        .channel('job:$jobId', opts: const RealtimeChannelConfig(private: true))
         .subscribe();
   }
 

@@ -77,7 +77,10 @@ class _SearchingScreenState extends ConsumerState<SearchingScreen>
       _error = null;
     });
 
-    final res = await repo.cancelJob(widget.jobId, reason: 'Customer cancelled');
+    final res = await repo.cancelJob(
+      widget.jobId,
+      reason: 'Customer cancelled',
+    );
     if (!mounted) return;
     await res.when(
       ok: (_) async {

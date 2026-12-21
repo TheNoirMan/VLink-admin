@@ -69,10 +69,7 @@ class _RateCardScreenState extends ConsumerState<RateCardScreen> {
     }
   }
 
-  Future<void> _saveService(
-    ServiceItem service,
-    ServicePriceBand? band,
-  ) async {
+  Future<void> _saveService(ServiceItem service, ServicePriceBand? band) async {
     final l10n = VLinkLocalizations.of(context);
     final repo = ref.read(mechanicRepositoryProvider);
     final uid = ref.read(sessionControllerProvider).profile?.id;
@@ -83,9 +80,8 @@ class _RateCardScreenState extends ConsumerState<RateCardScreen> {
     if (!service.requiresQuote && isActive) {
       price = double.tryParse(_priceCtrls[service.id]?.text.trim() ?? '');
       if (price == null) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(l10n.errPriceRequired)),
-        );
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(l10n.errPriceRequired)));
         return;
       }
       if (band != null && (price < band.minPrice || price > band.maxPrice)) {
@@ -112,15 +108,13 @@ class _RateCardScreenState extends ConsumerState<RateCardScreen> {
     if (!mounted) return;
     res.when(
       ok: (_) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(l10n.rateCardSaved)),
-        );
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(l10n.rateCardSaved)));
         _load();
       },
       err: (err) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(localizeAppError(err, l10n))),
-        );
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(localizeAppError(err, l10n))));
       },
     );
   }

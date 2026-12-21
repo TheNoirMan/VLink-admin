@@ -19,7 +19,11 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
   final _passwordController = TextEditingController();
 
   @override
-  void dispose() { _emailController.dispose(); _passwordController.dispose(); super.dispose(); }
+  void dispose() {
+    _emailController.dispose();
+    _passwordController.dispose();
+    super.dispose();
+  }
 
   Future<void> _handleSignIn() async {
     if (_signingIn) return;
@@ -34,13 +38,22 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
     final email = _emailController.text.trim();
     final password = _passwordController.text;
     if (!email.contains('@') || password.length < 6) {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Enter a valid email and a password of at least 6 characters.')));
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(
+            'Enter a valid email and a password of at least 6 characters.',
+          ),
+        ),
+      );
       return;
     }
     setState(() => _signingIn = true);
     final controller = ref.read(sessionControllerProvider.notifier);
-    if (_createAccount) { await controller.signUpWithEmail(email: email, password: password); }
-    else { await controller.signInWithEmail(email: email, password: password); }
+    if (_createAccount) {
+      await controller.signUpWithEmail(email: email, password: password);
+    } else {
+      await controller.signInWithEmail(email: email, password: password);
+    }
     if (mounted) setState(() => _signingIn = false);
   }
 
@@ -139,23 +152,46 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
                     ),
                     const SizedBox(height: 12),
                     PrimaryButton(
-                      label: _createAccount ? 'Create account' : 'Sign in with email',
-                      icon: _createAccount ? Icons.person_add_alt_1 : Icons.login,
+                      label: _createAccount
+                          ? 'Create account'
+                          : 'Sign in with email',
+                      icon: _createAccount
+                          ? Icons.person_add_alt_1
+                          : Icons.login,
                       isLoading: _signingIn,
                       onPressed: isOffline ? null : _handleEmail,
                     ),
                     Center(
                       child: TextButton(
-                        onPressed: _signingIn ? null : () => setState(() => _createAccount = !_createAccount),
-                        child: Text(_createAccount ? 'Already have an account? Sign in' : 'New to VLink? Create an account'),
+                        onPressed: _signingIn
+                            ? null
+                            : () => setState(
+                                () => _createAccount = !_createAccount,
+                              ),
+                        child: Text(
+                          _createAccount
+                              ? 'Already have an account? Sign in'
+                              : 'New to VLink? Create an account',
+                        ),
                       ),
                     ),
                     const SizedBox(height: 8),
-                    Row(children: [
-                      const Expanded(child: Divider()),
-                      Padding(padding: const EdgeInsets.symmetric(horizontal: 12), child: Text('OR', style: TextStyle(color: colors.brandDeep, fontWeight: FontWeight.w700))),
-                      const Expanded(child: Divider()),
-                    ]),
+                    Row(
+                      children: [
+                        const Expanded(child: Divider()),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 12),
+                          child: Text(
+                            'OR',
+                            style: TextStyle(
+                              color: colors.brandDeep,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ),
+                        const Expanded(child: Divider()),
+                      ],
+                    ),
                     const SizedBox(height: 8),
                     OutlinedButton.icon(
                       onPressed: isOffline || _signingIn ? null : _handleSignIn,

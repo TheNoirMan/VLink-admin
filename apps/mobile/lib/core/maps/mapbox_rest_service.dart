@@ -5,10 +5,7 @@ import 'package:http/http.dart' as http;
 import 'package:vlink_core/vlink_core.dart';
 
 class GeocodeSuggestion {
-  const GeocodeSuggestion({
-    required this.placeName,
-    required this.point,
-  });
+  const GeocodeSuggestion({required this.placeName, required this.point});
 
   final String placeName;
   final GeoPoint point;
@@ -64,16 +61,12 @@ class MapboxRestService {
     if (cached != null) return cached;
 
     try {
-      final uri = Uri.https(
-        'api.mapbox.com',
-        '/search/geocode/v6/reverse',
-        {
-          'longitude': point.lng.toString(),
-          'latitude': point.lat.toString(),
-          'limit': '1',
-          'access_token': EnvConfig.mapboxPublicToken,
-        },
-      );
+      final uri = Uri.https('api.mapbox.com', '/search/geocode/v6/reverse', {
+        'longitude': point.lng.toString(),
+        'latitude': point.lat.toString(),
+        'limit': '1',
+        'access_token': EnvConfig.mapboxPublicToken,
+      });
       final res = await _http.get(uri).timeout(const Duration(seconds: 6));
       if (res.statusCode != 200) return fallback;
       final body = jsonDecode(res.body) as Map<String, dynamic>;
@@ -112,8 +105,7 @@ class MapboxRestService {
         'country': 'in',
         'limit': '5',
         'access_token': EnvConfig.mapboxPublicToken,
-        if (proximity != null)
-          'proximity': '${proximity.lng},${proximity.lat}',
+        if (proximity != null) 'proximity': '${proximity.lng},${proximity.lat}',
       };
       final uri = Uri.https(
         'api.mapbox.com',

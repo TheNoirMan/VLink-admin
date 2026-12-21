@@ -27,7 +27,9 @@ class Vehicle {
       if (make != null && make!.trim().isNotEmpty) make!.trim(),
       if (model != null && model!.trim().isNotEmpty) model!.trim(),
     ];
-    final title = parts.isEmpty ? type.wireValue.toUpperCase() : parts.join(' ');
+    final title = parts.isEmpty
+        ? type.wireValue.toUpperCase()
+        : parts.join(' ');
     if (regNumber != null && regNumber!.trim().isNotEmpty) {
       return '$title · ${regNumber!.trim().toUpperCase()}';
     }
@@ -166,8 +168,8 @@ class AppSettings {
       broadcastRadiusKm: (map['broadcast_radius_km'] ?? 10).toDouble(),
       offerExpirySeconds: (map['offer_expiry_seconds'] ?? 180).toInt(),
       locationFreshSeconds: (map['location_fresh_seconds'] ?? 120).toInt(),
-      locationSaveIntervalSeconds:
-          (map['location_save_interval_seconds'] ?? 20).toInt(),
+      locationSaveIntervalSeconds: (map['location_save_interval_seconds'] ?? 20)
+          .toInt(),
       arrivalGeofenceM: (map['arrival_geofence_m'] ?? 100).toDouble(),
       cancelFeeBase: (map['cancel_fee_base'] ?? 20).toDouble(),
       cancelFeePerKm: (map['cancel_fee_per_km'] ?? 5).toDouble(),
@@ -177,8 +179,8 @@ class AppSettings {
       defaultCommissionPct: (map['default_commission_pct'] ?? 10).toDouble(),
       mechanicDuesBlockLimit: (map['mechanic_dues_block_limit'] ?? 500)
           .toDouble(),
-      cashDeclarationWindowHours:
-          (map['cash_declaration_window_hours'] ?? 24).toInt(),
+      cashDeclarationWindowHours: (map['cash_declaration_window_hours'] ?? 24)
+          .toInt(),
       waiveFeeOnQuoteReject: (map['waive_fee_on_quote_reject'] ?? 0) == 1,
     );
   }

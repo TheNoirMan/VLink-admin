@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
 import 'dart:async';
+
 import 'package:go_router/go_router.dart';
 import 'package:vlink_core/vlink_core.dart';
 import 'package:vlink_mobile/core/auth/session_controller.dart';
@@ -41,7 +43,10 @@ class MechanicPendingScreen extends ConsumerWidget {
                 color: colors.brandDeep,
               ),
               const SizedBox(height: 16),
-              StatusChip(label: status.wireValue, icon: Icons.verified_outlined),
+              StatusChip(
+                label: status.wireValue,
+                icon: Icons.verified_outlined,
+              ),
               const SizedBox(height: 12),
               Text(
                 body,
@@ -96,10 +101,17 @@ class _MechanicShellState extends ConsumerState<MechanicShell> {
     _offerSubscription = repo.watchOffers(id).listen((_) async {
       final result = await repo.fetchNearbyRequests();
       if (!mounted) return;
-      result.when(ok: (offers) => setState(() => _offers = offers), err: (_) {});
+      result.when(
+        ok: (offers) => setState(() => _offers = offers),
+        err: (_) {},
+      );
     });
     final result = await repo.fetchNearbyRequests();
-    if (mounted) result.when(ok: (offers) => setState(() => _offers = offers), err: (_) {});
+    if (mounted)
+      result.when(
+        ok: (offers) => setState(() => _offers = offers),
+        err: (_) {},
+      );
   }
 
   @override
@@ -114,10 +126,9 @@ class _MechanicShellState extends ConsumerState<MechanicShell> {
     if (repo == null || client == null) return;
     setState(() => _busy = true);
     if (online) {
-      final started = await ref.read(mechanicForegroundServiceProvider).startOnlineTracking(
-        client: client,
-        onState: (_) {},
-      );
+      final started = await ref
+          .read(mechanicForegroundServiceProvider)
+          .startOnlineTracking(client: client, onState: (_) {});
       if (!started) {
         if (mounted) setState(() => _busy = false);
         return;
@@ -128,8 +139,20 @@ class _MechanicShellState extends ConsumerState<MechanicShell> {
     final result = await repo.setOnline(online);
     if (!mounted) return;
     result.when(
-      ok: (_) { setState(() => _busy = false); unawaited(ref.read(sessionControllerProvider.notifier).refresh()); },
-      err: (error) { setState(() => _busy = false); ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(localizeAppError(error, VLinkLocalizations.of(context))))); },
+      ok: (_) {
+        setState(() => _busy = false);
+        unawaited(ref.read(sessionControllerProvider.notifier).refresh());
+      },
+      err: (error) {
+        setState(() => _busy = false);
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              localizeAppError(error, VLinkLocalizations.of(context)),
+            ),
+          ),
+        );
+      },
     );
   }
 
@@ -190,30 +213,65 @@ class _MechanicShellState extends ConsumerState<MechanicShell> {
                     label: const Text('Earnings & payouts'),
                   ),
                   const SizedBox(height: 20),
-                  Text('Incoming requests', style: Theme.of(context).textTheme.titleMedium),
+                  Text(
+                    'Incoming requests',
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
                   const SizedBox(height: 8),
                   if (_offers.isEmpty)
-                    const InfoCard(child: Text('No nearby requests right now.')),
-                  ..._offers.map((offer) => Card(
-                    child: ListTile(
-                      title: Text(offer.serviceName),
-                      subtitle: Text('${offer.distanceKm.toStringAsFixed(1)} km away'),
-                      trailing: FilledButton(
-                        onPressed: _busy ? null : () async {
-                          final repo = ref.read(mechanicRepositoryProvider);
-                          if (repo == null) return;
-                          setState(() => _busy = true);
-                          final result = await repo.acceptJob(offer.jobId);
-                          if (!mounted) return;
-                          result.when(
-                            ok: (_) { setState(() => _busy = false); unawaited(ref.read(sessionControllerProvider.notifier).refresh()); },
-                            err: (e) { setState(() => _busy = false); ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(localizeAppError(e, l10n)))); },
-                          );
-                        },
-                        child: const Text('Accept'),
+                    const InfoCard(
+                      child: Text('No nearby requests right now.'),
+                    ),
+                  ..._offers.map(
+                    (offer) => Card(
+                      child: ListTile(
+                        title: Text(offer.serviceName),
+                        subtitle: Text(
+                          '${offer.distanceKm.toStringAsFixed(1)} km away',
+                        ),
+                        trailing: FilledButton(
+                          onPressed: _busy
+                              ? null
+                              : () async {
+                                  final repo = ref.read(
+                                    mechanicRepositoryProvider,
+                                  );
+                                  if (repo == null) return;
+                                  setState(() => _busy = true);
+                                  final result = await repo.acceptJob(
+                                    offer.jobId,
+                                  );
+                                  if (!mounted) return;
+                                  result.when(
+                                    ok: (_) {
+                                      setState(() => _busy = false);
+                                      unawaited(
+                                        ref
+                                            .read(
+                                              sessionControllerProvider
+                                                  .notifier,
+                                            )
+                                            .refresh(),
+                                      );
+                                    },
+                                    err: (e) {
+                                      setState(() => _busy = false);
+                                      ScaffoldMessenger.of(context)
+                                          .showSnackBar(
+                                            SnackBar(
+                                              content: Text(
+                                                localizeAppError(e, l10n),
+                                              ),
+                                            ),
+                                          );
+                                    },
+                                  );
+                                },
+                          child: const Text('Accept'),
+                        ),
                       ),
                     ),
-                  )),
+                  ),
                 ],
               ),
             ),

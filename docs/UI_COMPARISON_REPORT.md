@@ -3,6 +3,20 @@
 Reference: `C:\Users\parvi\VLink-backup` (read-only)
 Target: `apps/mobile`
 Brand decision: preserve the backup layout/component language and use Aqua Splash colours with dark text.
+Additional reference: `D:\SkiiT\VLink\VLink-UI\VLink Mobile UI Design System.html`.
+
+## UI Design System HTML mapping
+
+The HTML reference is now the shared composition guide for both roles:
+
+- 390 × 844 mobile rhythm with 24 px side margins.
+- Light/dark surface hierarchy, rounded 24 px map panels, 18 px cards, and 40–48 px controls.
+- Green accent active-state pills are adapted to the approved Aqua Splash token.
+- Customer: greeting/header, map panel, mechanic markers, recenter affordance, primary help action, and bottom navigation.
+- Mechanic: Job Requests header, Online toggle, Nearby/Available segmented control, request cards with distance/time/location, and job-focused bottom navigation.
+- Shared: one primary action per surface, icon-plus-label controls, status dot/banners, pressed-state feedback, and skeleton handoff.
+
+The reference’s sample mechanics, prices, locations, and mock actions are visual-only and are not copied into the app.
 
 ## Shared surfaces
 

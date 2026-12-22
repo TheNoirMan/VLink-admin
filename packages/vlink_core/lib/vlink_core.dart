@@ -8,6 +8,7 @@ export 'src/models/engagement_and_money.dart';
 export 'src/models/enums.dart';
 export 'src/models/job.dart';
 export 'src/models/job_summary.dart';
+export 'src/models/live_location.dart';
 export 'src/models/mechanic.dart';
 export 'src/models/offers_and_rates.dart';
 export 'src/models/profile.dart';

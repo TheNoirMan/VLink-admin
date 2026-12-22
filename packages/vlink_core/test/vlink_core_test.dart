@@ -48,6 +48,22 @@ void main() {
     });
   });
 
+  group('LiveLocation', () {
+    test('parses and rejects invalid Broadcast coordinates', () {
+      final location = LiveLocation.tryParse({
+        'lat': 13.0827,
+        'lng': 80.2707,
+        'heading': 90,
+        'speed': 8.5,
+        'ts': DateTime.now().millisecondsSinceEpoch,
+      });
+      expect(location, isNotNull);
+      expect(location!.point.lat, 13.0827);
+      expect(location.heading, 90);
+      expect(LiveLocation.tryParse({'lat': 95, 'lng': 80, 'ts': 1}), isNull);
+    });
+  });
+
   group('AppError & Profile', () {
     test('maps Appendix A backend error codes including price_out_of_band', () {
       final taken = AppError.fromException(

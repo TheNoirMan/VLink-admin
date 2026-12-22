@@ -17,6 +17,8 @@ class TrackingScreen extends ConsumerStatefulWidget {
 class _TrackingScreenState extends ConsumerState<TrackingScreen> {
   JobDetail? _job;
   StreamSubscription<JobDetail>? _sub;
+  StreamSubscription<LiveLocation>? _locationSub;
+  LiveLocation? _mechanicLocation;
   bool _busy = false;
   @override
   void initState() {
@@ -38,11 +40,15 @@ class _TrackingScreenState extends ConsumerState<TrackingScreen> {
     _sub = repo.watchJob(widget.jobId).listen((job) {
       if (mounted) setState(() => _job = job);
     });
+    _locationSub = repo.watchMechanicLocation(widget.jobId).listen((location) {
+      if (mounted) setState(() => _mechanicLocation = location);
+    });
   }
 
   @override
   void dispose() {
     _sub?.cancel();
+    _locationSub?.cancel();
     super.dispose();
   }
 
@@ -116,7 +122,10 @@ class _TrackingScreenState extends ConsumerState<TrackingScreen> {
                         child: VLinkStatusBanner(
                           label: 'Live service map',
                           message: job.status == JobStatus.enRoute
-                              ? 'Your mechanic is travelling to your location.'
+                              ? (_mechanicLocation == null ||
+                                      _mechanicLocation!.isStale
+                                  ? 'Reconnecting to mechanic location…'
+                                  : 'Your mechanic is travelling to your location.')
                               : 'Tracking will update as the service progresses.',
                           icon: Icons.navigation_outlined,
                         ),

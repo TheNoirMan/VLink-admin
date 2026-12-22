@@ -270,4 +270,28 @@ class RequestRepository {
 
     return controller.stream;
   }
+
+  /// Receives the mechanic's short-lived location updates for this job.
+  ///
+  /// The channel is private; Supabase RLS decides whether the signed-in user
+  /// may receive it. The subscription is torn down with the returned stream.
+  Stream<LiveLocation> watchMechanicLocation(String jobId) {
+    final controller = StreamController<LiveLocation>();
+    final channel = _client
+        .channel('job:$jobId', opts: const RealtimeChannelConfig(private: true))
+        .onBroadcast(event: 'loc', callback: (payload) {
+          final raw = payload['payload'];
+          final data = raw is Map
+              ? Map<String, dynamic>.from(raw)
+              : Map<String, dynamic>.from(payload);
+          final location = LiveLocation.tryParse(data);
+          if (location != null && !controller.isClosed) controller.add(location);
+        })
+        .subscribe();
+
+    controller.onCancel = () async {
+      await channel.unsubscribe();
+    };
+    return controller.stream;
+  }
 }

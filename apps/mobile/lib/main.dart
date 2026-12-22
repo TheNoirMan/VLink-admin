@@ -106,6 +106,8 @@ class _VLinkMobileAppState extends ConsumerState<VLinkMobileApp>
       title: 'VLink',
       debugShowCheckedModeBanner: false,
       theme: VLinkTheme.light(),
+      darkTheme: VLinkTheme.dark(),
+      themeMode: ThemeMode.system,
       locale: locale,
       supportedLocales: VLinkLocalizations.supportedLocales,
       localizationsDelegates: VLinkLocalizations.localizationsDelegates,

@@ -81,6 +81,43 @@ class VLinkColors extends ThemeExtension<VLinkColors> {
 class VLinkTheme {
   const VLinkTheme._();
 
+  /// System dark mode keeps the approved Aqua Splash brand while switching
+  /// surfaces and text for low-light use.
+  static ThemeData dark() {
+    const colors = VLinkColors.light;
+    final scheme = ColorScheme.dark(
+      primary: colors.brand,
+      onPrimary: colors.brandInk,
+      secondary: colors.brand,
+      onSecondary: colors.brandInk,
+      surface: const Color(0xFF102326),
+      onSurface: Colors.white,
+      error: colors.error,
+    );
+    return ThemeData(
+      useMaterial3: true,
+      colorScheme: scheme,
+      scaffoldBackgroundColor: const Color(0xFF0B1719),
+      extensions: const [colors],
+      appBarTheme: const AppBarTheme(
+        backgroundColor: Color(0xFF102326),
+        foregroundColor: Colors.white,
+        elevation: 0,
+      ),
+      cardTheme: CardThemeData(
+        color: const Color(0xFF102326),
+        elevation: 2,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      ),
+      inputDecorationTheme: InputDecorationTheme(
+        filled: true,
+        fillColor: const Color(0xFF172F33),
+        border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+      ),
+      textTheme: ThemeData.dark().textTheme.apply(bodyColor: Colors.white),
+    );
+  }
+
   static ThemeData light() {
     const colors = VLinkColors.light;
 

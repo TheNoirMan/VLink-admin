@@ -149,41 +149,28 @@ class _CustomerShellState extends ConsumerState<CustomerShell> {
           child: Column(
             children: [
               if (!_hasLocationPermission)
-                InfoCard(
-                  color: colors.warning.withAlpha(30),
-                  child: Row(
-                    children: [
-                      Icon(Icons.location_off, color: colors.warning),
-                      const SizedBox(width: 8),
-                      Expanded(child: Text(l10n.locationDisabledBanner)),
-                    ],
-                  ),
+                VLinkStatusBanner(
+                  label: 'Location is off',
+                  message: l10n.locationDisabledBanner,
+                  icon: Icons.location_off,
+                  color: colors.warning,
                 ),
               if (session.openFees.isNotEmpty) ...[
                 const SizedBox(height: 8),
-                InfoCard(
-                  color: colors.warning.withAlpha(32),
-                  child: Row(
-                    children: [
-                      Icon(Icons.warning_amber, color: colors.warning),
-                      const SizedBox(width: 10),
-                      Expanded(
-                        child: Text(
-                          l10n.customerOpenFeeWarning(
-                            VLinkFormatters.inr(session.openFees.first.amount),
-                          ),
-                        ),
-                      ),
-                    ],
+                VLinkStatusBanner(
+                  label: 'Payment required',
+                  message: l10n.customerOpenFeeWarning(
+                    VLinkFormatters.inr(session.openFees.first.amount),
                   ),
+                  icon: Icons.warning_amber,
+                  color: colors.warning,
                 ),
               ],
               if (session.activeJob != null) ...[
                 const SizedBox(height: 8),
-                InfoCard(
-                  color: colors.brand.withAlpha(90),
-                  child: InkWell(
-                    onTap: () {
+                InkWell(
+                  borderRadius: BorderRadius.circular(18),
+                  onTap: () {
                       final job = session.activeJob!;
                       if (job.status == JobStatus.requested) {
                         context.push('/customer/searching/${job.id}');
@@ -191,14 +178,14 @@ class _CustomerShellState extends ConsumerState<CustomerShell> {
                           job.paymentStatus == PaymentStatus.pending) {
                         context.push(AppRoutes.payment, extra: job);
                       }
-                    },
-                    child: StatusChip(
-                      label: l10n.customerActiveJobFound(
-                        session.activeJob!.id.substring(0, 8),
-                        session.activeJob!.status.wireValue,
-                      ),
-                      icon: Icons.directions_car_outlined,
+                  },
+                  child: VLinkStatusBanner(
+                    label: 'Active service',
+                    message: l10n.customerActiveJobFound(
+                      session.activeJob!.id.substring(0, 8),
+                      session.activeJob!.status.wireValue,
                     ),
+                    icon: Icons.directions_car_outlined,
                   ),
                 ),
               ],

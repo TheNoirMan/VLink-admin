@@ -229,6 +229,58 @@ class _MechanicShellState extends ConsumerState<MechanicShell> {
                         l10n.mechanicHomeTitle,
                     style: Theme.of(context).textTheme.titleLarge,
                   ),
+                  const SizedBox(height: 12),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          'Job requests',
+                          style: Theme.of(context).textTheme.headlineSmall,
+                        ),
+                      ),
+                      Container(
+                        padding: const EdgeInsets.only(left: 12),
+                        decoration: BoxDecoration(
+                          color: Theme.of(context).colorScheme.surface,
+                          borderRadius: BorderRadius.circular(24),
+                          border: Border.all(color: context.vlinkColors.brandDeep),
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(
+                              session.mechanic?.isOnline == true
+                                  ? 'Online'
+                                  : 'Offline',
+                              style: Theme.of(context).textTheme.labelLarge,
+                            ),
+                            Switch(
+                              value: session.mechanic?.isOnline ?? false,
+                              onChanged:
+                                  isOffline || _busy ? null : _setOnline,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 12),
+                  SegmentedButton<String>(
+                    segments: const [
+                      ButtonSegment(
+                        value: 'nearby',
+                        label: Text('Nearby'),
+                        icon: Icon(Icons.near_me_outlined),
+                      ),
+                      ButtonSegment(
+                        value: 'available',
+                        label: Text('Available'),
+                        icon: Icon(Icons.check_circle_outline),
+                      ),
+                    ],
+                    selected: const {'nearby'},
+                    onSelectionChanged: (_) {},
+                  ),
                   const SizedBox(height: 8),
                   VLinkStatusBanner(
                     label: session.mechanic?.isOnline == true
@@ -245,16 +297,6 @@ class _MechanicShellState extends ConsumerState<MechanicShell> {
                         : context.vlinkColors.brandDeep,
                   ),
                   const SizedBox(height: 20),
-                  InfoCard(
-                    child: SwitchListTile(
-                      contentPadding: EdgeInsets.zero,
-                      title: const Text('Online availability'),
-                      subtitle: const Text('Receive nearby service requests'),
-                      value: session.mechanic?.isOnline ?? false,
-                      onChanged: isOffline || _busy ? null : _setOnline,
-                    ),
-                  ),
-                  const SizedBox(height: 12),
                   OutlinedButton.icon(
                     onPressed: () => context.push('/mechanic/rates'),
                     icon: const Icon(Icons.price_change_outlined),

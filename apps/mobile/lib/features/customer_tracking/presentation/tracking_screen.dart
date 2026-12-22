@@ -226,6 +226,24 @@ class _TrackingScreenState extends ConsumerState<TrackingScreen> {
                     child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
+                      Row(
+                        children: [
+                          _JobStep(label: 'Request', active: true),
+                          _JobStepLine(),
+                          _JobStep(
+                            label: 'On the way',
+                            active: job.status == JobStatus.enRoute ||
+                                job.status == JobStatus.arrived,
+                          ),
+                          _JobStepLine(),
+                          _JobStep(
+                            label: 'Service',
+                            active: job.status == JobStatus.inService ||
+                                job.status == JobStatus.completed,
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 14),
                       VLinkSectionHeader(
                         title: 'Service status',
                         subtitle: job.status.wireValue,
@@ -274,4 +292,31 @@ class _TrackingScreenState extends ConsumerState<TrackingScreen> {
             ),
     );
   }
+}
+
+class _JobStep extends StatelessWidget {
+  const _JobStep({required this.label, required this.active});
+  final String label;
+  final bool active;
+  @override
+  Widget build(BuildContext context) => Expanded(
+        child: Column(
+          children: [
+            Icon(active ? Icons.check_circle : Icons.circle_outlined,
+                size: 18,
+                color: active
+                    ? context.vlinkColors.brandDeep
+                    : context.vlinkColors.brandDeep.withAlpha(100)),
+            const SizedBox(height: 3),
+            Text(label, style: Theme.of(context).textTheme.labelSmall),
+          ],
+        ),
+      );
+}
+
+class _JobStepLine extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) => Expanded(
+        child: Divider(color: context.vlinkColors.brandDeep.withAlpha(100)),
+      );
 }

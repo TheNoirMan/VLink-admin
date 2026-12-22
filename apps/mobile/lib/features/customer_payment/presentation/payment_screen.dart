@@ -49,11 +49,12 @@ class _PaymentScreenState extends ConsumerState<PaymentScreen> {
         'retry': {'enabled': true, 'max_count': 2},
       });
     } catch (_) {
-      if (mounted)
+      if (mounted) {
         setState(() {
           _loading = false;
           _message = 'Unable to start payment. Please try again.';
         });
+      }
     }
   }
 
@@ -97,17 +98,19 @@ class _PaymentScreenState extends ConsumerState<PaymentScreen> {
     try {
       await PaymentRepository(client)
           .declareCash(jobId: widget.job.id, amount: amount);
-      if (mounted)
+      if (mounted) {
         setState(() {
           _loading = false;
           _message = 'Cash amount submitted for confirmation.';
         });
+      }
     } catch (_) {
-      if (mounted)
+      if (mounted) {
         setState(() {
           _loading = false;
           _message = 'Unable to confirm the cash amount. Please try again.';
         });
+      }
     }
   }
 
@@ -116,8 +119,9 @@ class _PaymentScreenState extends ConsumerState<PaymentScreen> {
     if (client == null ||
         response.orderId == null ||
         response.paymentId == null ||
-        response.signature == null)
+        response.signature == null) {
       return;
+    }
     setState(() {
       _loading = true;
       _message = 'Confirming your payment…';
@@ -128,26 +132,29 @@ class _PaymentScreenState extends ConsumerState<PaymentScreen> {
         paymentId: response.paymentId!,
         signature: response.signature!,
       );
-      if (mounted)
+      if (mounted) {
         setState(() {
           _loading = false;
           _message = 'Payment received. Confirmation is being updated.';
         });
+      }
     } catch (_) {
-      if (mounted)
+      if (mounted) {
         setState(() {
           _loading = false;
           _message = 'Payment received; confirmation is pending.';
         });
+      }
     }
   }
 
   void _onError(PaymentFailureResponse response) {
-    if (mounted)
+    if (mounted) {
       setState(() {
         _loading = false;
         _message = 'Payment was not completed. Please try again.';
       });
+    }
   }
 
   @override
@@ -169,6 +176,12 @@ class _PaymentScreenState extends ConsumerState<PaymentScreen> {
                   PriceText(widget.job.finalAmount ?? 0),
                 ],
               ),
+            ),
+            const SizedBox(height: 12),
+            VLinkStatusBanner(
+              label: 'Secure payment',
+              message: 'Payment is confirmed by VLink after server verification.',
+              icon: Icons.lock_outline,
             ),
             const SizedBox(height: 20),
             PrimaryButton(

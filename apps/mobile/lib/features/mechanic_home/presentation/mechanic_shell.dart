@@ -35,23 +35,20 @@ class MechanicPendingScreen extends ConsumerWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(
-                status == MechanicStatus.pending
+              VLinkStatusBanner(
+                label: switch (status) {
+                  MechanicStatus.pending => 'Pending admin review',
+                  MechanicStatus.rejected => 'Application needs attention',
+                  MechanicStatus.suspended => 'Account suspended',
+                  _ => status.wireValue,
+                },
+                message: body,
+                icon: status == MechanicStatus.pending
                     ? Icons.hourglass_top
                     : Icons.warning_amber_rounded,
-                size: 56,
-                color: colors.brandDeep,
-              ),
-              const SizedBox(height: 16),
-              StatusChip(
-                label: status.wireValue,
-                icon: Icons.verified_outlined,
-              ),
-              const SizedBox(height: 12),
-              Text(
-                body,
-                textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.bodyLarge,
+                color: status == MechanicStatus.pending
+                    ? colors.brandDeep
+                    : colors.error,
               ),
               const SizedBox(height: 24),
               PrimaryButton(
@@ -107,11 +104,12 @@ class _MechanicShellState extends ConsumerState<MechanicShell> {
       );
     });
     final result = await repo.fetchNearbyRequests();
-    if (mounted)
+    if (mounted) {
       result.when(
         ok: (offers) => setState(() => _offers = offers),
         err: (_) {},
       );
+    }
   }
 
   @override
@@ -190,18 +188,31 @@ class _MechanicShellState extends ConsumerState<MechanicShell> {
                     style: Theme.of(context).textTheme.titleLarge,
                   ),
                   const SizedBox(height: 8),
-                  Text(
-                    l10n.mechanicHomeReady,
-                    style: Theme.of(context).textTheme.bodyMedium,
+                  VLinkStatusBanner(
+                    label: session.mechanic?.isOnline == true
+                        ? 'You are online'
+                        : 'You are offline',
+                    message: session.mechanic?.isOnline == true
+                        ? 'Nearby service requests can reach you now.'
+                        : l10n.mechanicHomeReady,
+                    icon: session.mechanic?.isOnline == true
+                        ? Icons.wifi_tethering
+                        : Icons.pause_circle_outline,
+                    color: session.mechanic?.isOnline == true
+                        ? context.vlinkColors.success
+                        : context.vlinkColors.brandDeep,
                   ),
                   const SizedBox(height: 20),
-                  SwitchListTile(
-                    contentPadding: EdgeInsets.zero,
-                    title: const Text('Online'),
-                    subtitle: const Text('Receive nearby service requests'),
-                    value: session.mechanic?.isOnline ?? false,
-                    onChanged: isOffline || _busy ? null : _setOnline,
+                  InfoCard(
+                    child: SwitchListTile(
+                      contentPadding: EdgeInsets.zero,
+                      title: const Text('Online availability'),
+                      subtitle: const Text('Receive nearby service requests'),
+                      value: session.mechanic?.isOnline ?? false,
+                      onChanged: isOffline || _busy ? null : _setOnline,
+                    ),
                   ),
+                  const SizedBox(height: 12),
                   OutlinedButton.icon(
                     onPressed: () => context.push('/mechanic/rates'),
                     icon: const Icon(Icons.price_change_outlined),
@@ -213,9 +224,9 @@ class _MechanicShellState extends ConsumerState<MechanicShell> {
                     label: const Text('Earnings & payouts'),
                   ),
                   const SizedBox(height: 20),
-                  Text(
-                    'Incoming requests',
-                    style: Theme.of(context).textTheme.titleMedium,
+                  VLinkSectionHeader(
+                    title: 'Incoming requests',
+                    subtitle: 'Accept the request that best fits your route.',
                   ),
                   const SizedBox(height: 8),
                   if (_offers.isEmpty)

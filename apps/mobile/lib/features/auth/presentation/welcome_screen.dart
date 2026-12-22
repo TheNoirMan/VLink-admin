@@ -184,7 +184,6 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
                       Expanded(child: Divider(color: colors.brandDeep.withAlpha(80))),
                     ],
                   ),
-                ],
                     ],
                   ),
                 ),

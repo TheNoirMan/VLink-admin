@@ -135,6 +135,22 @@ class AuthService {
     }
   }
 
+  Future<Result<bool>> resendSignupConfirmation(
+    SupabaseClient? client, {
+    required String email,
+  }) async {
+    if (client == null) {
+      return const Err(AppError(code: 'sign_in_missing_config'));
+    }
+    try {
+      await client.auth.resend(type: OtpType.signup, email: email.trim());
+      return const Ok(true);
+    } catch (error, stack) {
+      await Sentry.captureException(error, stackTrace: stack);
+      return Err(AppError.fromException(error));
+    }
+  }
+
   Future<void> signOut(SupabaseClient? client) async {
     if (client != null) {
       await _pushTokenService.removeCurrentToken(client);

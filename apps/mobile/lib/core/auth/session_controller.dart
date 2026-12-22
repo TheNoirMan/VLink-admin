@@ -318,6 +318,22 @@ class SessionController extends Notifier<VLinkSessionState> {
     );
   }
 
+  Future<void> resendSignupConfirmation({required String email}) async {
+    state = state.copyWith(clearError: true, clearInfo: true);
+    final result = await ref
+        .read(authServiceProvider)
+        .resendSignupConfirmation(
+          ref.read(supabaseClientProvider),
+          email: email,
+        );
+    await result.when(
+      err: (error) async => state = state.copyWith(error: error),
+      ok: (_) async => state = state.copyWith(
+        infoMessageKey: 'emailConfirmationRequired',
+      ),
+    );
+  }
+
   Future<Result<Profile>> saveProfile({
     required String fullName,
     required String phone,

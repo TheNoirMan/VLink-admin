@@ -190,6 +190,20 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
                           ],
                         ),
                       ),
+                      if (session.infoMessageKey == 'emailConfirmationRequired')
+                        Align(
+                          alignment: Alignment.centerLeft,
+                          child: TextButton(
+                            onPressed: _signingIn
+                                ? null
+                                : () => ref
+                                    .read(sessionControllerProvider.notifier)
+                                    .resendSignupConfirmation(
+                                      email: _emailController.text.trim(),
+                                    ),
+                            child: const Text('Resend confirmation email'),
+                          ),
+                        ),
                     ],
                     const Spacer(),
                     if (_createAccount) ...[

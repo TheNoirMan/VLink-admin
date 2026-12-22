@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart';
 import 'package:vlink_core/vlink_core.dart';
+import 'package:vlink_mobile/core/maps/mapbox_rest_service.dart';
 import 'package:vlink_mobile/features/customer_request/data/request_repository.dart';
 
 class TrackingScreen extends ConsumerStatefulWidget {
@@ -23,6 +24,8 @@ class _TrackingScreenState extends ConsumerState<TrackingScreen> {
   PolylineAnnotationManager? _routeManager;
   PolylineAnnotation? _routeLine;
   MapboxMap? _map;
+  DirectionsRoute? _directions;
+  DateTime? _lastDirectionsAt;
   bool _busy = false;
   @override
   void initState() {
@@ -116,10 +119,24 @@ class _TrackingScreenState extends ConsumerState<TrackingScreen> {
       await _locationMarkerManager!.update(_locationMarker!);
     }
     if (pickup == null) return;
-    final route = LineString(coordinates: [
-      Position(pickup.lng, pickup.lat),
-      Position(location.point.lng, location.point.lat),
-    ]);
+    final now = DateTime.now();
+    if (_directions == null ||
+        _lastDirectionsAt == null ||
+        now.difference(_lastDirectionsAt!).inSeconds >= 8) {
+      _lastDirectionsAt = now;
+      _directions = await ref
+          .read(mapboxRestServiceProvider)
+          .fetchDirections(location.point, pickup);
+    }
+    if (!mounted) return;
+    final routePoints = _directions?.polyline.isNotEmpty == true
+        ? _directions!.polyline
+        : [pickup, location.point];
+    final route = LineString(
+      coordinates: routePoints
+          .map((point) => Position(point.lng, point.lat))
+          .toList(growable: false),
+    );
     final routeOptions = PolylineAnnotationOptions(
       geometry: route,
       lineColor: colors.brandDeep.toARGB32(),
@@ -179,7 +196,11 @@ class _TrackingScreenState extends ConsumerState<TrackingScreen> {
                               ? (_mechanicLocation == null ||
                                       _mechanicLocation!.isStale
                                   ? 'Reconnecting to mechanic location…'
-                                  : 'Your mechanic is travelling to your location.')
+                                  : _directions == null
+                                  ? 'Your mechanic is travelling to your location.'
+                                  : 'Your mechanic is travelling to your location. '
+                                      '${(_directions!.durationSeconds / 60).ceil()} min ETA'
+                                      ' · ${(_directions!.distanceMeters / 1000).toStringAsFixed(1)} km')
                               : 'Tracking will update as the service progresses.',
                           icon: Icons.navigation_outlined,
                         ),

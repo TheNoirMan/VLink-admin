@@ -43,12 +43,13 @@ class ImageUploadService {
         format: CompressFormat.jpeg,
       );
 
-      if (compressed != null && compressed.lengthInBytes > 300 * 1024) {
-        quality = 50;
+      for (final nextQuality in [50, 35, 25]) {
+        if (compressed == null || compressed.lengthInBytes <= maxBytes) break;
+        quality = nextQuality;
         compressed = await FlutterImageCompress.compressWithList(
           compressed,
-          minWidth: 1024,
-          minHeight: 1024,
+          minWidth: quality <= 35 ? 900 : 1024,
+          minHeight: quality <= 35 ? 900 : 1024,
           quality: quality,
           format: CompressFormat.jpeg,
         );

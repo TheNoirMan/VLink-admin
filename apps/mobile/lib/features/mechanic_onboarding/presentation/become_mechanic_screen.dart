@@ -193,7 +193,14 @@ class _BecomeMechanicScreenState extends ConsumerState<BecomeMechanicScreen> {
                 const SizedBox(height: 12),
                 InfoCard(
                   color: colors.warning.withAlpha(24),
-                  child: Text(l10n.becomeMechanicWarning),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Icon(Icons.lock_outline, color: colors.brandDeep),
+                      const SizedBox(width: 12),
+                      Expanded(child: Text(l10n.becomeMechanicWarning)),
+                    ],
+                  ),
                 ),
                 const SizedBox(height: 16),
                 LabeledTextField(
@@ -272,7 +279,12 @@ class _BecomeMechanicScreenState extends ConsumerState<BecomeMechanicScreen> {
                   l10n.uploadDocumentsTitle,
                   style: Theme.of(context).textTheme.titleMedium,
                 ),
-                const SizedBox(height: 8),
+                const SizedBox(height: 4),
+                Text(
+                  'Upload clear JPG or PNG images. Identity and licence documents: maximum 1 MB each. Shop photo: maximum 500 KB. Images are compressed before upload and sent privately for admin review.',
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
+                const SizedBox(height: 10),
                 Wrap(
                   spacing: 8,
                   runSpacing: 8,
@@ -287,7 +299,7 @@ class _BecomeMechanicScreenState extends ConsumerState<BecomeMechanicScreen> {
                             ? Icons.check_circle
                             : Icons.badge_outlined,
                       ),
-                      label: Text(l10n.idProofLabel),
+                      label: Text('Identity document (1 MB)'),
                     ),
                     OutlinedButton.icon(
                       onPressed: () => _pickFile(
@@ -299,7 +311,7 @@ class _BecomeMechanicScreenState extends ConsumerState<BecomeMechanicScreen> {
                             ? Icons.check_circle
                             : Icons.description_outlined,
                       ),
-                      label: Text(l10n.licenseProofLabel),
+                      label: Text('Licence document (1 MB)'),
                     ),
                     OutlinedButton.icon(
                       onPressed: () => _pickFile((p) => _shopPhoto = p),
@@ -308,7 +320,7 @@ class _BecomeMechanicScreenState extends ConsumerState<BecomeMechanicScreen> {
                             ? Icons.check_circle
                             : Icons.storefront_outlined,
                       ),
-                      label: Text(l10n.shopPhotoLabel),
+                      label: const Text('Shop photo (500 KB)'),
                     ),
                   ],
                 ),

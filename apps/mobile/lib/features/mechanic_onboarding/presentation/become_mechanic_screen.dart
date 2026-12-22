@@ -192,6 +192,16 @@ class _BecomeMechanicScreenState extends ConsumerState<BecomeMechanicScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                Row(
+                  children: [
+                    _OnboardingStep(label: 'Profile', active: true),
+                    _OnboardingLine(),
+                    _OnboardingStep(label: 'Documents', active: true),
+                    _OnboardingLine(),
+                    _OnboardingStep(label: 'Review', active: false),
+                  ],
+                ),
+                const SizedBox(height: 16),
                 Text(
                   l10n.becomeMechanicSubtitle,
                   style: Theme.of(context).textTheme.bodyLarge,
@@ -336,4 +346,31 @@ class _BecomeMechanicScreenState extends ConsumerState<BecomeMechanicScreen> {
       ),
     );
   }
+}
+
+class _OnboardingStep extends StatelessWidget {
+  const _OnboardingStep({required this.label, required this.active});
+  final String label;
+  final bool active;
+  @override
+  Widget build(BuildContext context) => Expanded(
+        child: Column(
+          children: [
+            Icon(active ? Icons.check_circle : Icons.circle_outlined,
+                size: 20,
+                color: active
+                    ? context.vlinkColors.brandDeep
+                    : context.vlinkColors.brandDeep.withAlpha(100)),
+            const SizedBox(height: 4),
+            Text(label, style: Theme.of(context).textTheme.labelSmall),
+          ],
+        ),
+      );
+}
+
+class _OnboardingLine extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) => Expanded(
+        child: Divider(color: context.vlinkColors.brandDeep.withAlpha(100)),
+      );
 }

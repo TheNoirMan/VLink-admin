@@ -181,6 +181,48 @@ class _MechanicShellState extends ConsumerState<MechanicShell> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  InfoCard(
+                    child: Row(
+                      children: [
+                        CircleAvatar(
+                          radius: 26,
+                          backgroundColor: context.vlinkColors.brand,
+                          child: Icon(Icons.build_outlined,
+                              color: context.vlinkColors.brandInk),
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                session.mechanic?.shopName ??
+                                    session.profile?.fullName ??
+                                    l10n.mechanicHomeTitle,
+                                style: Theme.of(context).textTheme.titleMedium,
+                              ),
+                              Text(
+                                session.mechanic?.isOnline == true
+                                    ? 'Ready for nearby jobs'
+                                    : 'Turn on availability to receive jobs',
+                                style: Theme.of(context).textTheme.bodyMedium,
+                              ),
+                            ],
+                          ),
+                        ),
+                        Icon(
+                          session.mechanic?.isOnline == true
+                              ? Icons.circle
+                              : Icons.circle_outlined,
+                          size: 14,
+                          color: session.mechanic?.isOnline == true
+                              ? context.vlinkColors.success
+                              : context.vlinkColors.warning,
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 16),
                   Text(
                     session.mechanic?.shopName ??
                         session.profile?.fullName ??

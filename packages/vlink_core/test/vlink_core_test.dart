@@ -76,6 +76,27 @@ void main() {
       final complete = incomplete.copyWith(phone: '9876543210');
       expect(complete.isComplete, isTrue);
     });
+
+    test('maps common email authentication failures to safe client codes', () {
+      expect(
+        AppError.fromException(
+          AuthException('Invalid login credentials'),
+        ).code,
+        'wrong_password',
+      );
+      expect(
+        AppError.fromException(
+          AuthException('User already registered'),
+        ).code,
+        'email_already_registered',
+      );
+      expect(
+        AppError.fromException(
+          AuthException('Password should be at least 6 characters'),
+        ).code,
+        'weak_password',
+      );
+    });
   });
 
   group('Geo, AppSettings & ServerClock', () {

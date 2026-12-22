@@ -69,6 +69,7 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
   Widget build(BuildContext context) {
     final l10n = VLinkLocalizations.of(context);
     final colors = context.vlinkColors;
+    final compact = MediaQuery.sizeOf(context).height < 700;
 
     return Scaffold(
       body: Stack(
@@ -162,14 +163,16 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
                     isLoading: _submitting,
                     onPressed: _continue,
                   ),
-                  const SizedBox(height: 12),
-                  SecondaryButton(
-                    label: 'I already have an account',
-                    icon: Icons.person_outline,
-                    onPressed: _submitting ? null : _continue,
-                  ),
-                  const SizedBox(height: 20),
-                  Row(
+                  if (!compact) ...[
+                    const SizedBox(height: 12),
+                    SecondaryButton(
+                      label: 'I already have an account',
+                      icon: Icons.person_outline,
+                      onPressed: _submitting ? null : _continue,
+                    ),
+                    const SizedBox(height: 20),
+                  ],
+                  if (!compact) Row(
                     children: [
                       Expanded(child: Divider(color: colors.brandDeep.withAlpha(80))),
                       Padding(

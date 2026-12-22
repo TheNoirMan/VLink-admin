@@ -227,6 +227,182 @@ class InfoCard extends StatelessWidget {
   }
 }
 
+/// Consistent section heading used across form, dashboard, and detail screens.
+class VLinkSectionHeader extends StatelessWidget {
+  const VLinkSectionHeader({
+    super.key,
+    required this.title,
+    this.subtitle,
+    this.trailing,
+  });
+
+  final String title;
+  final String? subtitle;
+  final Widget? trailing;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(title, style: Theme.of(context).textTheme.titleLarge),
+              if (subtitle != null) ...[
+                const SizedBox(height: 4),
+                Text(subtitle!, style: Theme.of(context).textTheme.bodySmall),
+              ],
+            ],
+          ),
+        ),
+        if (trailing != null) ...[
+          const SizedBox(width: 12),
+          trailing!,
+        ],
+      ],
+    );
+  }
+}
+
+/// A sticky bottom action surface with one dominant action and optional hint.
+class VLinkStickyActionBar extends StatelessWidget {
+  const VLinkStickyActionBar({
+    super.key,
+    required this.label,
+    required this.onPressed,
+    this.isLoading = false,
+    this.hint,
+    this.icon,
+  });
+
+  final String label;
+  final VoidCallback? onPressed;
+  final bool isLoading;
+  final String? hint;
+  final IconData? icon;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: Theme.of(context).colorScheme.surface,
+      elevation: 8,
+      child: SafeArea(
+        top: false,
+        minimum: const EdgeInsets.fromLTRB(16, 10, 16, 12),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (hint != null) ...[
+              Text(
+                hint!,
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+              const SizedBox(height: 8),
+            ],
+            PrimaryButton(
+              label: label,
+              onPressed: onPressed,
+              isLoading: isLoading,
+              icon: icon,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Status feedback that pairs icon, label, and explanation; never colour alone.
+class VLinkStatusBanner extends StatelessWidget {
+  const VLinkStatusBanner({
+    super.key,
+    required this.label,
+    required this.message,
+    required this.icon,
+    this.color,
+  });
+
+  final String label;
+  final String message;
+  final IconData icon;
+  final Color? color;
+
+  @override
+  Widget build(BuildContext context) {
+    final tone = color ?? context.vlinkColors.brandDeep;
+    return InfoCard(
+      color: tone.withAlpha(22),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(icon, color: tone),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(label, style: Theme.of(context).textTheme.titleMedium),
+                const SizedBox(height: 3),
+                Text(message, style: Theme.of(context).textTheme.bodyMedium),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Upload affordance with visible accepted formats and size limit.
+class VLinkUploadTile extends StatelessWidget {
+  const VLinkUploadTile({
+    super.key,
+    required this.label,
+    required this.limit,
+    required this.onPressed,
+    this.selected = false,
+    this.icon = Icons.upload_file_outlined,
+  });
+
+  final String label;
+  final String limit;
+  final VoidCallback? onPressed;
+  final bool selected;
+  final IconData icon;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.vlinkColors;
+    return OutlinedButton(
+      onPressed: onPressed,
+      style: OutlinedButton.styleFrom(
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+        alignment: Alignment.centerLeft,
+      ),
+      child: Row(
+        children: [
+          Icon(selected ? Icons.check_circle_outline : icon, color: colors.brandDeep),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(label, style: Theme.of(context).textTheme.labelLarge),
+                Text(limit, style: Theme.of(context).textTheme.bodySmall),
+              ],
+            ),
+          ),
+          const Icon(Icons.chevron_right),
+        ],
+      ),
+    );
+  }
+}
+
 /// Circular avatar that gracefully falls back to initials when no photo URL exists.
 class AvatarWithFallback extends StatelessWidget {
   const AvatarWithFallback({

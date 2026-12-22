@@ -178,6 +178,13 @@ class _BecomeMechanicScreenState extends ConsumerState<BecomeMechanicScreen> {
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.becomeMechanicTitle)),
+      bottomNavigationBar: VLinkStickyActionBar(
+        label: l10n.submitApplication,
+        isLoading: _submitting,
+        onPressed: _submit,
+        icon: Icons.send_outlined,
+        hint: 'Your documents are sent privately for admin review.',
+      ),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(20),
@@ -275,9 +282,9 @@ class _BecomeMechanicScreenState extends ConsumerState<BecomeMechanicScreen> {
                   onChanged: (v) => setState(() => _radiusKm = v),
                 ),
                 const SizedBox(height: 12),
-                Text(
-                  l10n.uploadDocumentsTitle,
-                  style: Theme.of(context).textTheme.titleMedium,
+                VLinkSectionHeader(
+                  title: l10n.uploadDocumentsTitle,
+                  subtitle: 'Clear images are compressed before upload.',
                 ),
                 const SizedBox(height: 4),
                 Text(
@@ -289,38 +296,32 @@ class _BecomeMechanicScreenState extends ConsumerState<BecomeMechanicScreen> {
                   spacing: 8,
                   runSpacing: 8,
                   children: [
-                    OutlinedButton.icon(
+                    VLinkUploadTile(
                       onPressed: () => _pickFile(
                         (p) => _idDoc = p,
                         maxBytes: ImageUploadService.maxDocBytes,
                       ),
-                      icon: Icon(
-                        _idDoc != null
-                            ? Icons.check_circle
-                            : Icons.badge_outlined,
-                      ),
-                      label: Text('Identity document (1 MB)'),
+                      selected: _idDoc != null,
+                      icon: Icons.badge_outlined,
+                      label: 'Identity document',
+                      limit: 'JPG or PNG · maximum 1 MB',
                     ),
-                    OutlinedButton.icon(
+                    VLinkUploadTile(
                       onPressed: () => _pickFile(
                         (p) => _licenseDoc = p,
                         maxBytes: ImageUploadService.maxDocBytes,
                       ),
-                      icon: Icon(
-                        _licenseDoc != null
-                            ? Icons.check_circle
-                            : Icons.description_outlined,
-                      ),
-                      label: Text('Licence document (1 MB)'),
+                      selected: _licenseDoc != null,
+                      icon: Icons.description_outlined,
+                      label: 'Licence document',
+                      limit: 'JPG or PNG · maximum 1 MB',
                     ),
-                    OutlinedButton.icon(
+                    VLinkUploadTile(
                       onPressed: () => _pickFile((p) => _shopPhoto = p),
-                      icon: Icon(
-                        _shopPhoto != null
-                            ? Icons.check_circle
-                            : Icons.storefront_outlined,
-                      ),
-                      label: const Text('Shop photo (500 KB)'),
+                      selected: _shopPhoto != null,
+                      icon: Icons.storefront_outlined,
+                      label: 'Shop photo',
+                      limit: 'JPG or PNG · maximum 500 KB',
                     ),
                   ],
                 ),
@@ -328,12 +329,7 @@ class _BecomeMechanicScreenState extends ConsumerState<BecomeMechanicScreen> {
                   const SizedBox(height: 14),
                   Text(_errorText!, style: TextStyle(color: colors.error)),
                 ],
-                const SizedBox(height: 24),
-                PrimaryButton(
-                  label: l10n.submitApplication,
-                  isLoading: _submitting,
-                  onPressed: _submit,
-                ),
+                const SizedBox(height: 88),
               ],
             ),
           ),

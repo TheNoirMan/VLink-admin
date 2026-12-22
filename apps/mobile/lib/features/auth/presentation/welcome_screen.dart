@@ -95,14 +95,14 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
             ),
           ),
           SafeArea(
-        child: Center(
-          child: ConstrainedBox(
+            child: Center(
+              child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 520),
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(28, 24, 28, 16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(28, 24, 28, 16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
               Row(
                 children: [
                   Container(
@@ -185,6 +185,9 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
                     ],
                   ),
                 ],
+                    ],
+                  ),
+                ),
               ),
             ),
           ),

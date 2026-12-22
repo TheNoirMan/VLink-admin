@@ -148,6 +148,36 @@ class _CustomerShellState extends ConsumerState<CustomerShell> {
           right: 16,
           child: Column(
             children: [
+              Row(
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Good evening',
+                          style: Theme.of(context).textTheme.bodyLarge,
+                        ),
+                        Text(
+                          'Hi, ${session.profile?.fullName?.split(' ').first ?? 'there'}',
+                          style: Theme.of(context).textTheme.headlineMedium,
+                        ),
+                      ],
+                    ),
+                  ),
+                  Material(
+                    color: Theme.of(context).colorScheme.surface,
+                    shape: const CircleBorder(),
+                    elevation: 3,
+                    child: IconButton(
+                      tooltip: 'Notifications',
+                      onPressed: () => context.push('/notifications'),
+                      icon: const Icon(Icons.notifications_none_outlined),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 12),
               Align(
                 alignment: Alignment.centerLeft,
                 child: Material(
@@ -267,15 +297,36 @@ class _CustomerShellState extends ConsumerState<CustomerShell> {
                   style: Theme.of(context).textTheme.bodyMedium,
                 ),
                 const SizedBox(height: 10),
-                PrimaryButton(
-                  label: l10n.getHelpNow,
-                  icon: Icons.sos,
-                  onPressed: isOffline
-                      ? null
-                      : () => context.push(
-                          AppRoutes.requestFlow,
-                          extra: _userCenter,
-                        ),
+                Row(
+                  children: [
+                    Expanded(
+                      child: PrimaryButton(
+                        label: 'Report a breakdown',
+                        icon: Icons.build_outlined,
+                        onPressed: isOffline
+                            ? null
+                            : () => context.push(
+                                AppRoutes.requestFlow,
+                                extra: _userCenter,
+                              ),
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: OutlinedButton.icon(
+                        onPressed: _locateUser,
+                        icon: const Icon(Icons.location_on_outlined),
+                        label: const Text('Nearby centers'),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 10),
+                VLinkSectionHeader(
+                  title: 'Last vehicle service',
+                  subtitle: session.activeJob == null
+                      ? 'No completed services yet.'
+                      : 'Active service in progress',
                 ),
               ],
             ),

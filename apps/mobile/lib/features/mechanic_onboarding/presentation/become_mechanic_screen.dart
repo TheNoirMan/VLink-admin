@@ -61,8 +61,11 @@ class _BecomeMechanicScreenState extends ConsumerState<BecomeMechanicScreen> {
         if (photo != null) setState(() => assign(photo));
       },
       err: (e) {
+        final message = e.code == 'photo_too_large'
+            ? 'That file is too large. Choose a smaller image (maximum 1 MB).'
+            : 'The document could not be selected. Try a JPG or PNG image.';
         ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text(localizeAppError(e, l10n))));
+            .showSnackBar(SnackBar(content: Text(message)));
       },
     );
   }
@@ -104,6 +107,7 @@ class _BecomeMechanicScreenState extends ConsumerState<BecomeMechanicScreen> {
     );
 
     final uploader = ref.read(imageUploadServiceProvider);
+    String? uploadError;
     if (_idDoc != null) {
       final up = await uploader.uploadBytes(
         client: client,
@@ -117,7 +121,9 @@ class _BecomeMechanicScreenState extends ConsumerState<BecomeMechanicScreen> {
           docType: 'id_proof',
           storagePath: p,
         ),
-        err: (_) async {},
+        err: (_) async {
+          uploadError = 'ID proof upload failed. Try a JPG or PNG under 1 MB.';
+        },
       );
     }
     if (_licenseDoc != null) {
@@ -133,7 +139,9 @@ class _BecomeMechanicScreenState extends ConsumerState<BecomeMechanicScreen> {
           docType: 'license',
           storagePath: p,
         ),
-        err: (_) async {},
+        err: (_) async {
+          uploadError = 'Licence upload failed. Try a JPG or PNG under 1 MB.';
+        },
       );
     }
     if (_shopPhoto != null) {
@@ -146,11 +154,20 @@ class _BecomeMechanicScreenState extends ConsumerState<BecomeMechanicScreen> {
       await up.when(
         ok: (p) =>
             repo.savePhotoRow(mechanicId: userId, kind: 'shop', storagePath: p),
-        err: (_) async {},
+        err: (_) async {
+          uploadError = 'Shop photo upload failed. Try a JPG or PNG under 500 KB.';
+        },
       );
     }
 
     if (!mounted) return;
+    if (uploadError != null) {
+      setState(() {
+        _submitting = false;
+        _errorText = uploadError;
+      });
+      return;
+    }
     await ref.read(sessionControllerProvider.notifier).refresh();
   }
 

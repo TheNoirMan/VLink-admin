@@ -60,7 +60,7 @@ class ImageUploadService {
 
       return Ok(CompressedPhoto(bytes: compressed, previewName: picked.name));
     } catch (error) {
-      return Err(AppError.fromException(error));
+      return Err(AppError(code: 'upload_failed', detail: error.toString()));
     }
   }
 
@@ -89,7 +89,7 @@ class ImageUploadService {
           );
       return Ok(objectPath);
     } catch (error) {
-      return Err(AppError.fromException(error));
+      return Err(AppError(code: 'upload_failed', detail: error.toString()));
     }
   }
 }

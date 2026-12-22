@@ -141,10 +141,11 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
             child: SafeArea(
               child: Padding(
                 padding: const EdgeInsets.all(24),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Spacer(),
+                child: SingleChildScrollView(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                    const SizedBox(height: 12),
                     SegmentedButton<String>(
                       segments: const [
                         ButtonSegment(value: 'customer', label: Text('Customer'), icon: Icon(Icons.person_outline)),
@@ -205,7 +206,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
                           ),
                         ),
                     ],
-                    const Spacer(),
+                    const SizedBox(height: 20),
                     if (_createAccount) ...[
                       TextField(
                         controller: _nameController,
@@ -308,7 +309,8 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
                         label: Text(l10n.signInWithGoogle),
                       ),
                     ],
-                  ],
+                    ],
+                  ),
                 ),
               ),
             ),

@@ -67,7 +67,10 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Sign in to VLink'), findsOneWidget);
-    expect(find.text('Continue with Google'), findsOneWidget);
+    expect(
+      find.text('Continue with Google'),
+      EnvConfig.googleWebClientId.isEmpty ? findsNothing : findsOneWidget,
+    );
   });
 
   testWidgets('Complete Profile validates phone in English and Tamil', (
@@ -164,7 +167,7 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      expect(find.text('Verification in progress'), findsOneWidget);
+      expect(find.text('Pending admin review'), findsOneWidget);
 
       await tester.pumpWidget(
         _appWithSession(

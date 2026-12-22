@@ -148,6 +148,39 @@ class _CustomerShellState extends ConsumerState<CustomerShell> {
           right: 16,
           child: Column(
             children: [
+              Align(
+                alignment: Alignment.centerLeft,
+                child: Material(
+                  elevation: 3,
+                  color: Theme.of(context).colorScheme.surface,
+                  borderRadius: BorderRadius.circular(22),
+                  child: InkWell(
+                    borderRadius: BorderRadius.circular(22),
+                    onTap: _locateUser,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 14,
+                        vertical: 10,
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(Icons.location_on_outlined,
+                              size: 18, color: colors.brandDeep),
+                          const SizedBox(width: 8),
+                          Text(
+                            _hasLocationPermission
+                                ? 'Current location'
+                                : 'Location access needed',
+                            style: Theme.of(context).textTheme.labelLarge,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 10),
               if (!_hasLocationPermission)
                 VLinkStatusBanner(
                   label: 'Location is off',
@@ -213,9 +246,25 @@ class _CustomerShellState extends ConsumerState<CustomerShell> {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                Center(
+                  child: Container(
+                    width: 36,
+                    height: 4,
+                    decoration: BoxDecoration(
+                      color: colors.brandDeep.withAlpha(90),
+                      borderRadius: BorderRadius.circular(4),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 12),
                 Text(
                   l10n.customerHomeTitle,
                   style: Theme.of(context).textTheme.titleMedium,
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  'Roadside help, right where you are',
+                  style: Theme.of(context).textTheme.bodyMedium,
                 ),
                 const SizedBox(height: 10),
                 PrimaryButton(

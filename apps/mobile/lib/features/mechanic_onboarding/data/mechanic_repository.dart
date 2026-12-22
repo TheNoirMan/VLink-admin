@@ -25,7 +25,7 @@ class MechanicRepository {
   }) {
     return callRpc<void>(
       _client,
-      'become_mechanic',
+      'submit_mechanic_application',
       params: {
         'p_shop_name': shopName.trim(),
         'p_experience_years': experienceYears,
@@ -221,8 +221,9 @@ class MechanicRepository {
             .map((e) => e.wireValue)
             .toList();
       }
-      if (serviceRadiusKm != null)
+      if (serviceRadiusKm != null) {
         updates['service_radius_km'] = serviceRadiusKm;
+      }
       if (payoutUpiId != null) updates['payout_upi_id'] = payoutUpiId.trim();
 
       await _client.from('mechanics').update(updates).eq('user_id', mechanicId);

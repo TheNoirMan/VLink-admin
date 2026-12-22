@@ -74,8 +74,9 @@ class AuthService {
     required String email,
     required String password,
   }) async {
-    if (client == null)
+    if (client == null) {
       return const Err(AppError(code: 'sign_in_missing_config'));
+    }
     try {
       await client.auth.signInWithPassword(
         email: email.trim(),
@@ -96,15 +97,38 @@ class AuthService {
     SupabaseClient? client, {
     required String email,
     required String password,
+    required String fullName,
+    required String accountType,
   }) async {
-    if (client == null)
+    if (client == null) {
       return const Err(AppError(code: 'sign_in_missing_config'));
+    }
     try {
       final result = await client.auth.signUp(
         email: email.trim(),
         password: password,
+        data: {
+          'full_name': fullName.trim(),
+          'account_type': accountType,
+        },
       );
       return Ok(result.session != null);
+    } catch (error, stack) {
+      await Sentry.captureException(error, stackTrace: stack);
+      return Err(AppError.fromException(error));
+    }
+  }
+
+  Future<Result<bool>> resetPassword(
+    SupabaseClient? client, {
+    required String email,
+  }) async {
+    if (client == null) {
+      return const Err(AppError(code: 'sign_in_missing_config'));
+    }
+    try {
+      await client.auth.resetPasswordForEmail(email.trim());
+      return const Ok(true);
     } catch (error, stack) {
       await Sentry.captureException(error, stackTrace: stack);
       return Err(AppError.fromException(error));

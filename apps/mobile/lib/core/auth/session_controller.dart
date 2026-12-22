@@ -278,6 +278,8 @@ class SessionController extends Notifier<VLinkSessionState> {
   Future<void> signUpWithEmail({
     required String email,
     required String password,
+    required String fullName,
+    required String accountType,
   }) async {
     _hasCompletedWelcome = true;
     _awaitingEmailConfirmation = false;
@@ -288,6 +290,8 @@ class SessionController extends Notifier<VLinkSessionState> {
           ref.read(supabaseClientProvider),
           email: email,
           password: password,
+          fullName: fullName,
+          accountType: accountType,
         );
     await result.when(
       err: (error) async => state = state.copyWith(error: error),
@@ -299,6 +303,18 @@ class SessionController extends Notifier<VLinkSessionState> {
           state = state.copyWith(infoMessageKey: 'emailConfirmationRequired');
         }
       },
+    );
+  }
+
+  Future<void> resetPassword({required String email}) async {
+    state = state.copyWith(clearError: true, clearInfo: true);
+    final result = await ref
+        .read(authServiceProvider)
+        .resetPassword(ref.read(supabaseClientProvider), email: email);
+    await result.when(
+      err: (error) async => state = state.copyWith(error: error),
+      ok: (_) async =>
+          state = state.copyWith(infoMessageKey: 'passwordResetSent'),
     );
   }
 

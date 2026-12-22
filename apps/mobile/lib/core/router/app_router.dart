@@ -22,6 +22,7 @@ import 'package:vlink_mobile/features/reviews/presentation/review_screen.dart';
 import 'package:vlink_mobile/features/mechanic_earnings/presentation/earnings_screen.dart';
 import 'package:vlink_mobile/features/history/presentation/history_screen.dart';
 import 'package:vlink_mobile/features/mechanic_profile/presentation/mechanic_profile_screen.dart';
+import 'package:vlink_mobile/features/mechanic_onboarding/presentation/become_mechanic_screen.dart';
 
 class AppRoutes {
   const AppRoutes._();
@@ -38,6 +39,7 @@ class AppRoutes {
   static const requestFlow = '/customer/request';
   static const payment = '/customer/payment';
   static const mechanicPending = '/mechanic/pending';
+  static const mechanicApplication = '/mechanic/application';
   static const mechanic = '/mechanic';
 }
 
@@ -87,7 +89,9 @@ final mobileRouterProvider = Provider<GoRouter>((ref) {
         AuthPhase.incompleteProfile => AppRoutes.completeProfile,
         AuthPhase.adminOnMobile => AppRoutes.adminNotice,
         AuthPhase.customer => AppRoutes.customer,
-        AuthPhase.mechanicPending => AppRoutes.mechanicPending,
+        AuthPhase.mechanicPending => session.mechanic?.shopName == null
+            ? AppRoutes.mechanicApplication
+            : AppRoutes.mechanicPending,
         AuthPhase.mechanicApproved => AppRoutes.mechanic,
         AuthPhase.error => AppRoutes.error,
       };
@@ -147,6 +151,10 @@ final mobileRouterProvider = Provider<GoRouter>((ref) {
         path: '/customer/tracking/:jobId',
         builder: (_, state) =>
             TrackingScreen(jobId: state.pathParameters['jobId']!),
+      ),
+      GoRoute(
+        path: AppRoutes.mechanicApplication,
+        builder: (_, _) => const BecomeMechanicScreen(),
       ),
       GoRoute(
         path: AppRoutes.mechanicPending,

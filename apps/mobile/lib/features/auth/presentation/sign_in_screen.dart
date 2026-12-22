@@ -6,7 +6,9 @@ import 'package:vlink_mobile/core/supabase/supabase_provider.dart';
 
 /// C2 Sign-in screen (Google OAuth only per Spec §2).
 class SignInScreen extends ConsumerStatefulWidget {
-  const SignInScreen({super.key});
+  const SignInScreen({this.initialAccountType = 'customer', super.key});
+
+  final String initialAccountType;
 
   @override
   ConsumerState<SignInScreen> createState() => _SignInScreenState();
@@ -15,13 +17,18 @@ class SignInScreen extends ConsumerStatefulWidget {
 class _SignInScreenState extends ConsumerState<SignInScreen> {
   bool _signingIn = false;
   bool _createAccount = false;
+  late String _accountType = widget.initialAccountType;
   final _emailController = TextEditingController();
+  final _nameController = TextEditingController();
   final _passwordController = TextEditingController();
+  final _confirmPasswordController = TextEditingController();
 
   @override
   void dispose() {
     _emailController.dispose();
+    _nameController.dispose();
     _passwordController.dispose();
+    _confirmPasswordController.dispose();
     super.dispose();
   }
 
@@ -37,23 +44,59 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
   Future<void> _handleEmail() async {
     final email = _emailController.text.trim();
     final password = _passwordController.text;
-    if (!email.contains('@') || password.length < 6) {
+    final confirmPassword = _confirmPasswordController.text;
+    if (!RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(email)) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Enter a valid email address.')),
+      );
+      return;
+    }
+    if (password.length < 6) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text(
-            'Enter a valid email and a password of at least 6 characters.',
-          ),
+          content: Text('Password must be at least 6 characters.'),
         ),
       );
+      return;
+    }
+    if (_createAccount && _nameController.text.trim().isEmpty) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text('Enter your full name.')));
+      return;
+    }
+    if (_createAccount && password != confirmPassword) {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Passwords do not match.')));
       return;
     }
     setState(() => _signingIn = true);
     final controller = ref.read(sessionControllerProvider.notifier);
     if (_createAccount) {
-      await controller.signUpWithEmail(email: email, password: password);
+      await controller.signUpWithEmail(
+        email: email,
+        password: password,
+        fullName: _nameController.text.trim(),
+        accountType: _accountType,
+      );
     } else {
       await controller.signInWithEmail(email: email, password: password);
     }
+    if (mounted) setState(() => _signingIn = false);
+  }
+
+  Future<void> _forgotPassword() async {
+    final email = _emailController.text.trim();
+    if (!RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(email)) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Enter your email address first.')),
+      );
+      return;
+    }
+    setState(() => _signingIn = true);
+    await ref
+        .read(sessionControllerProvider.notifier)
+        .resetPassword(email: email);
     if (mounted) setState(() => _signingIn = false);
   }
 
@@ -68,7 +111,13 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
     bool isError = false;
     if (session.error != null) {
       isError = true;
-      feedbackMessage = session.error!.code == 'email_confirmation_required'
+      feedbackMessage = session.error!.code == 'wrong_password'
+          ? 'The email or password is incorrect.'
+          : session.error!.code == 'email_already_registered'
+          ? 'This email is already registered. Sign in instead.'
+          : session.error!.code == 'weak_password'
+          ? 'Choose a stronger password with at least 6 characters.'
+          : session.error!.code == 'email_confirmation_required'
           ? 'Please confirm your email address before signing in.'
           : session.error!.code == 'sign_in_missing_config'
           ? l10n.signInMissingConfig
@@ -79,6 +128,8 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
       feedbackMessage = l10n.signInUseBrowserFallback;
     } else if (session.infoMessageKey == 'emailConfirmationRequired') {
       feedbackMessage = 'Account created. Check your email to confirm your address, then sign in.';
+    } else if (session.infoMessageKey == 'passwordResetSent') {
+      feedbackMessage = 'Check your email for a password reset link.';
     }
 
     return Scaffold(
@@ -94,6 +145,17 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     const Spacer(),
+                    SegmentedButton<String>(
+                      segments: const [
+                        ButtonSegment(value: 'customer', label: Text('Customer'), icon: Icon(Icons.person_outline)),
+                        ButtonSegment(value: 'mechanic', label: Text('Mechanic'), icon: Icon(Icons.build_outlined)),
+                      ],
+                      selected: {_accountType},
+                      onSelectionChanged: _signingIn
+                          ? null
+                          : (value) => setState(() => _accountType = value.first),
+                    ),
+                    const SizedBox(height: 16),
                     StatusChip(
                       label: l10n.tagline,
                       icon: Icons.verified_user_outlined,
@@ -130,6 +192,17 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
                       ),
                     ],
                     const Spacer(),
+                    if (_createAccount) ...[
+                      TextField(
+                        controller: _nameController,
+                        textCapitalization: TextCapitalization.words,
+                        decoration: const InputDecoration(
+                          labelText: 'Full name',
+                          prefixIcon: Icon(Icons.person_outline),
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                    ],
                     TextField(
                       controller: _emailController,
                       keyboardType: TextInputType.emailAddress,
@@ -151,6 +224,25 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
                       ),
                     ),
                     const SizedBox(height: 12),
+                    if (!_createAccount)
+                      Align(
+                        alignment: Alignment.centerRight,
+                        child: TextButton(
+                          onPressed: _signingIn ? null : _forgotPassword,
+                          child: const Text('Forgot password?'),
+                        ),
+                      ),
+                    if (_createAccount) ...[
+                      TextField(
+                        controller: _confirmPasswordController,
+                        obscureText: true,
+                        decoration: const InputDecoration(
+                          labelText: 'Confirm password',
+                          prefixIcon: Icon(Icons.lock_outline),
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                    ],
                     PrimaryButton(
                       label: _createAccount
                           ? 'Create account'
@@ -175,29 +267,33 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
                         ),
                       ),
                     ),
-                    const SizedBox(height: 8),
-                    Row(
-                      children: [
-                        const Expanded(child: Divider()),
-                        Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 12),
-                          child: Text(
-                            'OR',
-                            style: TextStyle(
-                              color: colors.brandDeep,
-                              fontWeight: FontWeight.w700,
+                    if (EnvConfig.googleWebClientId.isNotEmpty) ...[
+                      const SizedBox(height: 8),
+                      Row(
+                        children: [
+                          const Expanded(child: Divider()),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 12),
+                            child: Text(
+                              'OR',
+                              style: TextStyle(
+                                color: colors.brandDeep,
+                                fontWeight: FontWeight.w700,
+                              ),
                             ),
                           ),
-                        ),
-                        const Expanded(child: Divider()),
-                      ],
-                    ),
-                    const SizedBox(height: 8),
-                    OutlinedButton.icon(
-                      onPressed: isOffline || _signingIn ? null : _handleSignIn,
-                      icon: const Icon(Icons.login),
-                      label: Text(l10n.signInWithGoogle),
-                    ),
+                          const Expanded(child: Divider()),
+                        ],
+                      ),
+                      const SizedBox(height: 8),
+                      OutlinedButton.icon(
+                        onPressed: isOffline || _signingIn
+                            ? null
+                            : _handleSignIn,
+                        icon: const Icon(Icons.login),
+                        label: Text(l10n.signInWithGoogle),
+                      ),
+                    ],
                   ],
                 ),
               ),

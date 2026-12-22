@@ -24,6 +24,7 @@ class _TrackingScreenState extends ConsumerState<TrackingScreen> {
   PolylineAnnotationManager? _routeManager;
   PolylineAnnotation? _routeLine;
   MapboxMap? _map;
+  bool _usedStockMapStyle = false;
   DirectionsRoute? _directions;
   DateTime? _lastDirectionsAt;
   bool _busy = false;
@@ -93,6 +94,13 @@ class _TrackingScreenState extends ConsumerState<TrackingScreen> {
 
   void _openChat(BuildContext context) {
     Navigator.of(context).pushNamed('/job/${widget.jobId}/chat');
+  }
+
+  void _fallbackMapStyle(MapLoadingErrorEventData _) {
+    final map = _map;
+    if (map == null || _usedStockMapStyle) return;
+    _usedStockMapStyle = true;
+    unawaited(map.loadStyleURI('mapbox://styles/mapbox/navigation-day-v1'));
   }
 
   Future<void> _renderLiveLocation(MapboxMap map) async {
@@ -179,6 +187,7 @@ class _TrackingScreenState extends ConsumerState<TrackingScreen> {
                             _map = map;
                             unawaited(_renderLiveLocation(map));
                           },
+                          onMapLoadErrorListener: _fallbackMapStyle,
                         )
                       else
                         Container(

@@ -218,6 +218,22 @@ Expected: Play Store download remains under 20 MB; no videos/heavy animation ass
 
 ## Evidence record template
 
+### M-15a Mapbox style fallback
+
+1. Run with a valid Mapbox token and an intentionally invalid custom `MAPBOX_STYLE_URL`.
+2. Open live tracking for a job with a pickup coordinate.
+3. Capture the Mapbox load error and observe the map after retry.
+
+Expected: the configured style is attempted once, then `mapbox://styles/mapbox/navigation-day-v1` loads and the map is not blank. Status: **Not verified; needs device/emulator test**.
+
+### M-15b Road route and ETA
+
+1. Keep both apps online with a valid Mapbox token while the mechanic moves.
+2. Observe route geometry, ETA, and distance as Broadcast locations arrive.
+3. Repeat with Directions unavailable.
+
+Expected: road geometry and ETA refresh during movement; unavailable Directions falls back to a direct line without crashing. Status: **Not verified; needs device/network test**.
+
 For each test, record:
 
 ```text

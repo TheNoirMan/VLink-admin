@@ -202,6 +202,16 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
                           ? null
                           : (value) => setState(() => _accountType = value.first),
                     ),
+                    const SizedBox(height: 10),
+                    Text(
+                      _accountType == 'mechanic'
+                          ? 'Mechanic account'
+                          : 'Customer account',
+                      style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                            color: colors.brand,
+                            fontWeight: FontWeight.w700,
+                          ),
+                    ),
                     const SizedBox(height: 16),
                     StatusChip(
                       label: l10n.tagline,

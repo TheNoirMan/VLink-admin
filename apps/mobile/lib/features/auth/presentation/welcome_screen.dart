@@ -128,6 +128,15 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
                   ),
                 ],
               ),
+                  if (compact) ...[
+                    const SizedBox(height: 16),
+                    PrimaryButton(
+                      label: l10n.welcomeGetStarted,
+                      icon: Icons.arrow_forward,
+                      isLoading: _submitting,
+                      onPressed: _continue,
+                    ),
+                  ],
                   const SizedBox(height: 24),
                   Text(
                     l10n.welcomeHeadline,
@@ -158,13 +167,15 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
                     ],
                     ),
                   ),
-                  const SizedBox(height: 20),
-                  PrimaryButton(
-                    label: l10n.welcomeGetStarted,
-                    icon: Icons.arrow_forward,
-                    isLoading: _submitting,
-                    onPressed: _continue,
-                  ),
+                  if (!compact) ...[
+                    const SizedBox(height: 20),
+                    PrimaryButton(
+                      label: l10n.welcomeGetStarted,
+                      icon: Icons.arrow_forward,
+                      isLoading: _submitting,
+                      onPressed: _continue,
+                    ),
+                  ],
                   if (!compact) ...[
                     const SizedBox(height: 12),
                     SecondaryButton(

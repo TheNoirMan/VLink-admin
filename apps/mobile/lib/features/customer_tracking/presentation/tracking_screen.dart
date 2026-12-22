@@ -2,7 +2,9 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart';
 import 'package:vlink_core/vlink_core.dart';
+import 'package:vlink_mobile/core/config/env_config.dart';
 import 'package:vlink_mobile/features/customer_request/data/request_repository.dart';
 
 class TrackingScreen extends ConsumerStatefulWidget {
@@ -72,6 +74,10 @@ class _TrackingScreenState extends ConsumerState<TrackingScreen> {
     );
   }
 
+  void _openChat(BuildContext context) {
+    Navigator.of(context).pushNamed('/job/${widget.jobId}/chat');
+  }
+
   @override
   Widget build(BuildContext context) {
     final job = _job;
@@ -82,20 +88,59 @@ class _TrackingScreenState extends ConsumerState<TrackingScreen> {
           : Column(
               children: [
                 Expanded(
-                  child: Container(
-                    color: context.vlinkColors.brandTint,
-                    alignment: Alignment.center,
-                    child: const Icon(Icons.map_outlined, size: 88),
+                  child: Stack(
+                    children: [
+                      if (EnvConfig.hasMapboxToken && job.pickup != null)
+                        MapWidget(
+                          styleUri: EnvConfig.mapboxStyleUrl,
+                          cameraOptions: CameraOptions(
+                            center: Point(
+                              coordinates: Position(
+                                job.pickup!.lng,
+                                job.pickup!.lat,
+                              ),
+                            ),
+                            zoom: 14,
+                          ),
+                        )
+                      else
+                        Container(
+                          color: context.vlinkColors.brandTint,
+                          alignment: Alignment.center,
+                          child: const Icon(Icons.map_outlined, size: 88),
+                        ),
+                      Positioned(
+                        top: 16,
+                        left: 16,
+                        right: 16,
+                        child: VLinkStatusBanner(
+                          label: 'Live service map',
+                          message: job.status == JobStatus.enRoute
+                              ? 'Your mechanic is travelling to your location.'
+                              : 'Tracking will update as the service progresses.',
+                          icon: Icons.navigation_outlined,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
-                Padding(
-                  padding: const EdgeInsets.all(20),
-                  child: Column(
+                Material(
+                  elevation: 10,
+                  color: Theme.of(context).colorScheme.surface,
+                  child: SafeArea(
+                    top: false,
+                    minimum: const EdgeInsets.fromLTRB(20, 16, 20, 16),
+                    child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      Text(
-                        'Status: ${job.status.wireValue}',
-                        style: Theme.of(context).textTheme.titleLarge,
+                      VLinkSectionHeader(
+                        title: 'Service status',
+                        subtitle: job.status.wireValue,
+                        trailing: IconButton(
+                          tooltip: 'Open chat',
+                          onPressed: () => _openChat(context),
+                          icon: const Icon(Icons.chat_bubble_outline),
+                        ),
                       ),
                       const SizedBox(height: 12),
                       if (job.status == JobStatus.accepted)
@@ -129,6 +174,7 @@ class _TrackingScreenState extends ConsumerState<TrackingScreen> {
                         ),
                       ],
                     ],
+                    ),
                   ),
                 ),
               ],

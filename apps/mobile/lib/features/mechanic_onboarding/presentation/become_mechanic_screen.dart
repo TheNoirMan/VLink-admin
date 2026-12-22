@@ -51,7 +51,6 @@ class _BecomeMechanicScreenState extends ConsumerState<BecomeMechanicScreen> {
     ValueChanged<CompressedPhoto> assign, {
     int maxBytes = ImageUploadService.maxPhotoBytes,
   }) async {
-    final l10n = VLinkLocalizations.of(context);
     final res = await ref
         .read(imageUploadServiceProvider)
         .pickAndCompress(source: ImageSource.gallery, maxBytes: maxBytes);

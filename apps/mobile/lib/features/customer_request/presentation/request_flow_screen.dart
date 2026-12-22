@@ -599,9 +599,8 @@ class _RequestFlowScreenState extends ConsumerState<RequestFlowScreen> {
         ? l10n.quoteAfterInspection
         : selectedBand.isEmpty
         ? l10n.quoteAfterInspection
-        : VLinkFormatters.inr(selectedBand.first.minPrice) +
-            '–' +
-            VLinkFormatters.inr(selectedBand.first.maxPrice);
+        : '${VLinkFormatters.inr(selectedBand.first.minPrice)}–'
+            '${VLinkFormatters.inr(selectedBand.first.maxPrice)}';
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [

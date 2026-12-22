@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart';
 import 'package:vlink_core/vlink_core.dart';
-import 'package:vlink_mobile/core/config/env_config.dart';
 import 'package:vlink_mobile/features/customer_request/data/request_repository.dart';
 
 class TrackingScreen extends ConsumerStatefulWidget {
@@ -99,7 +98,7 @@ class _TrackingScreenState extends ConsumerState<TrackingScreen> {
                       if (EnvConfig.hasMapboxToken && job.pickup != null)
                         MapWidget(
                           styleUri: EnvConfig.mapboxStyleUrl,
-                          cameraOptions: CameraOptions(
+                          viewport: CameraViewportState(
                             center: Point(
                               coordinates: Position(
                                 job.pickup!.lng,

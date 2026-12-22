@@ -129,6 +129,10 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
                 ],
               ),
                   if (compact) ...[
+                    Text(
+                      l10n.welcomePermLocationTitle,
+                      style: Theme.of(context).textTheme.titleMedium,
+                    ),
                     const SizedBox(height: 16),
                     PrimaryButton(
                       label: l10n.welcomeGetStarted,

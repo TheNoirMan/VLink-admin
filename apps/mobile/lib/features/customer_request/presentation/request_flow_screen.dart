@@ -257,7 +257,12 @@ class _RequestFlowScreenState extends ConsumerState<RequestFlowScreen> {
                   bandsAsync.value ?? const [],
                 ),
                 2 => _buildPinStep(l10n, colors),
-                _ => _buildReviewStep(l10n, colors, settings),
+                _ => _buildReviewStep(
+                    l10n,
+                    colors,
+                    settings,
+                    bandsAsync.value ?? const [],
+                  ),
               },
             ),
             Padding(
@@ -582,8 +587,21 @@ class _RequestFlowScreenState extends ConsumerState<RequestFlowScreen> {
     VLinkLocalizations l10n,
     VLinkColors colors,
     AppSettings settings,
+    List<ServicePriceBand> bands,
   ) {
     final feeEstimate = VLinkFormatters.inr(settings.estimateCancelFee());
+    final selectedBand = bands.where(
+      (band) =>
+          band.serviceId == _selectedService?.id &&
+          band.vehicleType == _selectedVehicle?.type,
+    );
+    final priceText = _selectedService?.requiresQuote == true
+        ? l10n.quoteAfterInspection
+        : selectedBand.isEmpty
+        ? l10n.quoteAfterInspection
+        : VLinkFormatters.inr(selectedBand.first.minPrice) +
+            '–' +
+            VLinkFormatters.inr(selectedBand.first.maxPrice);
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
@@ -602,6 +620,13 @@ class _RequestFlowScreenState extends ConsumerState<RequestFlowScreen> {
               ),
               const SizedBox(height: 6),
               Text(_address, style: Theme.of(context).textTheme.bodyMedium),
+              const SizedBox(height: 10),
+              VLinkStatusBanner(
+                label: 'Estimated service price',
+                message: priceText,
+                icon: Icons.payments_outlined,
+                color: colors.brandDeep,
+              ),
               if (_noteCtrl.text.trim().isNotEmpty) ...[
                 const SizedBox(height: 6),
                 Text(

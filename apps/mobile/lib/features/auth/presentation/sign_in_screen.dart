@@ -1,8 +1,11 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:vlink_core/vlink_core.dart';
 import 'package:vlink_mobile/core/auth/session_controller.dart';
 import 'package:vlink_mobile/core/supabase/supabase_provider.dart';
+import 'package:video_player/video_player.dart';
 
 /// C2 Sign-in screen (Google OAuth only per Spec §2).
 class SignInScreen extends ConsumerStatefulWidget {
@@ -15,6 +18,8 @@ class SignInScreen extends ConsumerStatefulWidget {
 }
 
 class _SignInScreenState extends ConsumerState<SignInScreen> {
+  late final VideoPlayerController _video;
+  bool _videoReady = false;
   bool _signingIn = false;
   bool _createAccount = false;
   late String _accountType = widget.initialAccountType;
@@ -24,7 +29,26 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
   final _confirmPasswordController = TextEditingController();
 
   @override
+  void initState() {
+    super.initState();
+    _video = VideoPlayerController.asset('assets/videos/vlink_road.mp4');
+    _initializeVideo();
+  }
+
+  Future<void> _initializeVideo() async {
+    try {
+      await _video.initialize();
+      await _video.setLooping(true);
+      await _video.setVolume(0);
+      if (!mounted || MediaQuery.disableAnimationsOf(context)) return;
+      await _video.play();
+      if (mounted) setState(() => _videoReady = true);
+    } catch (_) {}
+  }
+
+  @override
   void dispose() {
+    unawaited(_video.dispose());
     _emailController.dispose();
     _nameController.dispose();
     _passwordController.dispose();
@@ -134,8 +158,30 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.appTitle)),
-      body: Column(
+      body: Stack(
+        fit: StackFit.expand,
         children: [
+          const ColoredBox(color: Color(0xFF031511)),
+          if (_videoReady)
+            FittedBox(
+              fit: BoxFit.cover,
+              child: SizedBox(
+                width: _video.value.size.width,
+                height: _video.value.size.height,
+                child: VideoPlayer(_video),
+              ),
+            ),
+          const DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [Color(0x33031511), Color(0xEE031511)],
+              ),
+            ),
+          ),
+          Column(
+            children: [
           if (isOffline) const OfflineBanner(),
           Expanded(
             child: SafeArea(
@@ -314,6 +360,8 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
                 ),
               ),
             ),
+          ),
+            ],
           ),
         ],
       ),

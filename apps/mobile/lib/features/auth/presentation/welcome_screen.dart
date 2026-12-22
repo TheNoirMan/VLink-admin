@@ -1,6 +1,9 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:permission_handler/permission_handler.dart';
+import 'package:video_player/video_player.dart';
 import 'package:vlink_core/vlink_core.dart';
 import 'package:vlink_mobile/core/auth/session_controller.dart';
 
@@ -19,7 +22,35 @@ class WelcomeScreen extends ConsumerStatefulWidget {
 }
 
 class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
+  late final VideoPlayerController _video;
+  bool _videoReady = false;
   bool _submitting = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _video = VideoPlayerController.asset('assets/videos/vlink_road.mp4');
+    _initializeVideo();
+  }
+
+  Future<void> _initializeVideo() async {
+    try {
+      await _video.initialize();
+      await _video.setLooping(true);
+      await _video.setVolume(0);
+      if (!mounted || MediaQuery.disableAnimationsOf(context)) return;
+      await _video.play();
+      if (mounted) setState(() => _videoReady = true);
+    } catch (_) {
+      // The static branded fallback remains usable if video is unavailable.
+    }
+  }
+
+  @override
+  void dispose() {
+    unawaited(_video.dispose());
+    super.dispose();
+  }
 
   Future<void> _continue() async {
     if (_submitting) return;
@@ -40,7 +71,30 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
     final colors = context.vlinkColors;
 
     return Scaffold(
-      body: SafeArea(
+      body: Stack(
+        fit: StackFit.expand,
+        children: [
+          const ColoredBox(color: Color(0xFF031511)),
+          if (_videoReady)
+            FittedBox(
+              fit: BoxFit.cover,
+              child: SizedBox(
+                width: _video.value.size.width,
+                height: _video.value.size.height,
+                child: VideoPlayer(_video),
+              ),
+            ),
+          const DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [Color(0x33031511), Color(0xE6031511), Color(0xFF031511)],
+                stops: [0, .58, 1],
+              ),
+            ),
+          ),
+          SafeArea(
         child: Center(
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 520),
@@ -134,7 +188,7 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
               ),
             ),
           ),
-        ),
+        ],
       ),
     );
   }

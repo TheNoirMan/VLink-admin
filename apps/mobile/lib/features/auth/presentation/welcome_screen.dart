@@ -142,17 +142,19 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
                   SingleChildScrollView(
                     child: Column(
                       children: [
-                      _PermissionRow(
-                        icon: Icons.location_on_outlined,
-                        title: l10n.welcomePermLocationTitle,
-                        body: l10n.welcomePermLocationBody,
-                      ),
-                      const SizedBox(height: 12),
-                      _PermissionRow(
-                        icon: Icons.notifications_active_outlined,
-                        title: l10n.welcomePermNotifTitle,
-                        body: l10n.welcomePermNotifBody,
-                      ),
+                        if (!compact) ...[
+                          _PermissionRow(
+                            icon: Icons.location_on_outlined,
+                            title: l10n.welcomePermLocationTitle,
+                            body: l10n.welcomePermLocationBody,
+                          ),
+                          const SizedBox(height: 12),
+                          _PermissionRow(
+                            icon: Icons.notifications_active_outlined,
+                            title: l10n.welcomePermNotifTitle,
+                            body: l10n.welcomePermNotifBody,
+                          ),
+                        ],
                     ],
                     ),
                   ),

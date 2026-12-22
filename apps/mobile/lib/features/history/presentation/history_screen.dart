@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:vlink_core/vlink_core.dart';
 import 'package:vlink_mobile/core/supabase/supabase_provider.dart';
 
 class HistoryScreen extends ConsumerStatefulWidget {
@@ -28,11 +29,12 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
         .inFilter('status', const ['completed', 'paid', 'cancelled', 'expired'])
         .order('created_at', ascending: false)
         .limit(50);
-    if (mounted)
+    if (mounted) {
       setState(() {
         rows = result.map((e) => Map<String, dynamic>.from(e)).toList();
         loading = false;
       });
+    }
   }
 
   @override
@@ -52,6 +54,11 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
               final row = rows[i];
               return Card(
                 child: ListTile(
+                  leading: CircleAvatar(
+                    backgroundColor:
+                        Theme.of(context).colorScheme.primaryContainer,
+                    child: const Icon(Icons.directions_car_outlined),
+                  ),
                   title: Text('Job ${row['id'].toString().substring(0, 8)}'),
                   subtitle: Text('${row['status']} • ${row['payment_status']}'),
                   trailing: Text('₹${row['final_amount'] ?? 0}'),

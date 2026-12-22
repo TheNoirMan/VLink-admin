@@ -50,10 +50,11 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
             value: widget.jobId,
           ),
           callback: (payload) {
-            if (mounted)
+            if (mounted) {
               setState(
                 () => messages.add(ChatMessage.fromJson(payload.newRecord)),
               );
+            }
           },
         )
         .subscribe();
@@ -80,10 +81,11 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
       });
       input.clear();
     } catch (_) {
-      if (mounted)
+      if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(content: Text('Message could not be sent.')),
         );
+      }
     }
     if (mounted) setState(() => sending = false);
   }
@@ -104,6 +106,11 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                   ? Alignment.centerRight
                   : Alignment.centerLeft,
               child: Card(
+                color: messages[i].senderId ==
+                        ref.read(supabaseClientProvider)?.auth.currentUser?.id
+                    ? context.vlinkColors.brandTint
+                    : Theme.of(context).colorScheme.surface,
+                margin: const EdgeInsets.only(bottom: 8),
                 child: Padding(
                   padding: const EdgeInsets.all(12),
                   child: Text(messages[i].body),
@@ -112,7 +119,10 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
             ),
           ),
         ),
-        Padding(
+        Material(
+          elevation: 8,
+          color: Theme.of(context).colorScheme.surface,
+          child: Padding(
           padding: const EdgeInsets.all(12),
           child: Row(
             children: [
@@ -129,6 +139,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                 icon: const Icon(Icons.send),
               ),
             ],
+          ),
           ),
         ),
       ],

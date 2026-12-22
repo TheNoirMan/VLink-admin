@@ -161,13 +161,14 @@ void main() {
             mechanic: MechanicProfile(
               userId: 'm1',
               status: MechanicStatus.pending,
+              shopName: 'Suresh Auto Care',
             ),
           ),
           testKey: 'mech-pending',
         ),
       );
       await tester.pumpAndSettle();
-      expect(find.text('Pending admin review'), findsOneWidget);
+      expect(find.text('Verification in progress'), findsOneWidget);
 
       await tester.pumpWidget(
         _appWithSession(

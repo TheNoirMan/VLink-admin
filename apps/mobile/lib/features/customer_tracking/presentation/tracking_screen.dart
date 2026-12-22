@@ -18,6 +18,11 @@ class _TrackingScreenState extends ConsumerState<TrackingScreen> {
   StreamSubscription<JobDetail>? _sub;
   StreamSubscription<LiveLocation>? _locationSub;
   LiveLocation? _mechanicLocation;
+  CircleAnnotationManager? _locationMarkerManager;
+  CircleAnnotation? _locationMarker;
+  PolylineAnnotationManager? _routeManager;
+  PolylineAnnotation? _routeLine;
+  MapboxMap? _map;
   bool _busy = false;
   @override
   void initState() {
@@ -40,7 +45,11 @@ class _TrackingScreenState extends ConsumerState<TrackingScreen> {
       if (mounted) setState(() => _job = job);
     });
     _locationSub = repo.watchMechanicLocation(widget.jobId).listen((location) {
-      if (mounted) setState(() => _mechanicLocation = location);
+      if (mounted) {
+        setState(() => _mechanicLocation = location);
+        final map = _map;
+        if (map != null) _renderLiveLocation(map);
+      }
     });
   }
 
@@ -83,6 +92,47 @@ class _TrackingScreenState extends ConsumerState<TrackingScreen> {
     Navigator.of(context).pushNamed('/job/${widget.jobId}/chat');
   }
 
+  Future<void> _renderLiveLocation(MapboxMap map) async {
+    _locationMarkerManager ??= await map.annotations.createCircleAnnotationManager();
+    _routeManager ??= await map.annotations.createPolylineAnnotationManager();
+    final location = _mechanicLocation;
+    final pickup = _job?.pickup;
+    if (location == null) return;
+    final point = Point(
+      coordinates: Position(location.point.lng, location.point.lat),
+    );
+    final markerOptions = CircleAnnotationOptions(
+      geometry: point,
+      circleColor: context.vlinkColors.brandDeep.toARGB32(),
+      circleRadius: 9,
+      circleStrokeColor: Colors.white.toARGB32(),
+      circleStrokeWidth: 3,
+    );
+    if (_locationMarker == null) {
+      _locationMarker = await _locationMarkerManager!.create(markerOptions);
+    } else {
+      _locationMarker!.geometry = point;
+      await _locationMarkerManager!.update(_locationMarker!);
+    }
+    if (pickup == null) return;
+    final route = LineString(coordinates: [
+      Position(pickup.lng, pickup.lat),
+      Position(location.point.lng, location.point.lat),
+    ]);
+    final routeOptions = PolylineAnnotationOptions(
+      geometry: route,
+      lineColor: context.vlinkColors.brandDeep.toARGB32(),
+      lineWidth: 4,
+      lineOpacity: 0.8,
+    );
+    if (_routeLine == null) {
+      _routeLine = await _routeManager!.create(routeOptions);
+    } else {
+      _routeLine!.geometry = route;
+      await _routeManager!.update(_routeLine!);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final job = _job;
@@ -107,6 +157,10 @@ class _TrackingScreenState extends ConsumerState<TrackingScreen> {
                             ),
                             zoom: 14,
                           ),
+                          onMapCreated: (map) {
+                            _map = map;
+                            return _renderLiveLocation(map);
+                          },
                         )
                       else
                         Container(

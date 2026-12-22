@@ -93,6 +93,7 @@ class _TrackingScreenState extends ConsumerState<TrackingScreen> {
   }
 
   Future<void> _renderLiveLocation(MapboxMap map) async {
+    final colors = context.vlinkColors;
     _locationMarkerManager ??= await map.annotations.createCircleAnnotationManager();
     _routeManager ??= await map.annotations.createPolylineAnnotationManager();
     final location = _mechanicLocation;
@@ -103,7 +104,7 @@ class _TrackingScreenState extends ConsumerState<TrackingScreen> {
     );
     final markerOptions = CircleAnnotationOptions(
       geometry: point,
-      circleColor: context.vlinkColors.brandDeep.toARGB32(),
+      circleColor: colors.brandDeep.toARGB32(),
       circleRadius: 9,
       circleStrokeColor: Colors.white.toARGB32(),
       circleStrokeWidth: 3,
@@ -121,7 +122,7 @@ class _TrackingScreenState extends ConsumerState<TrackingScreen> {
     ]);
     final routeOptions = PolylineAnnotationOptions(
       geometry: route,
-      lineColor: context.vlinkColors.brandDeep.toARGB32(),
+      lineColor: colors.brandDeep.toARGB32(),
       lineWidth: 4,
       lineOpacity: 0.8,
     );
@@ -159,7 +160,7 @@ class _TrackingScreenState extends ConsumerState<TrackingScreen> {
                           ),
                           onMapCreated: (map) {
                             _map = map;
-                            return _renderLiveLocation(map);
+                            unawaited(_renderLiveLocation(map));
                           },
                         )
                       else

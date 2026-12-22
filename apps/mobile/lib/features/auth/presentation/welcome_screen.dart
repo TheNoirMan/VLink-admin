@@ -41,11 +41,14 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
 
     return Scaffold(
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(20),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 520),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(28, 24, 28, 16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
               Row(
                 children: [
                   Container(
@@ -68,21 +71,20 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
                   ),
                 ],
               ),
-              const SizedBox(height: 24),
-              Text(
-                l10n.welcomeHeadline,
-                style: Theme.of(context).textTheme.titleLarge,
-              ),
-              const SizedBox(height: 8),
-              Text(
-                l10n.welcomeSubhead,
-                style: Theme.of(context).textTheme.bodyLarge,
-              ),
-              const SizedBox(height: 24),
-              Expanded(
-                child: SingleChildScrollView(
-                  child: Column(
-                    children: [
+                  const Spacer(flex: 2),
+                  Text(
+                    l10n.welcomeHeadline,
+                    style: Theme.of(context).textTheme.displaySmall,
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    l10n.welcomeSubhead,
+                    style: Theme.of(context).textTheme.bodyLarge,
+                  ),
+                  const Spacer(),
+                  SingleChildScrollView(
+                    child: Column(
+                      children: [
                       _PermissionRow(
                         icon: Icons.location_on_outlined,
                         title: l10n.welcomePermLocationTitle,
@@ -95,17 +97,42 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
                         body: l10n.welcomePermNotifBody,
                       ),
                     ],
+                    ),
                   ),
-                ),
+                  const SizedBox(height: 20),
+                  PrimaryButton(
+                    label: l10n.welcomeGetStarted,
+                    icon: Icons.arrow_forward,
+                    isLoading: _submitting,
+                    onPressed: _continue,
+                  ),
+                  const SizedBox(height: 12),
+                  SecondaryButton(
+                    label: 'I already have an account',
+                    icon: Icons.person_outline,
+                    onPressed: _submitting ? null : _continue,
+                  ),
+                  const SizedBox(height: 20),
+                  Row(
+                    children: [
+                      Expanded(child: Divider(color: colors.brandDeep.withAlpha(80))),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 12),
+                        child: Text(
+                          'CUSTOMER  ·  MECHANIC',
+                          style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                                color: colors.brandDeep,
+                                fontWeight: FontWeight.w700,
+                                letterSpacing: .8,
+                              ),
+                        ),
+                      ),
+                      Expanded(child: Divider(color: colors.brandDeep.withAlpha(80))),
+                    ],
+                  ),
+                ],
               ),
-              const SizedBox(height: 16),
-              PrimaryButton(
-                label: l10n.welcomeGetStarted,
-                icon: Icons.arrow_forward,
-                isLoading: _submitting,
-                onPressed: _continue,
-              ),
-            ],
+            ),
           ),
         ),
       ),

@@ -95,8 +95,10 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
             ),
           ),
           SafeArea(
-            child: Center(
-              child: ConstrainedBox(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.symmetric(vertical: 12),
+              child: Center(
+                child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 520),
                 child: Padding(
                   padding: const EdgeInsets.fromLTRB(28, 24, 28, 16),
@@ -125,7 +127,7 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
                   ),
                 ],
               ),
-                  const Spacer(flex: 2),
+                  const SizedBox(height: 24),
                   Text(
                     l10n.welcomeHeadline,
                     style: Theme.of(context).textTheme.displaySmall,
@@ -135,7 +137,7 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
                     l10n.welcomeSubhead,
                     style: Theme.of(context).textTheme.bodyLarge,
                   ),
-                  const Spacer(),
+                  const SizedBox(height: 24),
                   SingleChildScrollView(
                     child: Column(
                       children: [
@@ -186,6 +188,7 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
                   ),
                     ],
                   ),
+                ),
                 ),
               ),
             ),

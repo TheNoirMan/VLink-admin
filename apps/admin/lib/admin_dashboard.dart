@@ -20,6 +20,7 @@ class _AdminDashboardState extends State<AdminDashboard> {
   }
 
   Future<void> load() async {
+    if (mounted) setState(() { loading = true; error = null; counts.clear(); });
     try {
       final c = Supabase.instance.client;
       final user = c.auth.currentUser;
@@ -64,7 +65,18 @@ class _AdminDashboardState extends State<AdminDashboard> {
     final body = loading
         ? const Center(child: CircularProgressIndicator())
         : error != null
-        ? Center(child: Text(error!))
+        ? Center(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(Icons.cloud_off_outlined, size: 48, color: Theme.of(context).colorScheme.primary),
+                const SizedBox(height: 12),
+                Text(error!, textAlign: TextAlign.center),
+                const SizedBox(height: 12),
+                FilledButton.icon(onPressed: load, icon: const Icon(Icons.refresh), label: const Text('Try again')),
+              ],
+            ),
+          )
         : RefreshIndicator(
             onRefresh: load,
             child: GridView.count(

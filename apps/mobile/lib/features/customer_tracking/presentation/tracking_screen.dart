@@ -244,44 +244,59 @@ class _TrackingScreenState extends ConsumerState<TrackingScreen> {
                         ],
                       ),
                       const SizedBox(height: 14),
-                      VLinkSectionHeader(
-                        title: 'Service status',
-                        subtitle: job.status.wireValue,
-                        trailing: IconButton(
-                          tooltip: 'Open chat',
-                          onPressed: () => _openChat(context),
-                          icon: const Icon(Icons.chat_bubble_outline),
-                        ),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Text('Service status', style: Theme.of(context).textTheme.titleMedium),
+                          ),
+                          VStatusChip(
+                            job.status == JobStatus.enRoute
+                                ? VStatus.inProgress
+                                : job.status == JobStatus.completed
+                                ? VStatus.completed
+                                : VStatus.info,
+                            label: job.status.wireValue,
+                          ),
+                          IconButton(
+                            tooltip: 'Open chat',
+                            onPressed: () => _openChat(context),
+                            icon: const Icon(Icons.chat_bubble_outline),
+                          ),
+                        ],
                       ),
                       const SizedBox(height: 12),
                       if (job.status == JobStatus.accepted)
-                        FilledButton(
-                          onPressed: _busy
-                              ? null
-                              : () => _transition('confirm'),
-                          child: const Text('Confirm mechanic'),
+                        VButton(
+                          label: 'Confirm mechanic',
+                          icon: Icons.check_circle_outline,
+                          loading: _busy,
+                          onPressed: () => _transition('confirm'),
                         ),
                       if (job.status == JobStatus.accepted &&
                           job.mechanicId != null)
-                        OutlinedButton(
+                        VButton(
+                          label: 'Start travel',
+                          kind: VButtonKind.outline,
                           onPressed: _busy ? null : () => _transition('travel'),
-                          child: const Text('Start travel'),
                         ),
                       if (job.status == JobStatus.enRoute)
-                        OutlinedButton(
+                        VButton(
+                          label: "I've arrived",
+                          icon: Icons.location_on_outlined,
+                          kind: VButtonKind.outline,
                           onPressed: _busy ? null : () => _transition('arrive'),
-                          child: const Text("I've arrived"),
                         ),
                       if (job.status == JobStatus.quoted) ...[
-                        FilledButton(
-                          onPressed: _busy
-                              ? null
-                              : () => _transition('approve'),
-                          child: const Text('Approve quote'),
+                        VButton(
+                          label: 'Approve quote',
+                          icon: Icons.check_circle_outline,
+                          loading: _busy,
+                          onPressed: () => _transition('approve'),
                         ),
-                        OutlinedButton(
+                        VButton(
+                          label: 'Reject quote',
+                          kind: VButtonKind.danger,
                           onPressed: _busy ? null : () => _transition('reject'),
-                          child: const Text('Reject quote'),
                         ),
                       ],
                     ],

@@ -203,8 +203,11 @@ class _CustomerShellState extends ConsumerState<CustomerShell> {
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Icon(Icons.location_on_outlined,
-                              size: 18, color: colors.brandDeep),
+                          Icon(
+                            Icons.location_on_outlined,
+                            size: 18,
+                            color: colors.brandDeep,
+                          ),
                           const SizedBox(width: 8),
                           Text(
                             _hasLocationPermission
@@ -230,9 +233,11 @@ class _CustomerShellState extends ConsumerState<CustomerShell> {
                 const SizedBox(height: 8),
                 VLinkStatusBanner(
                   label: 'Payment required',
-                  message: l10n.customerOpenFeeWarning(
-                    VLinkFormatters.inr(session.openFees.first.amount),
-                  ) + ' · Job ${session.openFees.first.jobId.substring(0, 8)}',
+                  message:
+                      l10n.customerOpenFeeWarning(
+                        VLinkFormatters.inr(session.openFees.first.amount),
+                      )
+                      ' · Job ${session.openFees.first.jobId.substring(0, 8)}',
                   icon: Icons.warning_amber,
                   color: colors.warning,
                 ),
@@ -242,13 +247,13 @@ class _CustomerShellState extends ConsumerState<CustomerShell> {
                 InkWell(
                   borderRadius: BorderRadius.circular(18),
                   onTap: () {
-                      final job = session.activeJob!;
-                      if (job.status == JobStatus.requested) {
-                        context.push('/customer/searching/${job.id}');
-                      } else if (job.status == JobStatus.completed &&
-                          job.paymentStatus == PaymentStatus.pending) {
-                        context.push(AppRoutes.payment, extra: job);
-                      }
+                    final job = session.activeJob!;
+                    if (job.status == JobStatus.requested) {
+                      context.push('/customer/searching/${job.id}');
+                    } else if (job.status == JobStatus.completed &&
+                        job.paymentStatus == PaymentStatus.pending) {
+                      context.push(AppRoutes.payment, extra: job);
+                    }
                   },
                   child: VLinkStatusBanner(
                     label: 'Active service',
@@ -354,11 +359,31 @@ class _CustomerShellState extends ConsumerState<CustomerShell> {
     final profile = session.profile;
     final colors = Theme.of(context).colorScheme;
     final items = <(IconData, String, VoidCallback)>[
-      (Icons.edit_outlined, 'Edit personal details', () => context.push('/customer/profile/edit')),
-      (Icons.directions_car_outlined, l10n.manageVehicles, () => context.push(AppRoutes.vehicles)),
-      (Icons.history_outlined, 'Service history', () => setState(() => _tabIndex = 1)),
-      (Icons.help_outline, 'Help and support', () => context.push('/settings/help')),
-      (Icons.policy_outlined, 'Policies', () => context.push('/settings/policies')),
+      (
+        Icons.edit_outlined,
+        'Edit personal details',
+        () => context.push('/customer/profile/edit'),
+      ),
+      (
+        Icons.directions_car_outlined,
+        l10n.manageVehicles,
+        () => context.push(AppRoutes.vehicles),
+      ),
+      (
+        Icons.history_outlined,
+        'Service history',
+        () => setState(() => _tabIndex = 1),
+      ),
+      (
+        Icons.help_outline,
+        'Help and support',
+        () => context.push('/settings/help'),
+      ),
+      (
+        Icons.policy_outlined,
+        'Policies',
+        () => context.push('/settings/policies'),
+      ),
       (Icons.settings_outlined, 'Settings', () => context.push('/settings')),
     ];
     return ListView(
@@ -368,17 +393,43 @@ class _CustomerShellState extends ConsumerState<CustomerShell> {
           padding: const EdgeInsets.all(20),
           child: Row(
             children: [
-              VAvatar(name: profile?.fullName ?? 'VLink customer', size: 72, verified: true),
+              VAvatar(
+                name: profile?.fullName ?? 'VLink customer',
+                size: 72,
+                verified: true,
+              ),
               const SizedBox(width: 16),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('CUSTOMER PROFILE', style: Theme.of(context).textTheme.labelSmall?.copyWith(color: colors.primary, fontWeight: FontWeight.w800, letterSpacing: 1.1)),
+                    Text(
+                      'CUSTOMER PROFILE',
+                      style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                        color: colors.primary,
+                        fontWeight: FontWeight.w800,
+                        letterSpacing: 1.1,
+                      ),
+                    ),
                     const SizedBox(height: 4),
-                    Text(profile?.fullName ?? 'Your profile', maxLines: 1, overflow: TextOverflow.ellipsis, style: Theme.of(context).textTheme.titleLarge),
-                    if (profile?.email?.isNotEmpty == true) Text(profile!.email!, maxLines: 1, overflow: TextOverflow.ellipsis),
-                    if (profile?.phone?.isNotEmpty == true) Text(profile!.phone!, maxLines: 1, overflow: TextOverflow.ellipsis),
+                    Text(
+                      profile?.fullName ?? 'Your profile',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: Theme.of(context).textTheme.titleLarge,
+                    ),
+                    if (profile?.email?.isNotEmpty == true)
+                      Text(
+                        profile!.email!,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    if (profile?.phone?.isNotEmpty == true)
+                      Text(
+                        profile!.phone!,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
                   ],
                 ),
               ),
@@ -404,7 +455,13 @@ class _CustomerShellState extends ConsumerState<CustomerShell> {
           ),
         ),
         const SizedBox(height: 12),
-        VButton(label: l10n.signOut, icon: Icons.logout, kind: VButtonKind.danger, onPressed: () => ref.read(sessionControllerProvider.notifier).signOut()),
+        VButton(
+          label: l10n.signOut,
+          icon: Icons.logout,
+          kind: VButtonKind.danger,
+          onPressed: () =>
+              ref.read(sessionControllerProvider.notifier).signOut(),
+        ),
       ],
     );
   }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import 'reference_tokens.dart';
 
 // ---------------------------------------------------------------------------
@@ -103,7 +104,9 @@ class VActionTile extends StatelessWidget {
       color: emphasized ? cs.secondary : cs.surface,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(VRadii.card),
-        side: BorderSide(color: emphasized ? Colors.transparent : cs.outlineVariant),
+        side: BorderSide(
+          color: emphasized ? Colors.transparent : cs.outlineVariant,
+        ),
       ),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -115,10 +118,18 @@ class VActionTile extends StatelessWidget {
             children: [
               Icon(icon, size: 28, color: foreground),
               const Spacer(),
-              Text(label, style: Theme.of(context).textTheme.titleMedium?.copyWith(color: foreground, fontWeight: FontWeight.w800)),
+              Text(
+                label,
+                style: Theme.of(context).textTheme.titleMedium
+                    ?.copyWith(color: foreground, fontWeight: FontWeight.w800),
+              ),
               if (subtitle != null) ...[
                 const SizedBox(height: 4),
-                Text(subtitle!, style: Theme.of(context).textTheme.bodySmall?.copyWith(color: foreground)),
+                Text(
+                  subtitle!,
+                  style: Theme.of(context).textTheme.bodySmall
+                      ?.copyWith(color: foreground),
+                ),
               ],
             ],
           ),
@@ -144,7 +155,10 @@ class VOverline extends StatelessWidget {
           const SizedBox(width: 8),
         ],
         Flexible(
-          child: Text(text.toUpperCase(), style: Theme.of(context).textTheme.labelSmall),
+          child: Text(
+            text.toUpperCase(),
+            style: Theme.of(context).textTheme.labelSmall,
+          ),
         ),
       ],
     );
@@ -162,8 +176,10 @@ class VSectionTitle extends StatelessWidget {
       padding: const EdgeInsets.only(top: 20, bottom: 12),
       child: Row(
         children: [
-          Expanded(child: Text(text, style: Theme.of(context).textTheme.titleMedium)),
-          if (trailing case final widget?) widget,
+          Expanded(
+            child: Text(text, style: Theme.of(context).textTheme.titleMedium),
+          ),
+          ...?[trailing],
         ],
       ),
     );
@@ -211,7 +227,10 @@ class VButton extends StatelessWidget {
         : Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              if (icon != null) ...[Icon(icon, size: 20), const SizedBox(width: 8)],
+              if (icon != null) ...[
+                Icon(icon, size: 20),
+                const SizedBox(width: 8),
+              ],
               Flexible(child: Text(label, overflow: TextOverflow.ellipsis)),
             ],
           );
@@ -299,7 +318,9 @@ class VIconButton extends StatelessWidget {
         children: [
           Material(
             color: filled ? cs.surfaceContainerLowest : Colors.transparent,
-            shape: CircleBorder(side: BorderSide(color: cs.outlineVariant, width: 1.4)),
+            shape: CircleBorder(
+              side: BorderSide(color: cs.outlineVariant, width: 1.4),
+            ),
             elevation: filled ? 2 : 0,
             child: InkWell(
               customBorder: const CircleBorder(),
@@ -337,7 +358,12 @@ class VIconButton extends StatelessWidget {
 
 /// Group of rows inside one card, with inset dividers (Profile, Settings).
 class VListGroup extends StatelessWidget {
-  const VListGroup({super.key, this.overline, this.overlineIcon, required this.children});
+  const VListGroup({
+    super.key,
+    this.overline,
+    this.overlineIcon,
+    required this.children,
+  });
   final String? overline;
   final IconData? overlineIcon;
   final List<Widget> children;
@@ -459,7 +485,10 @@ class VToggleTile extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(title, style: tt.bodyLarge?.copyWith(fontWeight: FontWeight.w600)),
+              Text(
+                title,
+                style: tt.bodyLarge?.copyWith(fontWeight: FontWeight.w600),
+              ),
               if (subtitle != null) Text(subtitle!, style: tt.bodyMedium),
             ],
           ),
@@ -471,7 +500,9 @@ class VToggleTile extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
       child: row,
     );
-    return asCard ? VCard(padding: const EdgeInsets.fromLTRB(16, 8, 12, 8), child: row) : padded;
+    return asCard
+        ? VCard(padding: const EdgeInsets.fromLTRB(16, 8, 12, 8), child: row)
+        : padded;
   }
 }
 
@@ -514,7 +545,14 @@ class VChoiceChip extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   if (dotColor != null) ...[
-                    Container(width: 10, height: 10, decoration: BoxDecoration(color: dotColor, shape: BoxShape.circle)),
+                    Container(
+                      width: 10,
+                      height: 10,
+                      decoration: BoxDecoration(
+                        color: dotColor,
+                        shape: BoxShape.circle,
+                      ),
+                    ),
                     const SizedBox(width: 8),
                   ] else if (selected) ...[
                     Icon(Icons.check, size: 20, color: cs.onSecondaryContainer),
@@ -523,8 +561,8 @@ class VChoiceChip extends StatelessWidget {
                   Text(
                     label,
                     style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                          fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-                        ),
+                      fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+                    ),
                   ),
                 ],
               ),
@@ -538,7 +576,12 @@ class VChoiceChip extends StatelessWidget {
 
 /// Pill segmented control (Nearby / Available, All / Completed / Cancelled).
 class VSegmented extends StatelessWidget {
-  const VSegmented({super.key, required this.labels, required this.index, required this.onChanged});
+  const VSegmented({
+    super.key,
+    required this.labels,
+    required this.index,
+    required this.onChanged,
+  });
   final List<String> labels;
   final int index;
   final ValueChanged<int> onChanged;
@@ -548,7 +591,10 @@ class VSegmented extends StatelessWidget {
     final cs = Theme.of(context).colorScheme;
     return Container(
       padding: const EdgeInsets.all(5),
-      decoration: BoxDecoration(color: cs.surfaceContainerHigh, borderRadius: BorderRadius.circular(40)),
+      decoration: BoxDecoration(
+        color: cs.surfaceContainerHigh,
+        borderRadius: BorderRadius.circular(40),
+      ),
       child: Row(
         children: [
           for (var i = 0; i < labels.length; i++)
@@ -568,7 +614,8 @@ class VSegmented extends StatelessWidget {
                       child: Center(
                         child: Text(
                           labels[i],
-                          style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                          style: Theme.of(context).textTheme.labelLarge
+                              ?.copyWith(
                                 color: i == index ? cs.onPrimary : cs.onSurface,
                               ),
                         ),
@@ -628,7 +675,10 @@ class VStatusChip extends StatelessWidget {
     }
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
-      decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(VRadii.chip)),
+      decoration: BoxDecoration(
+        color: bg,
+        borderRadius: BorderRadius.circular(VRadii.chip),
+      ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -636,7 +686,8 @@ class VStatusChip extends StatelessWidget {
           const SizedBox(width: 6),
           Text(
             label ?? text,
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: fg, fontWeight: FontWeight.w700),
+            style: Theme.of(context).textTheme.bodyMedium
+                ?.copyWith(color: fg, fontWeight: FontWeight.w700),
           ),
         ],
       ),
@@ -655,7 +706,12 @@ class VNavItem {
 }
 
 class VBottomNav extends StatelessWidget {
-  const VBottomNav({super.key, required this.items, required this.index, required this.onChanged});
+  const VBottomNav({
+    super.key,
+    required this.items,
+    required this.index,
+    required this.onChanged,
+  });
   final List<VNavItem> items;
   final int index;
   final ValueChanged<int> onChanged;
@@ -690,22 +746,33 @@ class VBottomNav extends StatelessWidget {
                           children: [
                             AnimatedContainer(
                               duration: const Duration(milliseconds: 180),
-                              padding: EdgeInsets.symmetric(horizontal: i == index ? 24 : 0, vertical: 5),
+                              padding: EdgeInsets.symmetric(
+                                horizontal: i == index ? 24 : 0,
+                                vertical: 5,
+                              ),
                               decoration: BoxDecoration(
-                                color: i == index ? cs.secondary : Colors.transparent,
+                                color: i == index
+                                    ? cs.secondary
+                                    : Colors.transparent,
                                 borderRadius: BorderRadius.circular(24),
                               ),
                               child: Icon(
                                 items[i].icon,
-                                color: i == index ? cs.onSecondary : cs.onSurfaceVariant,
+                                color: i == index
+                                    ? cs.onSecondary
+                                    : cs.onSurfaceVariant,
                               ),
                             ),
                             const SizedBox(height: 2),
                             Text(
                               items[i].label,
                               style: tt.bodyMedium?.copyWith(
-                                fontWeight: i == index ? FontWeight.w800 : FontWeight.w500,
-                                color: i == index ? cs.onSurface : cs.onSurfaceVariant,
+                                fontWeight: i == index
+                                    ? FontWeight.w800
+                                    : FontWeight.w500,
+                                color: i == index
+                                    ? cs.onSurface
+                                    : cs.onSurfaceVariant,
                               ),
                             ),
                           ],
@@ -729,17 +796,28 @@ class VBottomNav extends StatelessWidget {
 /// Avatar with initials fallback. (The old app used the offline-car artwork as a
 /// default avatar; that artwork is reserved for the "no internet" screen.)
 class VAvatar extends StatelessWidget {
-  const VAvatar({super.key, required this.name, this.image, this.size = 84, this.verified = false});
+  const VAvatar({
+    super.key,
+    required this.name,
+    this.image,
+    this.size = 84,
+    this.verified = false,
+  });
   final String name;
   final ImageProvider? image;
   final double size;
   final bool verified;
 
   String get _initials {
-    final parts = name.trim().split(RegExp(r'\s+')).where((p) => p.isNotEmpty).toList();
+    final parts = name
+        .trim()
+        .split(RegExp(r'\s+'))
+        .where((p) => p.isNotEmpty)
+        .toList();
     if (parts.isEmpty) return '?';
     if (parts.length == 1) return parts.first.substring(0, 1).toUpperCase();
-    return (parts.first.substring(0, 1) + parts.last.substring(0, 1)).toUpperCase();
+    return (parts.first.substring(0, 1) + parts.last.substring(0, 1))
+        .toUpperCase();
   }
 
   @override
@@ -758,7 +836,8 @@ class VAvatar extends StatelessWidget {
             child: image == null
                 ? Text(
                     _initials,
-                    style: Theme.of(context).textTheme.titleMedium?.copyWith(fontSize: size * 0.34),
+                    style: Theme.of(context).textTheme.titleMedium
+                        ?.copyWith(fontSize: size * 0.34),
                   )
                 : null,
           ),
@@ -770,8 +849,15 @@ class VAvatar extends StatelessWidget {
                 label: 'Verified',
                 child: Container(
                   padding: const EdgeInsets.all(3),
-                  decoration: BoxDecoration(color: cs.surface, shape: BoxShape.circle),
-                  child: Icon(Icons.verified, color: cs.primary, size: size * 0.3),
+                  decoration: BoxDecoration(
+                    color: cs.surface,
+                    shape: BoxShape.circle,
+                  ),
+                  child: Icon(
+                    Icons.verified,
+                    color: cs.primary,
+                    size: size * 0.3,
+                  ),
                 ),
               ),
             ),
@@ -810,9 +896,9 @@ class VField extends StatelessWidget {
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
     OutlineInputBorder border(Color c, [double w = 1.4]) => OutlineInputBorder(
-          borderRadius: BorderRadius.circular(VRadii.field),
-          borderSide: BorderSide(color: c, width: w),
-        );
+      borderRadius: BorderRadius.circular(VRadii.field),
+      borderSide: BorderSide(color: c, width: w),
+    );
     return TextFormField(
       initialValue: initialValue,
       maxLength: maxLength,
@@ -827,7 +913,10 @@ class VField extends StatelessWidget {
         prefixIcon: icon == null ? null : Icon(icon),
         filled: true,
         fillColor: cs.surfaceContainerLowest,
-        contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 20,
+          vertical: 18,
+        ),
         border: border(cs.outline),
         enabledBorder: border(cs.outline),
         focusedBorder: border(cs.primary, 2),
@@ -839,7 +928,13 @@ class VField extends StatelessWidget {
 }
 
 class VEmptyState extends StatelessWidget {
-  const VEmptyState({super.key, required this.icon, required this.title, this.message, this.action});
+  const VEmptyState({
+    super.key,
+    required this.icon,
+    required this.title,
+    this.message,
+    this.action,
+  });
   final IconData icon;
   final String title;
   final String? message;
@@ -853,12 +948,24 @@ class VEmptyState extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          CircleAvatar(radius: 36, backgroundColor: cs.secondaryContainer, child: Icon(icon, size: 36, color: cs.primary)),
+          CircleAvatar(
+            radius: 36,
+            backgroundColor: cs.secondaryContainer,
+            child: Icon(icon, size: 36, color: cs.primary),
+          ),
           const SizedBox(height: 16),
-          Text(title, style: Theme.of(context).textTheme.titleMedium, textAlign: TextAlign.center),
+          Text(
+            title,
+            style: Theme.of(context).textTheme.titleMedium,
+            textAlign: TextAlign.center,
+          ),
           if (message != null) ...[
             const SizedBox(height: 8),
-            Text(message!, style: Theme.of(context).textTheme.bodyMedium, textAlign: TextAlign.center),
+            Text(
+              message!,
+              style: Theme.of(context).textTheme.bodyMedium,
+              textAlign: TextAlign.center,
+            ),
           ],
           if (action != null) ...[const SizedBox(height: 20), action!],
         ],
@@ -882,22 +989,33 @@ class VBrandFooter extends StatelessWidget {
           const Text('\u{1F1EE}\u{1F1F3}', style: TextStyle(fontSize: 34)),
           const SizedBox(height: 8),
           Text.rich(
-            TextSpan(style: tt.bodyLarge?.copyWith(color: tt.bodyMedium?.color), children: [
-              const TextSpan(text: 'Made in '),
-              TextSpan(text: 'India', style: bold),
-              const TextSpan(text: ' to change the '),
-              TextSpan(text: 'world', style: bold),
-            ]),
+            TextSpan(
+              style: tt.bodyLarge?.copyWith(color: tt.bodyMedium?.color),
+              children: [
+                const TextSpan(text: 'Made in '),
+                TextSpan(text: 'India', style: bold),
+                const TextSpan(text: ' to change the '),
+                TextSpan(text: 'world', style: bold),
+              ],
+            ),
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 4),
           Text.rich(
-            TextSpan(style: tt.bodyLarge?.copyWith(color: tt.bodyMedium?.color), children: [
-              TextSpan(text: '\u0B89\u0BB2\u0B95\u0BC8 ', style: bold),
-              const TextSpan(text: '\u0BAE\u0BBE\u0BB1\u0BCD\u0BB1, '),
-              TextSpan(text: '\u0B87\u0BA8\u0BCD\u0BA4\u0BBF\u0BAF\u0BBE\u0BB5\u0BBF\u0BB2\u0BCD ', style: bold),
-              const TextSpan(text: '\u0B89\u0BB0\u0BC1\u0BB5\u0BBE\u0BA9\u0BA4\u0BC1'),
-            ]),
+            TextSpan(
+              style: tt.bodyLarge?.copyWith(color: tt.bodyMedium?.color),
+              children: [
+                TextSpan(text: '\u0B89\u0BB2\u0B95\u0BC8 ', style: bold),
+                const TextSpan(text: '\u0BAE\u0BBE\u0BB1\u0BCD\u0BB1, '),
+                TextSpan(
+                  text: '\u0B87\u0BA8\u0BCD\u0BA4\u0BBF\u0BAF\u0BBE\u0BB5\u0BBF\u0BB2\u0BCD ',
+                  style: bold,
+                ),
+                const TextSpan(
+                  text: '\u0B89\u0BB0\u0BC1\u0BB5\u0BBE\u0BA9\u0BA4\u0BC1',
+                ),
+              ],
+            ),
             textAlign: TextAlign.center,
           ),
         ],
@@ -912,7 +1030,12 @@ class VBrandFooter extends StatelessWidget {
 
 /// Round marker with a diamond pointer (fuel / EV / mechanic).
 class VMapMarker extends StatelessWidget {
-  const VMapMarker({super.key, required this.icon, required this.color, this.size = 48});
+  const VMapMarker({
+    super.key,
+    required this.icon,
+    required this.color,
+    this.size = 48,
+  });
   final IconData icon;
   final Color color;
   final double size;
@@ -929,7 +1052,9 @@ class VMapMarker extends StatelessWidget {
             color: color,
             shape: BoxShape.circle,
             border: Border.all(color: Colors.white, width: 3),
-            boxShadow: const [BoxShadow(blurRadius: 6, color: Color(0x33000000))],
+            boxShadow: const [
+              BoxShadow(blurRadius: 6, color: Color(0x33000000)),
+            ],
           ),
           child: Icon(icon, color: Colors.white, size: size * 0.5),
         ),
@@ -949,7 +1074,12 @@ class VMapMarker extends StatelessWidget {
 /// In the real app: swap the body for MapWidget(styleUri: ...) and draw the
 /// markers as Mapbox annotations (fuel, EV, verified mechanics, my location).
 class VMapPlaceholder extends StatelessWidget {
-  const VMapPlaceholder({super.key, this.showFuel = true, this.showEv = true, this.showMechanics = true});
+  const VMapPlaceholder({
+    super.key,
+    this.showFuel = true,
+    this.showEv = true,
+    this.showMechanics = true,
+  });
   final bool showFuel;
   final bool showEv;
   final bool showMechanics;
@@ -962,18 +1092,47 @@ class VMapPlaceholder extends StatelessWidget {
       child: Stack(
         children: [
           Center(
-            child: Text('Mapbox map goes here', style: Theme.of(context).textTheme.bodyMedium),
+            child: Text(
+              'Mapbox map goes here',
+              style: Theme.of(context).textTheme.bodyMedium,
+            ),
           ),
-          if (showFuel) const Align(alignment: Alignment(0.7, -0.6), child: VMapMarker(icon: Icons.local_gas_station, color: VMarkers.fuel)),
-          if (showFuel) const Align(alignment: Alignment(-0.5, 0.2), child: VMapMarker(icon: Icons.local_gas_station, color: VMarkers.fuel)),
-          if (showEv) const Align(alignment: Alignment(-0.35, -0.2), child: VMapMarker(icon: Icons.ev_station, color: VMarkers.ev)),
-          if (showMechanics) Align(alignment: const Alignment(0.05, 0.05), child: VMapMarker(icon: Icons.build, color: VMarkers.mechanic)),
+          if (showFuel)
+            const Align(
+              alignment: Alignment(0.7, -0.6),
+              child: VMapMarker(
+                icon: Icons.local_gas_station,
+                color: VMarkers.fuel,
+              ),
+            ),
+          if (showFuel)
+            const Align(
+              alignment: Alignment(-0.5, 0.2),
+              child: VMapMarker(
+                icon: Icons.local_gas_station,
+                color: VMarkers.fuel,
+              ),
+            ),
+          if (showEv)
+            const Align(
+              alignment: Alignment(-0.35, -0.2),
+              child: VMapMarker(icon: Icons.ev_station, color: VMarkers.ev),
+            ),
+          if (showMechanics)
+            Align(
+              alignment: const Alignment(0.05, 0.05),
+              child: VMapMarker(icon: Icons.build, color: VMarkers.mechanic),
+            ),
           Align(
             alignment: const Alignment(0.05, -0.25),
             child: Container(
               width: 26,
               height: 26,
-              decoration: BoxDecoration(color: cs.surfaceContainerLowest, shape: BoxShape.circle, border: Border.all(color: cs.primary, width: 7)),
+              decoration: BoxDecoration(
+                color: cs.surfaceContainerLowest,
+                shape: BoxShape.circle,
+                border: Border.all(color: cs.primary, width: 7),
+              ),
             ),
           ),
         ],
@@ -993,8 +1152,15 @@ class VBrandWatermark extends StatelessWidget {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text('VLink', style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontSize: 40, color: cs.primary)),
-        Text('Powered by Indian Innovation', style: Theme.of(context).textTheme.bodyMedium),
+        Text(
+          'VLink',
+          style: Theme.of(context).textTheme.headlineSmall
+              ?.copyWith(fontSize: 40, color: cs.primary),
+        ),
+        Text(
+          'Powered by Indian Innovation',
+          style: Theme.of(context).textTheme.bodyMedium,
+        ),
       ],
     );
   }

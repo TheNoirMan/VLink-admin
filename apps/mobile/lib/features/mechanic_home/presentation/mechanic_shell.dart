@@ -316,7 +316,6 @@ class _MechanicShellState extends ConsumerState<MechanicShell> {
                               VStatusChip(VStatus.pending, label: offer.requiresQuote ? 'Quote' : 'Fixed price'),
                         ],
                         ),
-                          ),
                           const SizedBox(height: 8),
                           Row(
                             children: [

@@ -112,29 +112,16 @@ class _SearchingScreenState extends ConsumerState<SearchingScreen>
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Icon(Icons.search_off, size: 64, color: colors.brandDeep),
-                const SizedBox(height: 16),
-                Text(
-                  l10n.noMechanicAvailable,
-                  textAlign: TextAlign.center,
-                  style: Theme.of(context).textTheme.titleLarge,
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  l10n.noMechanicAvailableHint,
-                  textAlign: TextAlign.center,
-                  style: Theme.of(context).textTheme.bodyMedium,
-                ),
-                const SizedBox(height: 24),
-                PrimaryButton(
-                  label: l10n.tryAgain,
-                  onPressed: () => context.go(AppRoutes.requestFlow),
+                VCard(
+                  child: VEmptyState(
+                    icon: Icons.search_off,
+                    title: l10n.noMechanicAvailable,
+                    message: l10n.noMechanicAvailableHint,
+                    action: VButton(label: l10n.tryAgain, icon: Icons.refresh, onPressed: () => context.go(AppRoutes.requestFlow)),
+                  ),
                 ),
                 const SizedBox(height: 12),
-                SecondaryButton(
-                  label: l10n.navHome,
-                  onPressed: () => context.go(AppRoutes.customer),
-                ),
+                VButton(label: l10n.navHome, kind: VButtonKind.outline, onPressed: () => context.go(AppRoutes.customer)),
               ],
             ),
           ),
@@ -217,6 +204,20 @@ class _SearchingScreenState extends ConsumerState<SearchingScreen>
                 Text(_error!, style: TextStyle(color: colors.error)),
               ],
               const Spacer(),
+              VCard(
+                child: Column(
+                  children: [
+                    VStatusChip(VStatus.inProgress, label: 'Searching nearby'),
+                    const SizedBox(height: 10),
+                    Text(
+                      l10n.searchingSubtitle,
+                      textAlign: TextAlign.center,
+                      style: Theme.of(context).textTheme.bodyMedium,
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 12),
               SecondaryButton(
                 label: l10n.cancelRequest,
                 isLoading: _cancelling,

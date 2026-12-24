@@ -9,11 +9,19 @@ import 'admin_dashboard.dart';
 import 'admin_records.dart';
 import 'admin_finance.dart';
 import 'admin_audit.dart';
+import 'admin_login.dart';
 
 final adminRouterProvider = Provider<GoRouter>((ref) {
   return GoRouter(
-    initialLocation: '/',
+    initialLocation: '/login',
+    redirect: (_, state) {
+      final signedIn = Supabase.instance.client.auth.currentSession != null;
+      if (!signedIn && state.matchedLocation != '/login') return '/login';
+      if (signedIn && state.matchedLocation == '/login') return '/';
+      return null;
+    },
     routes: [
+      GoRoute(path: '/login', builder: (_, _) => const AdminLogin()),
       GoRoute(path: '/', builder: (context, state) => const AdminDashboard()),
       GoRoute(path: '/records', builder: (_, _) => const AdminRecords()),
       GoRoute(path: '/finance', builder: (_, _) => const AdminFinance()),

@@ -210,6 +210,16 @@ class _JobServiceScreenState extends ConsumerState<JobServiceScreen> {
             VButton(label: 'Confirm cash received', icon: Icons.payments_outlined, loading: busy, onPressed: confirmCash),
           ])),
         ],
+        if (current.status == JobStatus.completed && current.paymentStatus == PaymentStatus.paid) ...[
+          const VSectionTitle('Job summary'),
+          VCard(child: Column(children: [
+            Row(children: [const Expanded(child: Text('Payment')), VStatusChip(VStatus.completed, label: 'Paid')]),
+            const Divider(height: 24),
+            Row(children: [const Expanded(child: Text('Gross total')), Text(VLinkFormatters.inr(current.finalAmount ?? current.agreedPrice ?? 0), style: Theme.of(context).textTheme.titleMedium)]),
+            const SizedBox(height: 8),
+            const Text('Commission and net earnings are calculated by VLink and appear in Earnings.'),
+          ])),
+        ],
       ],
     );
   }

@@ -27,47 +27,38 @@ class MechanicPendingScreen extends ConsumerWidget {
       _ => l10n.mechanicPendingBody,
     };
 
-    return Scaffold(
-      appBar: AppBar(title: Text(l10n.mechanicPendingTitle)),
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(24),
+    final pending = status == MechanicStatus.pending;
+    return VScaffold(
+      title: l10n.mechanicPendingTitle,
+      children: [
+        VOverline('Verification status', icon: Icons.verified_user_outlined),
+        const SizedBox(height: 12),
+        VCard(
+          color: pending ? Theme.of(context).colorScheme.primaryContainer : Theme.of(context).colorScheme.errorContainer,
           child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              VLinkStatusBanner(
-                label: switch (status) {
+              Icon(pending ? Icons.hourglass_top_outlined : Icons.warning_amber_rounded, size: 52, color: pending ? colors.brandDeep : colors.error),
+              const SizedBox(height: 12),
+              Text(
+                switch (status) {
                   MechanicStatus.pending => 'Pending admin review',
                   MechanicStatus.rejected => 'Application needs attention',
                   MechanicStatus.suspended => 'Account suspended',
                   _ => status.wireValue,
                 },
-                message: body,
-                icon: status == MechanicStatus.pending
-                    ? Icons.hourglass_top
-                    : Icons.warning_amber_rounded,
-                color: status == MechanicStatus.pending
-                    ? colors.brandDeep
-                    : colors.error,
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.titleLarge,
               ),
-              const SizedBox(height: 24),
-              PrimaryButton(
-                label: l10n.refreshStatus,
-                icon: Icons.refresh,
-                onPressed: () =>
-                    ref.read(sessionControllerProvider.notifier).refresh(),
-              ),
-              const SizedBox(height: 12),
-              SecondaryButton(
-                label: l10n.signOut,
-                icon: Icons.logout,
-                onPressed: () =>
-                    ref.read(sessionControllerProvider.notifier).signOut(),
-              ),
+              const SizedBox(height: 8),
+              Text(body, textAlign: TextAlign.center),
             ],
           ),
         ),
-      ),
+        const SizedBox(height: 16),
+        VButton(label: l10n.refreshStatus, icon: Icons.refresh, onPressed: () => ref.read(sessionControllerProvider.notifier).refresh()),
+        const SizedBox(height: 10),
+        VButton(label: l10n.signOut, icon: Icons.logout, kind: VButtonKind.outline, onPressed: () => ref.read(sessionControllerProvider.notifier).signOut()),
+      ],
     );
   }
 }

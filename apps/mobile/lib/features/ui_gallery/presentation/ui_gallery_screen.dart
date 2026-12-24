@@ -107,6 +107,7 @@ class _UiGalleryScreenState extends State<UiGalleryScreen> {
         ),
         const SizedBox(height: 12),
         VToggleTile(
+          icon: Icons.online_prediction_outlined,
           title: 'Available for requests',
           subtitle: 'Mechanic location sharing is active during a job.',
           value: _online,

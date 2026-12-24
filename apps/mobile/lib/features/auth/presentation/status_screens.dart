@@ -32,38 +32,17 @@ class AccountBlockedScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = VLinkLocalizations.of(context);
     final colors = context.vlinkColors;
-    return Scaffold(
-      appBar: AppBar(title: Text(l10n.appTitle)),
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Icon(Icons.block, size: 56, color: colors.error),
-              const SizedBox(height: 16),
-              Text(
-                l10n.accountBlockedTitle,
-                textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.titleLarge,
-              ),
-              const SizedBox(height: 8),
-              Text(
-                l10n.accountBlockedBody,
-                textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.bodyLarge,
-              ),
-              const SizedBox(height: 24),
-              SecondaryButton(
-                label: l10n.signOut,
-                icon: Icons.logout,
-                onPressed: () =>
-                    ref.read(sessionControllerProvider.notifier).signOut(),
-              ),
-            ],
-          ),
+    return VScaffold(
+      title: l10n.appTitle,
+      showBack: false,
+      children: [
+        VCard(
+          color: colors.error.withAlpha(18),
+          child: VEmptyState(icon: Icons.block, title: l10n.accountBlockedTitle, message: l10n.accountBlockedBody),
         ),
-      ),
+        const SizedBox(height: 16),
+        VButton(label: l10n.signOut, icon: Icons.logout, kind: VButtonKind.outline, onPressed: () => ref.read(sessionControllerProvider.notifier).signOut()),
+      ],
     );
   }
 }
@@ -75,42 +54,16 @@ class AdminOnMobileScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = VLinkLocalizations.of(context);
     final colors = context.vlinkColors;
-    return Scaffold(
-      appBar: AppBar(title: Text(l10n.appTitle)),
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Icon(
-                Icons.admin_panel_settings_outlined,
-                size: 56,
-                color: colors.brandDeep,
-              ),
-              const SizedBox(height: 16),
-              Text(
-                l10n.adminMobileNoticeTitle,
-                textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.titleLarge,
-              ),
-              const SizedBox(height: 8),
-              Text(
-                l10n.adminMobileNoticeBody,
-                textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.bodyLarge,
-              ),
-              const SizedBox(height: 24),
-              SecondaryButton(
-                label: l10n.signOut,
-                icon: Icons.logout,
-                onPressed: () =>
-                    ref.read(sessionControllerProvider.notifier).signOut(),
-              ),
-            ],
-          ),
+    return VScaffold(
+      title: l10n.appTitle,
+      showBack: false,
+      children: [
+        VCard(
+          child: VEmptyState(icon: Icons.admin_panel_settings_outlined, title: l10n.adminMobileNoticeTitle, message: l10n.adminMobileNoticeBody),
         ),
-      ),
+        const SizedBox(height: 16),
+        VButton(label: l10n.signOut, icon: Icons.logout, kind: VButtonKind.outline, onPressed: () => ref.read(sessionControllerProvider.notifier).signOut()),
+      ],
     );
   }
 }

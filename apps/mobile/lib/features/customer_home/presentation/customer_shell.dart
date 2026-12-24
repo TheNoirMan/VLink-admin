@@ -351,73 +351,61 @@ class _CustomerShellState extends ConsumerState<CustomerShell> {
   }
 
   Widget _buildProfileTab(VLinkLocalizations l10n, VLinkSessionState session) {
-    return Padding(
-      padding: const EdgeInsets.all(20),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          InfoCard(
-            child: Row(
-              children: [
-                AvatarWithFallback(
-                  imageUrl: session.profile?.avatarUrl,
-                  name: session.profile?.fullName,
+    final profile = session.profile;
+    final colors = Theme.of(context).colorScheme;
+    final items = <(IconData, String, VoidCallback)>[
+      (Icons.edit_outlined, 'Edit personal details', () => context.push('/customer/profile/edit')),
+      (Icons.directions_car_outlined, l10n.manageVehicles, () => context.push(AppRoutes.vehicles)),
+      (Icons.history_outlined, 'Service history', () => setState(() => _tabIndex = 1)),
+      (Icons.help_outline, 'Help and support', () => context.push('/settings/help')),
+      (Icons.policy_outlined, 'Policies', () => context.push('/settings/policies')),
+      (Icons.settings_outlined, 'Settings', () => context.push('/settings')),
+    ];
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(20, 20, 20, 24),
+      children: [
+        VCard(
+          padding: const EdgeInsets.all(20),
+          child: Row(
+            children: [
+              VAvatar(name: profile?.fullName ?? 'VLink customer', size: 72, verified: true),
+              const SizedBox(width: 16),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('CUSTOMER PROFILE', style: Theme.of(context).textTheme.labelSmall?.copyWith(color: colors.primary, fontWeight: FontWeight.w800, letterSpacing: 1.1)),
+                    const SizedBox(height: 4),
+                    Text(profile?.fullName ?? 'Your profile', maxLines: 1, overflow: TextOverflow.ellipsis, style: Theme.of(context).textTheme.titleLarge),
+                    if (profile?.email?.isNotEmpty == true) Text(profile!.email!, maxLines: 1, overflow: TextOverflow.ellipsis),
+                    if (profile?.phone?.isNotEmpty == true) Text(profile!.phone!, maxLines: 1, overflow: TextOverflow.ellipsis),
+                  ],
                 ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        session.profile?.fullName ?? '',
-                        style: Theme.of(context).textTheme.titleMedium,
-                      ),
-                      Text(session.profile?.phone ?? ''),
-                    ],
-                  ),
+              ),
+            ],
+          ),
+        ),
+        const VSectionTitle('Your account'),
+        VCard(
+          padding: EdgeInsets.zero,
+          child: Column(
+            children: [
+              for (var i = 0; i < items.length; i++) ...[
+                ListTile(
+                  minTileHeight: 58,
+                  leading: Icon(items[i].$1, color: colors.primary),
+                  title: Text(items[i].$2),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: items[i].$3,
                 ),
+                if (i < items.length - 1) const Divider(height: 1, indent: 64),
               ],
-            ),
+            ],
           ),
-          const SizedBox(height: 16),
-          SecondaryButton(
-            label: 'Edit profile & emergency contact',
-            icon: Icons.edit_outlined,
-            onPressed: () => context.push('/customer/profile/edit'),
-          ),
-          const SizedBox(height: 12),
-          SecondaryButton(
-            label: l10n.manageVehicles,
-            icon: Icons.directions_car_outlined,
-            onPressed: () => context.push(AppRoutes.vehicles),
-          ),
-          const SizedBox(height: 12),
-          SecondaryButton(
-            label: 'Service history',
-            icon: Icons.history_outlined,
-            onPressed: () => setState(() => _tabIndex = 1),
-          ),
-          const SizedBox(height: 12),
-          SecondaryButton(
-            label: 'Help and support',
-            icon: Icons.help_outline,
-            onPressed: () => context.push('/settings/help'),
-          ),
-          const SizedBox(height: 12),
-          SecondaryButton(
-            label: 'Settings',
-            icon: Icons.settings_outlined,
-            onPressed: () => context.push('/settings'),
-          ),
-          const Spacer(),
-          SecondaryButton(
-            label: l10n.signOut,
-            icon: Icons.logout,
-            onPressed: () =>
-                ref.read(sessionControllerProvider.notifier).signOut(),
-          ),
-        ],
-      ),
+        ),
+        const SizedBox(height: 12),
+        VButton(label: l10n.signOut, icon: Icons.logout, kind: VButtonKind.danger, onPressed: () => ref.read(sessionControllerProvider.notifier).signOut()),
+      ],
     );
   }
 }

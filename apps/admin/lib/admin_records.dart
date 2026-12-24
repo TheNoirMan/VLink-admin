@@ -28,12 +28,13 @@ class _AdminRecordsState extends State<AdminRecords> {
           .select('id,full_name,email,phone,is_blocked')
           .eq('role', 'customer')
           .order('created_at', ascending: false);
-      if (mounted)
+      if (mounted) {
         setState(() {
           mechanics = m.map((e) => Map<String, dynamic>.from(e)).toList();
           customers = p.map((e) => Map<String, dynamic>.from(e)).toList();
           loading = false;
         });
+      }
     } catch (_) {
       if (mounted) setState(() => loading = false);
     }
@@ -70,7 +71,15 @@ class _AdminRecordsState extends State<AdminRecords> {
                   style: Theme.of(context).textTheme.titleLarge,
                 ),
                 ...mechanics.map(
-                  (m) => ListTile(
+                  (m) => Card(
+                    elevation: 0,
+                    margin: const EdgeInsets.only(top: 10),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(16),
+                      side: BorderSide(color: Theme.of(context).colorScheme.outlineVariant),
+                    ),
+                    child: ListTile(
+                      leading: const CircleAvatar(child: Icon(Icons.build_outlined)),
                     title: Text(m['shop_name'] ?? 'Unnamed shop'),
                     subtitle: Text(
                       '${m['status']} • ${m['experience_years'] ?? 0} years',
@@ -89,6 +98,7 @@ class _AdminRecordsState extends State<AdminRecords> {
                         ),
                       ],
                     ),
+                    ),
                   ),
                 ),
                 const Divider(),
@@ -97,7 +107,15 @@ class _AdminRecordsState extends State<AdminRecords> {
                   style: Theme.of(context).textTheme.titleLarge,
                 ),
                 ...customers.map(
-                  (p) => ListTile(
+                  (p) => Card(
+                    elevation: 0,
+                    margin: const EdgeInsets.only(top: 10),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(16),
+                      side: BorderSide(color: Theme.of(context).colorScheme.outlineVariant),
+                    ),
+                    child: ListTile(
+                      leading: const CircleAvatar(child: Icon(Icons.person_outline)),
                     title: Text(p['full_name'] ?? 'Unnamed customer'),
                     subtitle: Text(p['email'] ?? p['phone'] ?? ''),
                     trailing: TextButton(
@@ -106,6 +124,7 @@ class _AdminRecordsState extends State<AdminRecords> {
                       child: Text(
                         p['is_blocked'] == true ? 'Unblock' : 'Block',
                       ),
+                    ),
                     ),
                   ),
                 ),

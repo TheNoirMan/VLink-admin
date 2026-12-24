@@ -76,14 +76,19 @@ class _VehiclesScreenState extends ConsumerState<VehiclesScreen> {
         ),
         data: (vehicles) {
           if (vehicles.isEmpty) {
-            return EmptyState(
-              icon: Icons.directions_car_outlined,
-              title: l10n.noVehiclesTitle,
-              subtitle: l10n.noVehiclesSubtitle,
-              action: PrimaryButton(
-                label: l10n.addVehicle,
-                icon: Icons.add,
-                onPressed: () => _openEditor(),
+            return Padding(
+              padding: const EdgeInsets.all(20),
+              child: VCard(
+                child: VEmptyState(
+                  icon: Icons.directions_car_outlined,
+                  title: l10n.noVehiclesTitle,
+                  message: l10n.noVehiclesSubtitle,
+                  action: VButton(
+                    label: l10n.addVehicle,
+                    icon: Icons.add,
+                    onPressed: () => _openEditor(),
+                  ),
+                ),
               ),
             );
           }
@@ -93,7 +98,7 @@ class _VehiclesScreenState extends ConsumerState<VehiclesScreen> {
             separatorBuilder: (_, _) => const SizedBox(height: 12),
             itemBuilder: (context, index) {
               final v = vehicles[index];
-              return InfoCard(
+              return VCard(
                 child: ListTile(
                   contentPadding: EdgeInsets.zero,
                   leading: CircleAvatar(

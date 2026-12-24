@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:vlink_core/vlink_core.dart';
 import 'package:vlink_mobile/core/supabase/supabase_provider.dart';
 
 class ReviewScreen extends ConsumerStatefulWidget {
@@ -45,31 +46,39 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('Review service')),
-      body: Padding(
-        padding: const EdgeInsets.all(20),
-        child: Column(
-          children: [
-            const Text('How was your mechanic?'),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: List.generate(
-                5,
-                (i) => IconButton(
+    return VScaffold(
+      title: 'Review service',
+      children: [
+        const VOverline('Your feedback', icon: Icons.favorite_outline),
+        const SizedBox(height: 8),
+        VCard(
+          child: Column(
+            children: [
+              Text('How was your mechanic?', style: Theme.of(context).textTheme.titleLarge),
+              const SizedBox(height: 12),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: List.generate(5, (i) => IconButton(
+                  tooltip: '${i + 1} star${i == 0 ? '' : 's'}',
                   onPressed: () => setState(() => rating = i + 1),
-                  icon: Icon(i < rating ? Icons.star : Icons.star_border),
-                ),
+                  icon: Icon(i < rating ? Icons.star : Icons.star_border, size: 34, color: Theme.of(context).colorScheme.secondary),
+                )),
               ),
-            ),
-            TextField(controller: comment, maxLines: 4),
-            FilledButton(
-              onPressed: busy ? null : submit,
-              child: Text(busy ? 'Submitting...' : 'Submit review'),
-            ),
-          ],
+              Text('$rating out of 5', style: Theme.of(context).textTheme.labelLarge),
+            ],
+          ),
         ),
-      ),
+        const VSectionTitle('Tell us more'),
+        VCard(
+          child: TextField(
+            controller: comment,
+            maxLines: 4,
+            decoration: const InputDecoration(labelText: 'Comment', hintText: 'What went well?'),
+          ),
+        ),
+        const SizedBox(height: 16),
+        VButton(label: 'Submit review', icon: Icons.check_circle_outline, loading: busy, onPressed: submit),
+      ],
     );
   }
 }

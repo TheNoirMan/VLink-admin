@@ -81,6 +81,16 @@ class MechanicRepository {
     );
   }
 
+  Future<Result<void>> confirmCash({required String jobId, double? amount}) {
+    return callRpc<void>(
+      _client,
+      'mechanic_confirm_cash',
+      params: {'p_job_id': jobId, 'p_amount_received': amount},
+      parse: (_) {},
+      onUnknownError: (err, st) => Sentry.captureException(err, stackTrace: st),
+    );
+  }
+
   Future<Result<void>> updateMyLocation(double lat, double lng) {
     return callRpc<void>(
       _client,

@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:vlink_core/vlink_core.dart';
 import 'package:vlink_mobile/features/customer_request/data/request_repository.dart';
+import 'package:vlink_mobile/features/mechanic_onboarding/data/mechanic_repository.dart';
 
 class JobServiceScreen extends ConsumerStatefulWidget {
   const JobServiceScreen({required this.jobId, super.key});
@@ -114,6 +115,22 @@ class _JobServiceScreenState extends ConsumerState<JobServiceScreen> {
     );
   }
 
+  Future<void> confirmCash() async {
+    final repo = ref.read(mechanicRepositoryProvider);
+    final amount = double.tryParse(price.text.trim());
+    if (repo == null || amount == null || amount <= 0) return;
+    setState(() => busy = true);
+    final result = await repo.confirmCash(jobId: widget.jobId, amount: amount);
+    if (!mounted) return;
+    result.when(
+      ok: (_) => setState(() => busy = false),
+      err: (error) {
+        setState(() => busy = false);
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(localizeAppError(error, VLinkLocalizations.of(context)))));
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final current = job;
@@ -181,6 +198,18 @@ class _JobServiceScreenState extends ConsumerState<JobServiceScreen> {
         ],
         if (current.status == JobStatus.inService)
           VButton(label: 'Complete job', icon: Icons.check_circle_outline, loading: busy, onPressed: () => action('complete')),
+        if (current.status == JobStatus.completed && current.paymentStatus == PaymentStatus.pending) ...[
+          const VSectionTitle('Awaiting payment'),
+          VCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text('Cash received', style: Theme.of(context).textTheme.titleMedium),
+            const SizedBox(height: 6),
+            const Text('Enter the amount received. VLink will confirm the payment on the server.'),
+            const SizedBox(height: 12),
+            VField(label: 'Amount received', hint: '₹0', keyboardType: TextInputType.number, onChanged: (value) => price.text = value),
+            const SizedBox(height: 12),
+            VButton(label: 'Confirm cash received', icon: Icons.payments_outlined, loading: busy, onPressed: confirmCash),
+          ])),
+        ],
       ],
     );
   }

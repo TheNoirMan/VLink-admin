@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:vlink_core/vlink_core.dart';
 import 'package:vlink_mobile/core/supabase/supabase_provider.dart';
 
 class MechanicProfileScreen extends ConsumerStatefulWidget {
@@ -33,10 +35,11 @@ class _MechanicProfileScreenState extends ConsumerState<MechanicProfileScreen> {
         .select()
         .eq('mechanic_id', id)
         .order('created_at', ascending: false);
-    if (mounted)
+    if (mounted) {
       setState(
         () => reviews = r.map((e) => Map<String, dynamic>.from(e)).toList(),
       );
+    }
   }
 
   Future<void> send(String id) async {
@@ -57,6 +60,12 @@ class _MechanicProfileScreenState extends ConsumerState<MechanicProfileScreen> {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
+          VButton(
+            label: 'Settings',
+            icon: Icons.settings_outlined,
+            onPressed: () => context.push('/settings'),
+          ),
+          const SizedBox(height: 16),
           const Text(
             'Customer reviews',
             style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),

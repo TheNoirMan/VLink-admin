@@ -24,6 +24,7 @@ import 'package:vlink_mobile/features/history/presentation/history_screen.dart';
 import 'package:vlink_mobile/features/mechanic_profile/presentation/mechanic_profile_screen.dart';
 import 'package:vlink_mobile/features/mechanic_onboarding/presentation/become_mechanic_screen.dart';
 import 'package:vlink_mobile/features/ui_gallery/presentation/ui_gallery_screen.dart';
+import 'package:vlink_mobile/features/settings/presentation/settings_screen.dart';
 
 class AppRoutes {
   const AppRoutes._();
@@ -200,6 +201,7 @@ final mobileRouterProvider = Provider<GoRouter>((ref) {
         builder: (_, _) => const EarningsScreen(),
       ),
       GoRoute(path: '/history', builder: (_, _) => const HistoryScreen()),
+      GoRoute(path: '/settings', builder: (_, _) => const SettingsScreen()),
       GoRoute(
         path: '/mechanic/profile',
         builder: (_, _) => const MechanicProfileScreen(),

@@ -385,6 +385,12 @@ class _CustomerShellState extends ConsumerState<CustomerShell> {
             icon: Icons.directions_car_outlined,
             onPressed: () => context.push(AppRoutes.vehicles),
           ),
+          const SizedBox(height: 12),
+          SecondaryButton(
+            label: 'Settings',
+            icon: Icons.settings_outlined,
+            onPressed: () => context.push('/settings'),
+          ),
           const Spacer(),
           SecondaryButton(
             label: l10n.signOut,

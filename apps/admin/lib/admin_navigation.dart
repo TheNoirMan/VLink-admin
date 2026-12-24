@@ -23,6 +23,7 @@ class AdminNavigationActions extends StatelessWidget {
       PopupMenuItem(value: '/finance', child: Text('Finance')),
       PopupMenuItem(value: '/audit', child: Text('Audit log')),
           PopupMenuItem(value: '/services', child: Text('Services and prices')),
+      PopupMenuItem(value: '/settings', child: Text('Settings')),
       PopupMenuDivider(),
       PopupMenuItem(value: 'signout', child: Text('Sign out')),
     ],

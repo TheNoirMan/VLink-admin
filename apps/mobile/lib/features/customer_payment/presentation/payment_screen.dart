@@ -179,6 +179,18 @@ class _PaymentScreenState extends ConsumerState<PaymentScreen> {
             ],
           ),
         ),
+        if (widget.job.paymentStatus == PaymentStatus.paid) ...[
+          const SizedBox(height: 12),
+          VCard(
+            child: Row(
+              children: [
+                Icon(Icons.check_circle_outline, color: Theme.of(context).colorScheme.primary, size: 30),
+                const SizedBox(width: 12),
+                const Expanded(child: Text('Payment confirmed by VLink. No further payment is required.')),
+              ],
+            ),
+          ),
+        ] else ...[
         const VSectionTitle('Choose payment method'),
         VCard(
           child: Column(
@@ -220,6 +232,7 @@ class _PaymentScreenState extends ConsumerState<PaymentScreen> {
           ),
         ],
         if (_loading) const Padding(padding: EdgeInsets.only(top: 16), child: LinearProgressIndicator()),
+        ],
       ],
     );
   }

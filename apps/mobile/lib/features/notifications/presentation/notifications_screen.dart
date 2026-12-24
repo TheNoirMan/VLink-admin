@@ -67,29 +67,78 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
   }
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('Notifications')),
-    body: items.isEmpty
-        ? const Center(child: Text('No notifications yet.'))
-        : ListView.separated(
-            padding: const EdgeInsets.all(12),
-            itemCount: items.length,
-            separatorBuilder: (_, _) => const SizedBox(height: 8),
-            itemBuilder: (_, i) {
-              final item = items[i];
-              return Card(
-                child: ListTile(
-                  leading: Icon(
-                    item.isRead
-                        ? Icons.notifications_none
-                        : Icons.notifications_active,
-                  ),
-                  title: Text(item.title),
-                  subtitle: Text(item.body ?? ''),
-                  onTap: () => markRead(item),
+  Widget build(BuildContext context) {
+    final unread = items.where((item) => !item.isRead).length;
+    return VScaffold(
+      title: 'Notifications',
+      actions: [
+        IconButton(
+          tooltip: 'Refresh notifications',
+          onPressed: load,
+          icon: const Icon(Icons.refresh_outlined),
+        ),
+      ],
+      children: [
+        VOverline(
+          unread == 0 ? 'All caught up' : '$unread unread',
+          icon: unread == 0 ? Icons.check_circle_outline : Icons.mark_email_unread_outlined,
+        ),
+        const SizedBox(height: 12),
+        if (items.isEmpty)
+          const VCard(
+            child: VEmptyState(
+              icon: Icons.notifications_none_outlined,
+              title: 'No notifications yet',
+              message: 'Job updates, messages, and account alerts will appear here.',
+            ),
+          )
+        else
+          for (final item in items)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 10),
+              child: VCard(
+                color: item.isRead
+                    ? null
+                    : Theme.of(context).colorScheme.secondaryContainer.withAlpha(90),
+                onTap: () => markRead(item),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Icon(
+                      item.isRead ? Icons.notifications_none : Icons.notifications_active,
+                      color: Theme.of(context).colorScheme.primary,
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(item.title, style: Theme.of(context).textTheme.titleSmall),
+                          if (item.body?.isNotEmpty == true) ...[
+                            const SizedBox(height: 4),
+                            Text(item.body!, style: Theme.of(context).textTheme.bodyMedium),
+                          ],
+                        ],
+                      ),
+                    ),
+                    if (!item.isRead)
+                      Semantics(
+                        label: 'Unread',
+                        child: Container(
+                          width: 9,
+                          height: 9,
+                          margin: const EdgeInsets.only(top: 5),
+                          decoration: BoxDecoration(
+                            color: Theme.of(context).colorScheme.primary,
+                            shape: BoxShape.circle,
+                          ),
+                        ),
+                      ),
+                  ],
                 ),
-              );
-            },
-          ),
-  );
+              ),
+            ),
+      ],
+    );
+  }
 }

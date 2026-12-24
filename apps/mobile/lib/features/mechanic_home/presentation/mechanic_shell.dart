@@ -181,7 +181,7 @@ class _MechanicShellState extends ConsumerState<MechanicShell> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  InfoCard(
+                  VCard(
                     child: Row(
                       children: [
                         CircleAvatar(
@@ -230,39 +230,16 @@ class _MechanicShellState extends ConsumerState<MechanicShell> {
                     style: Theme.of(context).textTheme.titleLarge,
                   ),
                   const SizedBox(height: 12),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: Text(
-                          'Job requests',
-                          style: Theme.of(context).textTheme.headlineSmall,
-                        ),
-                      ),
-                      Container(
-                        padding: const EdgeInsets.only(left: 12),
-                        decoration: BoxDecoration(
-                          color: Theme.of(context).colorScheme.surface,
-                          borderRadius: BorderRadius.circular(24),
-                          border: Border.all(color: context.vlinkColors.brandDeep),
-                        ),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Text(
-                              session.mechanic?.isOnline == true
-                                  ? 'Online'
-                                  : 'Offline',
-                              style: Theme.of(context).textTheme.labelLarge,
-                            ),
-                            Switch(
-                              value: session.mechanic?.isOnline ?? false,
-                              onChanged:
-                                  isOffline || _busy ? null : _setOnline,
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
+                  VToggleTile(
+                    icon: Icons.online_prediction_outlined,
+                    title: session.mechanic?.isOnline == true
+                        ? 'Online for nearby jobs'
+                        : 'Go online to receive jobs',
+                    subtitle: isOffline
+                        ? 'Connection required to change availability.'
+                        : 'Your location is shared only while you are online or on a job.',
+                    value: session.mechanic?.isOnline ?? false,
+                    onChanged: isOffline || _busy ? (_) {} : _setOnline,
                   ),
                   const SizedBox(height: 12),
                   SegmentedButton<String>(
@@ -297,15 +274,29 @@ class _MechanicShellState extends ConsumerState<MechanicShell> {
                         : context.vlinkColors.brandDeep,
                   ),
                   const SizedBox(height: 20),
-                  OutlinedButton.icon(
-                    onPressed: () => context.push('/mechanic/rates'),
-                    icon: const Icon(Icons.price_change_outlined),
-                    label: const Text('Manage rate card'),
-                  ),
-                  OutlinedButton.icon(
-                    onPressed: () => context.push('/mechanic/earnings'),
-                    icon: const Icon(Icons.account_balance_wallet_outlined),
-                    label: const Text('Earnings & payouts'),
+                  SizedBox(
+                    height: 116,
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: VActionTile(
+                            label: 'Rate card',
+                            subtitle: 'Set prices',
+                            icon: Icons.price_change_outlined,
+                            onTap: () => context.push('/mechanic/rates'),
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: VActionTile(
+                            label: 'Earnings',
+                            subtitle: 'View payouts',
+                            icon: Icons.account_balance_wallet_outlined,
+                            onTap: () => context.push('/mechanic/earnings'),
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                   const SizedBox(height: 20),
                   VLinkSectionHeader(
@@ -314,8 +305,12 @@ class _MechanicShellState extends ConsumerState<MechanicShell> {
                   ),
                   const SizedBox(height: 8),
                   if (_offers.isEmpty)
-                    const InfoCard(
-                      child: Text('No nearby requests right now.'),
+                    const VCard(
+                      child: VEmptyState(
+                        icon: Icons.search_off_outlined,
+                        title: 'No nearby requests',
+                        message: 'Stay online and we will notify you when a suitable job arrives.',
+                      ),
                     ),
                   ..._offers.map(
                     (offer) => Card(

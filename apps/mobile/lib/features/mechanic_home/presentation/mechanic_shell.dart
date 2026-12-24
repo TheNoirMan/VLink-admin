@@ -313,13 +313,37 @@ class _MechanicShellState extends ConsumerState<MechanicShell> {
                       ),
                     ),
                   ..._offers.map(
-                    (offer) => Card(
-                      child: ListTile(
-                        title: Text(offer.serviceName),
-                        subtitle: Text(
-                          '${offer.distanceKm.toStringAsFixed(1)} km away',
+                    (offer) => Padding(
+                      padding: const EdgeInsets.only(bottom: 10),
+                      child: VCard(
+                        child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            children: [
+                              Expanded(child: Text(offer.serviceName, style: Theme.of(context).textTheme.titleMedium)),
+                              VStatusChip(VStatus.pending, label: offer.requiresQuote ? 'Quote' : 'Fixed price'),
+                        ],
                         ),
-                        trailing: FilledButton(
+                          ),
+                          const SizedBox(height: 8),
+                          Row(
+                            children: [
+                              const Icon(Icons.near_me_outlined, size: 18),
+                              const SizedBox(width: 6),
+                              Text('${offer.distanceKm.toStringAsFixed(1)} km away'),
+                              const SizedBox(width: 16),
+                              Icon(offer.vehicleType == VehicleType.bike ? Icons.two_wheeler : Icons.directions_car_outlined, size: 18),
+                              const SizedBox(width: 6),
+                              Text(offer.vehicleType.wireValue),
+                              const Spacer(),
+                              if (offer.offeredPrice != null) Text(VLinkFormatters.inr(offer.offeredPrice!), style: Theme.of(context).textTheme.titleMedium),
+                            ],
+                          ),
+                          const SizedBox(height: 12),
+                          VButton(
+                            label: 'Accept request',
+                            icon: Icons.check_circle_outline,
                           onPressed: _busy
                               ? null
                               : () async {
@@ -357,7 +381,8 @@ class _MechanicShellState extends ConsumerState<MechanicShell> {
                                     },
                                   );
                                 },
-                          child: const Text('Accept'),
+                          ),
+                        ],
                         ),
                       ),
                     ),

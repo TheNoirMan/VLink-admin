@@ -121,29 +121,37 @@ class _CustomerShellState extends ConsumerState<CustomerShell> {
   ) {
     return Stack(
       children: [
-        if (EnvConfig.hasMapboxToken)
-          MapWidget(
-            styleUri: EnvConfig.mapboxStyleUrl,
-            viewport: CameraViewportState(
-              center: Point(
-                coordinates: Position(_userCenter.lng, _userCenter.lat),
-              ),
-              zoom: 14.5,
-            ),
-            viewportController: _viewportController,
-          )
-        else
-          Container(
-            color: colors.brandTint,
-            alignment: Alignment.center,
-            child: Icon(
-              Icons.map_outlined,
-              size: 72,
-              color: colors.brandDeep.withAlpha(110),
-            ),
-          ),
         Positioned(
-          top: 12,
+          top: 100,
+          left: 16,
+          right: 16,
+          height: 380,
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(24),
+            child: EnvConfig.hasMapboxToken
+                ? MapWidget(
+                    styleUri: EnvConfig.mapboxStyleUrl,
+                    viewport: CameraViewportState(
+                      center: Point(
+                        coordinates: Position(_userCenter.lng, _userCenter.lat),
+                      ),
+                      zoom: 14.5,
+                    ),
+                    viewportController: _viewportController,
+                  )
+                : Container(
+                    color: colors.brandTint,
+                    alignment: Alignment.center,
+                    child: Icon(
+                      Icons.map_outlined,
+                      size: 72,
+                      color: colors.brandDeep.withAlpha(110),
+                    ),
+                  ),
+          ),
+        ),
+        Positioned(
+          top: 20,
           left: 16,
           right: 16,
           child: Column(
@@ -257,7 +265,7 @@ class _CustomerShellState extends ConsumerState<CustomerShell> {
         ),
         Positioned(
           right: 16,
-          bottom: 112,
+          top: 432,
           child: FloatingActionButton.small(
             heroTag: 'recenter_home',
             backgroundColor: Colors.white,
@@ -270,7 +278,7 @@ class _CustomerShellState extends ConsumerState<CustomerShell> {
         Positioned(
           left: 16,
           right: 16,
-          bottom: 16,
+          top: 496,
           child: InfoCard(
             child: Column(
               mainAxisSize: MainAxisSize.min,

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:vlink_core/vlink_core.dart';
 import 'package:vlink_mobile/features/customer_request/data/request_repository.dart';
 
@@ -42,6 +43,10 @@ class _JobDetailScreenState extends ConsumerState<JobDetailScreen> {
         VCard(child: Row(children: [Expanded(child: Text('Payment status')), VStatusChip(current.paymentStatus == PaymentStatus.paid ? VStatus.completed : VStatus.pending, label: current.paymentStatus.wireValue)])),
         const SizedBox(height: 10),
         VCard(child: Row(children: [Expanded(child: Text('Total')), Text(VLinkFormatters.inr(current.finalAmount ?? current.agreedPrice ?? 0), style: Theme.of(context).textTheme.titleLarge)])),
+        if (current.paymentStatus == PaymentStatus.paid) ...[
+          const SizedBox(height: 16),
+          VButton(label: 'Rate service', icon: Icons.star_outline, onPressed: () => context.push('/review/${current.id}')),
+        ],
       ],
     );
   }

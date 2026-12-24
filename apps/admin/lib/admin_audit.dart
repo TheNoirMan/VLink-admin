@@ -23,11 +23,12 @@ class _AdminAuditState extends State<AdminAudit> {
           .select()
           .order('created_at', ascending: false)
           .limit(100);
-      if (mounted)
+      if (mounted) {
         setState(() {
           rows = r.map((e) => Map<String, dynamic>.from(e)).toList();
           loading = false;
         });
+      }
     } catch (_) {
       if (mounted) setState(() => loading = false);
     }
@@ -40,19 +41,25 @@ class _AdminAuditState extends State<AdminAudit> {
         ? const Center(child: CircularProgressIndicator())
         : RefreshIndicator(
             onRefresh: load,
-            child: ListView.separated(
-              padding: const EdgeInsets.all(12),
+            child: rows.isEmpty
+                ? const ListView(padding: EdgeInsets.all(20), children: [
+                    SizedBox(height: 120),
+                    Card(child: Padding(padding: EdgeInsets.all(28), child: Column(children: [Icon(Icons.fact_check_outlined, size: 44), SizedBox(height: 12), Text('No audit events yet'), Text('Administrative actions will appear here.')])))
+                  ])
+                : ListView.separated(
+              padding: const EdgeInsets.all(16),
               itemCount: rows.length,
-              separatorBuilder: (_, _) => const Divider(),
+              separatorBuilder: (_, _) => const SizedBox(height: 8),
               itemBuilder: (_, i) {
                 final r = rows[i];
-                return ListTile(
-                  title: Text(r['action'] ?? 'Action'),
-                  subtitle: Text(
-                    '${r['target_type'] ?? ''} ${r['target_id'] ?? ''}',
-                  ),
-                  trailing: Text(
-                    (r['created_at'] ?? '').toString().substring(0, 10),
+                return Card(
+                  elevation: 0,
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14), side: BorderSide(color: Theme.of(context).colorScheme.outlineVariant)),
+                  child: ListTile(
+                    leading: const Icon(Icons.history_outlined),
+                    title: Text(r['action'] ?? 'Action'),
+                    subtitle: Text('${r['target_type'] ?? ''} ${r['target_id'] ?? ''}'),
+                    trailing: Text((r['created_at'] ?? '').toString().substring(0, 10)),
                   ),
                 );
               },

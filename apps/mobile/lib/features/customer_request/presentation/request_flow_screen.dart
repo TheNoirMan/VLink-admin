@@ -239,33 +239,45 @@ class _RequestFlowScreenState extends ConsumerState<RequestFlowScreen> {
                     style: Theme.of(context).textTheme.titleLarge,
                   ),
                   const SizedBox(height: 8),
-                  LinearProgressIndicator(
-                    value: (_step + 1) / 4,
-                    backgroundColor: colors.brand.withAlpha(70),
-                    color: colors.brandDeep,
+                  Row(
+                    children: [
+                      for (var index = 0; index < 4; index++)
+                        Expanded(
+                          child: AnimatedContainer(
+                            duration: const Duration(milliseconds: 180),
+                            height: 6,
+                            margin: EdgeInsets.only(right: index == 3 ? 0 : 6),
+                            decoration: BoxDecoration(
+                              color: index <= _step
+                                  ? colors.brandDeep
+                                  : colors.brand.withAlpha(70),
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                          ),
+                        ),
+                    ],
                   ),
                 ],
               ),
             ),
             Expanded(
-              child: switch (_step) {
-                0 => _buildVehicleStep(l10n, colors, vehiclesAsync),
-                1 => _buildServiceStep(
-                  l10n,
-                  colors,
-                  servicesAsync,
-                  bandsAsync.value ?? const [],
+              child: AnimatedSwitcher(
+                duration: const Duration(milliseconds: 220),
+                child: KeyedSubtree(
+                  key: ValueKey(_step),
+                  child: switch (_step) {
+                    0 => _buildVehicleStep(l10n, colors, vehiclesAsync),
+                    1 => _buildServiceStep(l10n, colors, servicesAsync, bandsAsync.value ?? const []),
+                    2 => _buildPinStep(l10n, colors),
+                    _ => _buildReviewStep(l10n, colors, settings, bandsAsync.value ?? const []),
+                  },
                 ),
-                2 => _buildPinStep(l10n, colors),
-                _ => _buildReviewStep(
-                    l10n,
-                    colors,
-                    settings,
-                    bandsAsync.value ?? const [],
-                  ),
-              },
+              ),
             ),
-            Padding(
+            Material(
+              elevation: 10,
+              color: Theme.of(context).colorScheme.surface,
+              child: Padding(
               padding: const EdgeInsets.all(16),
               child: Row(
                 children: [
@@ -296,6 +308,7 @@ class _RequestFlowScreenState extends ConsumerState<RequestFlowScreen> {
                           ),
                   ),
                 ],
+              ),
               ),
             ),
           ],

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'admin_navigation.dart';
 
 class AdminDashboard extends StatefulWidget {
   const AdminDashboard({super.key});
@@ -97,7 +98,7 @@ class _AdminDashboardState extends State<AdminDashboard> {
             ),
           );
     return Scaffold(
-      appBar: AppBar(title: const Text('VLink Admin')),
+      appBar: AppBar(title: const Text('VLink Admin'), actions: const [AdminNavigationActions()]),
       body: body,
     );
   }

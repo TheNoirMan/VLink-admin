@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'admin_navigation.dart';
 
 class AdminFinance extends StatefulWidget {
   const AdminFinance({super.key});
@@ -56,7 +57,7 @@ class _AdminFinanceState extends State<AdminFinance> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('Finance operations')),
+    appBar: AppBar(title: const Text('Finance operations'), actions: const [AdminNavigationActions()]),
     body: loading
         ? const Center(child: CircularProgressIndicator())
         : RefreshIndicator(

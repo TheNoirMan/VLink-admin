@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'admin_navigation.dart';
 
 class AdminAudit extends StatefulWidget {
   const AdminAudit({super.key});
@@ -36,7 +37,7 @@ class _AdminAuditState extends State<AdminAudit> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('Audit log')),
+    appBar: AppBar(title: const Text('Audit log'), actions: const [AdminNavigationActions()]),
     body: loading
         ? const Center(child: CircularProgressIndicator())
         : RefreshIndicator(

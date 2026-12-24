@@ -37,6 +37,24 @@ class AdminSettings extends StatelessWidget {
               subtitle: const Text('End this administrator session'),
               trailing: const Icon(Icons.chevron_right),
               onTap: () async {
+                final confirmed = await showDialog<bool>(
+                  context: context,
+                  builder: (dialogContext) => AlertDialog(
+                    title: const Text('Sign out?'),
+                    content: const Text('You will need to sign in again to access the admin panel.'),
+                    actions: [
+                      TextButton(
+                        onPressed: () => Navigator.pop(dialogContext, false),
+                        child: const Text('Cancel'),
+                      ),
+                      FilledButton(
+                        onPressed: () => Navigator.pop(dialogContext, true),
+                        child: const Text('Sign out'),
+                      ),
+                    ],
+                  ),
+                );
+                if (confirmed != true) return;
                 await Supabase.instance.client.auth.signOut();
                 if (context.mounted) context.go('/login');
               },

@@ -22,6 +22,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
   bool _videoReady = false;
   bool _signingIn = false;
   bool _createAccount = false;
+  bool _showPassword = false;
   late String _accountType = widget.initialAccountType;
   final _emailController = TextEditingController();
   final _nameController = TextEditingController();
@@ -286,12 +287,17 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
                     const SizedBox(height: 12),
                     TextField(
                       controller: _passwordController,
-                      obscureText: true,
+                      obscureText: !_showPassword,
                       autofillHints: const [AutofillHints.password],
-                      decoration: const InputDecoration(
+                      decoration: InputDecoration(
                         labelText: 'Password',
                         helperText: 'At least 6 characters',
-                        prefixIcon: Icon(Icons.lock_outline),
+                        prefixIcon: const Icon(Icons.lock_outline),
+                        suffixIcon: IconButton(
+                          tooltip: _showPassword ? 'Hide password' : 'Show password',
+                          onPressed: () => setState(() => _showPassword = !_showPassword),
+                          icon: Icon(_showPassword ? Icons.visibility_off_outlined : Icons.visibility_outlined),
+                        ),
                       ),
                     ),
                     const SizedBox(height: 12),

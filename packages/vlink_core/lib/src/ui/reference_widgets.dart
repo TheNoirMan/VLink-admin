@@ -76,6 +76,58 @@ class VCard extends StatelessWidget {
   }
 }
 
+/// Large, self-signifying action tile for the primary decision on a screen.
+/// The icon container, title, supporting label, and selected surface make the
+/// affordance clear without relying on colour alone.
+class VActionTile extends StatelessWidget {
+  const VActionTile({
+    super.key,
+    required this.label,
+    required this.icon,
+    required this.onTap,
+    this.subtitle,
+    this.emphasized = false,
+  });
+
+  final String label;
+  final String? subtitle;
+  final IconData icon;
+  final VoidCallback? onTap;
+  final bool emphasized;
+
+  @override
+  Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+    final foreground = emphasized ? cs.onSecondary : cs.onSurface;
+    return Material(
+      color: emphasized ? cs.secondary : cs.surface,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(VRadii.card),
+        side: BorderSide(color: emphasized ? Colors.transparent : cs.outlineVariant),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.all(18),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Icon(icon, size: 28, color: foreground),
+              const Spacer(),
+              Text(label, style: Theme.of(context).textTheme.titleMedium?.copyWith(color: foreground, fontWeight: FontWeight.w800)),
+              if (subtitle != null) ...[
+                const SizedBox(height: 4),
+                Text(subtitle!, style: Theme.of(context).textTheme.bodySmall?.copyWith(color: foreground)),
+              ],
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 /// Section overline: small icon + SPACED UPPERCASE label in the primary colour.
 class VOverline extends StatelessWidget {
   const VOverline(this.text, {super.key, this.icon});

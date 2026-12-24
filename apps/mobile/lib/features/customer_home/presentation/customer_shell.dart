@@ -297,29 +297,35 @@ class _CustomerShellState extends ConsumerState<CustomerShell> {
                   style: Theme.of(context).textTheme.bodyMedium,
                 ),
                 const SizedBox(height: 10),
-                Row(
-                  children: [
-                    Expanded(
-                      child: PrimaryButton(
-                        label: 'Report a breakdown',
-                        icon: Icons.build_outlined,
-                        onPressed: isOffline
-                            ? null
-                            : () => context.push(
-                                AppRoutes.requestFlow,
-                                extra: _userCenter,
-                              ),
+                SizedBox(
+                  height: 132,
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: VActionTile(
+                          label: 'Report a breakdown',
+                          subtitle: 'Get help now',
+                          icon: Icons.build_outlined,
+                          emphasized: true,
+                          onTap: isOffline
+                              ? null
+                              : () => context.push(
+                                  AppRoutes.requestFlow,
+                                  extra: _userCenter,
+                                ),
+                        ),
                       ),
-                    ),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: OutlinedButton.icon(
-                        onPressed: _locateUser,
-                        icon: const Icon(Icons.location_on_outlined),
-                        label: const Text('Nearby centers'),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: VActionTile(
+                          label: 'Nearby centers',
+                          subtitle: 'Find trusted help',
+                          icon: Icons.location_on_outlined,
+                          onTap: _locateUser,
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
                 const SizedBox(height: 10),
                 VLinkSectionHeader(

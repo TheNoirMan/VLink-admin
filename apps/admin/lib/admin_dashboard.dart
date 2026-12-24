@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+
 import 'admin_navigation.dart';
 
 class AdminDashboard extends StatefulWidget {
@@ -76,7 +77,12 @@ class _AdminDashboardState extends State<AdminDashboard> {
                   .map(
                     (e) => Card(
                       elevation: 0,
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20), side: BorderSide(color: Theme.of(context).colorScheme.outlineVariant)),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(20),
+                        side: BorderSide(
+                          color: Theme.of(context).colorScheme.outlineVariant,
+                        ),
+                      ),
                       child: Padding(
                         padding: const EdgeInsets.all(16),
                         child: Column(
@@ -84,11 +90,21 @@ class _AdminDashboardState extends State<AdminDashboard> {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Icon(
-                              e.key == 'Open jobs' ? Icons.route_outlined : e.key == 'Pending mechanics' ? Icons.verified_user_outlined : Icons.payments_outlined,
+                              e.key == 'Open jobs'
+                                  ? Icons.route_outlined
+                                  : e.key == 'Pending mechanics'
+                                  ? Icons.verified_user_outlined
+                                  : Icons.payments_outlined,
                               color: Theme.of(context).colorScheme.primary,
                             ),
-                            Text(e.value.toString(), style: Theme.of(context).textTheme.headlineMedium),
-                            Text(e.key, style: Theme.of(context).textTheme.labelLarge),
+                            Text(
+                              e.value.toString(),
+                              style: Theme.of(context).textTheme.headlineMedium,
+                            ),
+                            Text(
+                              e.key,
+                              style: Theme.of(context).textTheme.labelLarge,
+                            ),
                           ],
                         ),
                       ),
@@ -98,7 +114,10 @@ class _AdminDashboardState extends State<AdminDashboard> {
             ),
           );
     return Scaffold(
-      appBar: AppBar(title: const Text('VLink Admin'), actions: const [AdminNavigationActions()]),
+      appBar: AppBar(
+        title: const Text('VLink Admin'),
+        actions: const [AdminNavigationActions()],
+      ),
       body: body,
     );
   }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+
 import 'admin_navigation.dart';
 
 class AdminFinance extends StatefulWidget {
@@ -57,7 +58,10 @@ class _AdminFinanceState extends State<AdminFinance> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('Finance operations'), actions: const [AdminNavigationActions()]),
+    appBar: AppBar(
+      title: const Text('Finance operations'),
+      actions: const [AdminNavigationActions()],
+    ),
     body: loading
         ? const Center(child: CircularProgressIndicator())
         : RefreshIndicator(
@@ -73,18 +77,23 @@ class _AdminFinanceState extends State<AdminFinance> {
                   (f) => Card(
                     elevation: 0,
                     margin: const EdgeInsets.only(top: 8),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14), side: BorderSide(color: Theme.of(context).colorScheme.outlineVariant)),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14),
+                      side: BorderSide(
+                        color: Theme.of(context).colorScheme.outlineVariant,
+                      ),
+                    ),
                     child: ListTile(
                       leading: const Icon(Icons.receipt_long_outlined),
-                    title: Text('₹${f['amount'] ?? 0}'),
-                    subtitle: Text(f['job_id']?.toString() ?? ''),
-                    trailing: TextButton(
-                      onPressed: () => rpc('admin_waive_fee', {
-                        'p_fee_id': f['id'],
-                        'p_note': 'Reviewed by admin',
-                      }),
-                      child: const Text('Waive'),
-                    ),
+                      title: Text('₹${f['amount'] ?? 0}'),
+                      subtitle: Text(f['job_id']?.toString() ?? ''),
+                      trailing: TextButton(
+                        onPressed: () => rpc('admin_waive_fee', {
+                          'p_fee_id': f['id'],
+                          'p_note': 'Reviewed by admin',
+                        }),
+                        child: const Text('Waive'),
+                      ),
                     ),
                   ),
                 ),
@@ -97,18 +106,23 @@ class _AdminFinanceState extends State<AdminFinance> {
                   (f) => Card(
                     elevation: 0,
                     margin: const EdgeInsets.only(top: 8),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14), side: BorderSide(color: Theme.of(context).colorScheme.outlineVariant)),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14),
+                      side: BorderSide(
+                        color: Theme.of(context).colorScheme.outlineVariant,
+                      ),
+                    ),
                     child: ListTile(
                       leading: const Icon(Icons.flag_outlined),
-                    title: Text(f['flag_type'] ?? 'Flag'),
-                    subtitle: Text(f['job_id']?.toString() ?? ''),
-                    trailing: TextButton(
-                      onPressed: () => rpc('admin_resolve_flag', {
-                        'p_flag_id': f['id'],
-                        'p_note': 'Reviewed by admin',
-                      }),
-                      child: const Text('Resolve'),
-                    ),
+                      title: Text(f['flag_type'] ?? 'Flag'),
+                      subtitle: Text(f['job_id']?.toString() ?? ''),
+                      trailing: TextButton(
+                        onPressed: () => rpc('admin_resolve_flag', {
+                          'p_flag_id': f['id'],
+                          'p_note': 'Reviewed by admin',
+                        }),
+                        child: const Text('Resolve'),
+                      ),
                     ),
                   ),
                 ),
@@ -118,35 +132,48 @@ class _AdminFinanceState extends State<AdminFinance> {
                   (p) => Card(
                     elevation: 0,
                     margin: const EdgeInsets.only(top: 8),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14), side: BorderSide(color: Theme.of(context).colorScheme.outlineVariant)),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14),
+                      side: BorderSide(
+                        color: Theme.of(context).colorScheme.outlineVariant,
+                      ),
+                    ),
                     child: ListTile(
                       leading: const Icon(Icons.payments_outlined),
-                    title: Text('${p['status']} • ₹${p['amount'] ?? 0}'),
-                    subtitle: Text(p['reference'] ?? ''),
-                    trailing: PopupMenuButton<String>(
-                      onSelected: (s) {
-                        if (s == 'approve') {
-                          rpc('admin_approve_payout', {'p_payout_id': p['id']});
-                        }
-                        if (s == 'paid') {
-                          rpc('admin_mark_payout_paid', {
-                            'p_payout_id': p['id'],
-                            'p_reference': 'Admin recorded',
-                          });
-                        }
-                        if (s == 'fail') {
-                          rpc('admin_fail_payout', {
-                            'p_payout_id': p['id'],
-                            'p_reason': 'Admin review',
-                          });
-                        }
-                      },
-                      itemBuilder: (_) => const [
-                        PopupMenuItem(value: 'approve', child: Text('Approve')),
-                        PopupMenuItem(value: 'paid', child: Text('Mark paid')),
-                        PopupMenuItem(value: 'fail', child: Text('Fail')),
-                      ],
-                    ),
+                      title: Text('${p['status']} • ₹${p['amount'] ?? 0}'),
+                      subtitle: Text(p['reference'] ?? ''),
+                      trailing: PopupMenuButton<String>(
+                        onSelected: (s) {
+                          if (s == 'approve') {
+                            rpc('admin_approve_payout', {
+                              'p_payout_id': p['id'],
+                            });
+                          }
+                          if (s == 'paid') {
+                            rpc('admin_mark_payout_paid', {
+                              'p_payout_id': p['id'],
+                              'p_reference': 'Admin recorded',
+                            });
+                          }
+                          if (s == 'fail') {
+                            rpc('admin_fail_payout', {
+                              'p_payout_id': p['id'],
+                              'p_reason': 'Admin review',
+                            });
+                          }
+                        },
+                        itemBuilder: (_) => const [
+                          PopupMenuItem(
+                            value: 'approve',
+                            child: Text('Approve'),
+                          ),
+                          PopupMenuItem(
+                            value: 'paid',
+                            child: Text('Mark paid'),
+                          ),
+                          PopupMenuItem(value: 'fail', child: Text('Fail')),
+                        ],
+                      ),
                     ),
                   ),
                 ),

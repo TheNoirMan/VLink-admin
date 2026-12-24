@@ -10,6 +10,7 @@ import 'admin_records.dart';
 import 'admin_finance.dart';
 import 'admin_audit.dart';
 import 'admin_login.dart';
+import 'admin_services.dart';
 
 final adminRouterProvider = Provider<GoRouter>((ref) {
   return GoRouter(
@@ -26,6 +27,7 @@ final adminRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/records', builder: (_, _) => const AdminRecords()),
       GoRoute(path: '/finance', builder: (_, _) => const AdminFinance()),
       GoRoute(path: '/audit', builder: (_, _) => const AdminAudit()),
+      GoRoute(path: '/services', builder: (_, _) => const AdminServices()),
     ],
   );
 });

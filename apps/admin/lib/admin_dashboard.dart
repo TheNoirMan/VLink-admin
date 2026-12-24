@@ -48,11 +48,12 @@ class _AdminDashboardState extends State<AdminDashboard> {
               .length;
       if (mounted) setState(() => loading = false);
     } catch (_) {
-      if (mounted)
+      if (mounted) {
         setState(() {
           loading = false;
           error = 'Admin dashboard is unavailable.';
         });
+      }
     }
   }
 
@@ -67,19 +68,26 @@ class _AdminDashboardState extends State<AdminDashboard> {
             child: GridView.count(
               padding: const EdgeInsets.all(20),
               crossAxisCount: 2,
+              crossAxisSpacing: 12,
+              mainAxisSpacing: 12,
+              childAspectRatio: 1.25,
               children: counts.entries
                   .map(
                     (e) => Card(
+                      elevation: 0,
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20), side: BorderSide(color: Theme.of(context).colorScheme.outlineVariant)),
                       child: Padding(
                         padding: const EdgeInsets.all(16),
                         child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            Text(
-                              e.value.toString(),
-                              style: Theme.of(context).textTheme.displaySmall,
+                            Icon(
+                              e.key == 'Open jobs' ? Icons.route_outlined : e.key == 'Pending mechanics' ? Icons.verified_user_outlined : Icons.payments_outlined,
+                              color: Theme.of(context).colorScheme.primary,
                             ),
-                            Text(e.key),
+                            Text(e.value.toString(), style: Theme.of(context).textTheme.headlineMedium),
+                            Text(e.key, style: Theme.of(context).textTheme.labelLarge),
                           ],
                         ),
                       ),

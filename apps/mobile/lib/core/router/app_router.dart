@@ -25,6 +25,7 @@ import 'package:vlink_mobile/features/mechanic_profile/presentation/mechanic_pro
 import 'package:vlink_mobile/features/mechanic_onboarding/presentation/become_mechanic_screen.dart';
 import 'package:vlink_mobile/features/ui_gallery/presentation/ui_gallery_screen.dart';
 import 'package:vlink_mobile/features/settings/presentation/settings_screen.dart';
+import 'package:vlink_mobile/features/settings/presentation/settings_info_screen.dart';
 
 class AppRoutes {
   const AppRoutes._();
@@ -202,6 +203,46 @@ final mobileRouterProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(path: '/history', builder: (_, _) => const HistoryScreen()),
       GoRoute(path: '/settings', builder: (_, _) => const SettingsScreen()),
+      GoRoute(
+        path: '/settings/privacy',
+        builder: (_, _) => const SettingsInfoScreen(
+          title: 'Privacy and your data',
+          sections: [
+            SettingsInfoSection('Your choices', 'Manage marketing preferences, request a copy or correction of your data, and contact support about account privacy.'),
+            SettingsInfoSection('Account deletion', 'Account deletion is permanent and may be subject to active-job, payment, and legal record requirements. Contact support before requesting deletion.'),
+          ],
+        ),
+      ),
+      GoRoute(
+        path: '/settings/policies',
+        builder: (_, _) => const SettingsInfoScreen(
+          title: 'Policies',
+          sections: [
+            SettingsInfoSection('Cancellation', 'Cancellation is free before the mechanic arrives. After GPS-verified arrival, a distance-based convenience fee may apply and is shown before confirmation.'),
+            SettingsInfoSection('Refunds', 'Online payment outcomes are confirmed by the server. Contact support with the job reference for a payment or refund question.'),
+          ],
+        ),
+      ),
+      GoRoute(
+        path: '/settings/help',
+        builder: (_, _) => const SettingsInfoScreen(
+          title: 'Help and support',
+          sections: [
+            SettingsInfoSection('Frequently asked questions', 'You can track an active mechanic, message or call from the live job screen, and find receipts in job history.'),
+            SettingsInfoSection('Contact support', 'When contacting support, include the job reference, a short description, and any relevant screenshot. Never share your password or payment PIN.'),
+          ],
+        ),
+      ),
+      GoRoute(
+        path: '/settings/legal',
+        builder: (_, _) => const SettingsInfoScreen(
+          title: 'Terms, privacy and About',
+          sections: [
+            SettingsInfoSection('VLink', 'Version 1.0.0'),
+            SettingsInfoSection('Terms and privacy', 'VLink uses your account, location, job, payment, and communication data to provide roadside assistance. The full legal documents should be reviewed before release.'),
+          ],
+        ),
+      ),
       GoRoute(
         path: '/mechanic/profile',
         builder: (_, _) => const MechanicProfileScreen(),

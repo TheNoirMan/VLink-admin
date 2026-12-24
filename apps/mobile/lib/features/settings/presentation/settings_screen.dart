@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:vlink_core/vlink_core.dart';
 import 'package:vlink_mobile/main.dart' show localeProvider;
+import 'package:go_router/go_router.dart';
 
 class SettingsScreen extends ConsumerStatefulWidget {
   const SettingsScreen({super.key});
@@ -49,10 +50,10 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           onChanged: (value) => setState(() => marketing = value),
         ),
         const VSectionTitle('Privacy and support'),
-        _SettingsLink(icon: Icons.privacy_tip_outlined, title: 'Privacy and your data'),
-        _SettingsLink(icon: Icons.policy_outlined, title: 'Cancellation and refund policies'),
-        _SettingsLink(icon: Icons.help_outline, title: 'Help and support'),
-        _SettingsLink(icon: Icons.description_outlined, title: 'Terms, privacy policy and About', subtitle: 'VLink v1.0.0'),
+        _SettingsLink(icon: Icons.privacy_tip_outlined, title: 'Privacy and your data', onTap: () => context.push('/settings/privacy')),
+        _SettingsLink(icon: Icons.policy_outlined, title: 'Cancellation and refund policies', onTap: () => context.push('/settings/policies')),
+        _SettingsLink(icon: Icons.help_outline, title: 'Help and support', onTap: () => context.push('/settings/help')),
+        _SettingsLink(icon: Icons.description_outlined, title: 'Terms, privacy policy and About', subtitle: 'VLink v1.0.0', onTap: () => context.push('/settings/legal')),
         const VSectionTitle('More'),
         _SettingsLink(icon: Icons.star_outline, title: 'Rate the app'),
         _SettingsLink(icon: Icons.share_outlined, title: 'Share VLink'),
@@ -62,10 +63,11 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
 }
 
 class _SettingsLink extends StatelessWidget {
-  const _SettingsLink({required this.icon, required this.title, this.subtitle});
+  const _SettingsLink({required this.icon, required this.title, this.subtitle, this.onTap});
   final IconData icon;
   final String title;
   final String? subtitle;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -78,7 +80,7 @@ class _SettingsLink extends StatelessWidget {
           title: Text(title),
           subtitle: subtitle == null ? null : Text(subtitle!),
           trailing: const Icon(Icons.chevron_right),
-          onTap: () {},
+          onTap: onTap,
         ),
       ),
     );

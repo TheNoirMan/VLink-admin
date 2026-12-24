@@ -91,34 +91,58 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
   }
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('Chat')),
-    body: Column(
-      children: [
-        Expanded(
-          child: ListView.builder(
-            padding: const EdgeInsets.all(16),
-            itemCount: messages.length,
-            itemBuilder: (_, i) => Align(
-              alignment:
-                  messages[i].senderId ==
-                      ref.read(supabaseClientProvider)?.auth.currentUser?.id
-                  ? Alignment.centerRight
-                  : Alignment.centerLeft,
-              child: Card(
-                color: messages[i].senderId ==
-                        ref.read(supabaseClientProvider)?.auth.currentUser?.id
-                    ? context.vlinkColors.brandTint
-                    : Theme.of(context).colorScheme.surface,
-                margin: const EdgeInsets.only(bottom: 8),
-                child: Padding(
-                  padding: const EdgeInsets.all(12),
-                  child: Text(messages[i].body),
-                ),
-              ),
-            ),
+  Widget build(BuildContext context) {
+    final currentUser = ref.read(supabaseClientProvider)?.auth.currentUser?.id;
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Chat'),
+        actions: [
+          IconButton(
+            tooltip: 'Call mechanic',
+            onPressed: () {},
+            icon: const Icon(Icons.call_outlined),
           ),
-        ),
+        ],
+      ),
+      body: Column(
+        children: [
+          Expanded(
+            child: messages.isEmpty
+                ? const Center(
+                    child: VEmptyState(
+                      icon: Icons.chat_bubble_outline,
+                      title: 'Start the conversation',
+                      message: 'Send a message to coordinate your roadside assistance.',
+                    ),
+                  )
+                : ListView.builder(
+                    padding: const EdgeInsets.fromLTRB(16, 20, 16, 12),
+                    itemCount: messages.length,
+                    itemBuilder: (_, i) {
+                      final mine = messages[i].senderId == currentUser;
+                      return Align(
+                        alignment: mine ? Alignment.centerRight : Alignment.centerLeft,
+                        child: Container(
+                          constraints: const BoxConstraints(maxWidth: 310),
+                          margin: const EdgeInsets.only(bottom: 8),
+                          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                          decoration: BoxDecoration(
+                            color: mine
+                                ? Theme.of(context).colorScheme.secondaryContainer
+                                : Theme.of(context).colorScheme.surfaceContainerHighest,
+                            borderRadius: BorderRadius.only(
+                              topLeft: const Radius.circular(18),
+                              topRight: const Radius.circular(18),
+                              bottomLeft: Radius.circular(mine ? 18 : 4),
+                              bottomRight: Radius.circular(mine ? 4 : 18),
+                            ),
+                          ),
+                          child: Text(messages[i].body),
+                        ),
+                      );
+                    },
+                  ),
+          ),
         Material(
           elevation: 8,
           color: Theme.of(context).colorScheme.surface,
@@ -131,18 +155,31 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                   controller: input,
                   textInputAction: TextInputAction.send,
                   onSubmitted: (_) => send(),
-                  decoration: const InputDecoration(hintText: 'Message'),
+                  decoration: InputDecoration(
+                    hintText: 'Message',
+                    prefixIcon: const Icon(Icons.chat_outlined),
+                    filled: true,
+                    fillColor: Theme.of(context).colorScheme.surfaceContainerHighest,
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(28),
+                      borderSide: BorderSide.none,
+                    ),
+                  ),
                 ),
               ),
-              IconButton(
+              const SizedBox(width: 8),
+              IconButton.filled(
+                tooltip: 'Send message',
                 onPressed: sending ? null : send,
-                icon: const Icon(Icons.send),
+                icon: sending
+                    ? const SizedBox.square(dimension: 20, child: CircularProgressIndicator(strokeWidth: 2))
+                    : const Icon(Icons.send),
               ),
             ],
           ),
           ),
         ),
       ],
-    ),
-  );
+    );
+  }
 }

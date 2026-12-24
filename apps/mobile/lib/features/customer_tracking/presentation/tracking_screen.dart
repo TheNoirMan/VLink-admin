@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart';
 import 'package:vlink_core/vlink_core.dart';
 import 'package:vlink_mobile/core/maps/mapbox_rest_service.dart';
+import 'package:vlink_mobile/core/router/app_router.dart';
 import 'package:vlink_mobile/features/customer_request/data/request_repository.dart';
 
 class TrackingScreen extends ConsumerStatefulWidget {
@@ -106,7 +107,8 @@ class _TrackingScreenState extends ConsumerState<TrackingScreen> {
 
   Future<void> _renderLiveLocation(MapboxMap map) async {
     final colors = context.vlinkColors;
-    _locationMarkerManager ??= await map.annotations.createCircleAnnotationManager();
+    _locationMarkerManager ??= await map.annotations
+        .createCircleAnnotationManager();
     _routeManager ??= await map.annotations.createPolylineAnnotationManager();
     final location = _mechanicLocation;
     final pickup = _job?.pickup;
@@ -204,13 +206,13 @@ class _TrackingScreenState extends ConsumerState<TrackingScreen> {
                           label: 'Live service map',
                           message: job.status == JobStatus.enRoute
                               ? (_mechanicLocation == null ||
-                                      _mechanicLocation!.isStale
-                                  ? 'Reconnecting to mechanic location…'
-                                  : _directions == null
-                                  ? 'Your mechanic is travelling to your location.'
-                                  : 'Your mechanic is travelling to your location. '
-                                      '${(_directions!.durationSeconds / 60).ceil()} min ETA'
-                                      ' · ${(_directions!.distanceMeters / 1000).toStringAsFixed(1)} km')
+                                        _mechanicLocation!.isStale
+                                    ? 'Reconnecting to mechanic location…'
+                                    : _directions == null
+                                    ? 'Your mechanic is travelling to your location.'
+                                    : 'Your mechanic is travelling to your location. '
+                                          '${(_directions!.durationSeconds / 60).ceil()} min ETA'
+                                          ' · ${(_directions!.distanceMeters / 1000).toStringAsFixed(1)} km')
                               : 'Tracking will update as the service progresses.',
                           icon: Icons.navigation_outlined,
                         ),
@@ -225,104 +227,129 @@ class _TrackingScreenState extends ConsumerState<TrackingScreen> {
                     top: false,
                     minimum: const EdgeInsets.fromLTRB(20, 16, 20, 16),
                     child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      Row(
-                        children: [
-                          _JobStep(label: 'Request', active: true),
-                          _JobStepLine(),
-                          _JobStep(
-                            label: 'On the way',
-                            active: job.status == JobStatus.enRoute ||
-                                job.status == JobStatus.arrived,
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Row(
+                          children: [
+                            _JobStep(label: 'Request', active: true),
+                            _JobStepLine(),
+                            _JobStep(
+                              label: 'On the way',
+                              active:
+                                  job.status == JobStatus.enRoute ||
+                                  job.status == JobStatus.arrived,
+                            ),
+                            _JobStepLine(),
+                            _JobStep(
+                              label: 'Service',
+                              active:
+                                  job.status == JobStatus.inService ||
+                                  job.status == JobStatus.completed,
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 14),
+                        Row(
+                          children: [
+                            Expanded(
+                              child: Text(
+                                'Service status',
+                                style: Theme.of(context).textTheme.titleMedium,
+                              ),
+                            ),
+                            VStatusChip(
+                              job.status == JobStatus.enRoute
+                                  ? VStatus.inProgress
+                                  : job.status == JobStatus.completed
+                                  ? VStatus.completed
+                                  : VStatus.info,
+                              label: job.status.wireValue,
+                            ),
+                            IconButton(
+                              tooltip: 'Open chat',
+                              onPressed: () => _openChat(context),
+                              icon: const Icon(Icons.chat_bubble_outline),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 12),
+                        if (job.status == JobStatus.accepted)
+                          VButton(
+                            label: 'Confirm mechanic',
+                            icon: Icons.check_circle_outline,
+                            loading: _busy,
+                            onPressed: () => _transition('confirm'),
                           ),
-                          _JobStepLine(),
-                          _JobStep(
-                            label: 'Service',
-                            active: job.status == JobStatus.inService ||
-                                job.status == JobStatus.completed,
+                        if (job.status == JobStatus.accepted &&
+                            job.mechanicId != null)
+                          VButton(
+                            label: 'Start travel',
+                            kind: VButtonKind.outline,
+                            onPressed: _busy
+                                ? null
+                                : () => _transition('travel'),
+                          ),
+                        if (job.status == JobStatus.enRoute)
+                          VButton(
+                            label: "I've arrived",
+                            icon: Icons.location_on_outlined,
+                            kind: VButtonKind.outline,
+                            onPressed: _busy
+                                ? null
+                                : () => _transition('arrive'),
+                          ),
+                        if (job.status == JobStatus.quoted) ...[
+                          VButton(
+                            label: 'Approve quote',
+                            icon: Icons.check_circle_outline,
+                            loading: _busy,
+                            onPressed: () => _transition('approve'),
+                          ),
+                          VButton(
+                            label: 'Reject quote',
+                            kind: VButtonKind.danger,
+                            onPressed: _busy
+                                ? null
+                                : () => _transition('reject'),
                           ),
                         ],
-                      ),
-                      const SizedBox(height: 14),
-                      Row(
-                        children: [
-                          Expanded(
-                            child: Text('Service status', style: Theme.of(context).textTheme.titleMedium),
+                        if (job.status == JobStatus.arrived)
+                          VCard(
+                            child: Row(
+                              children: [
+                                const Icon(Icons.location_on_outlined),
+                                const SizedBox(width: 10),
+                                Expanded(
+                                  child: Text(
+                                    'Your mechanic has arrived and can begin inspection.',
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
-                          VStatusChip(
-                            job.status == JobStatus.enRoute
-                                ? VStatus.inProgress
-                                : job.status == JobStatus.completed
-                                ? VStatus.completed
-                                : VStatus.info,
-                            label: job.status.wireValue,
+                        if (job.status == JobStatus.inService)
+                          VCard(
+                            child: Row(
+                              children: [
+                                const Icon(Icons.handyman_outlined),
+                                const SizedBox(width: 10),
+                                Expanded(
+                                  child: Text(
+                                    'Service is in progress. Chat with your mechanic if you need help.',
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
-                          IconButton(
-                            tooltip: 'Open chat',
-                            onPressed: () => _openChat(context),
-                            icon: const Icon(Icons.chat_bubble_outline),
+                        if (job.status == JobStatus.completed &&
+                            job.paymentStatus == PaymentStatus.pending)
+                          VButton(
+                            label: 'Pay now',
+                            icon: Icons.payment_outlined,
+                            onPressed: () =>
+                                context.push(AppRoutes.payment, extra: job),
                           ),
-                        ],
-                      ),
-                      const SizedBox(height: 12),
-                      if (job.status == JobStatus.accepted)
-                        VButton(
-                          label: 'Confirm mechanic',
-                          icon: Icons.check_circle_outline,
-                          loading: _busy,
-                          onPressed: () => _transition('confirm'),
-                        ),
-                      if (job.status == JobStatus.accepted &&
-                          job.mechanicId != null)
-                        VButton(
-                          label: 'Start travel',
-                          kind: VButtonKind.outline,
-                          onPressed: _busy ? null : () => _transition('travel'),
-                        ),
-                      if (job.status == JobStatus.enRoute)
-                        VButton(
-                          label: "I've arrived",
-                          icon: Icons.location_on_outlined,
-                          kind: VButtonKind.outline,
-                          onPressed: _busy ? null : () => _transition('arrive'),
-                        ),
-                      if (job.status == JobStatus.quoted) ...[
-                        VButton(
-                          label: 'Approve quote',
-                          icon: Icons.check_circle_outline,
-                          loading: _busy,
-                          onPressed: () => _transition('approve'),
-                        ),
-                        VButton(
-                          label: 'Reject quote',
-                          kind: VButtonKind.danger,
-                          onPressed: _busy ? null : () => _transition('reject'),
-                        ),
                       ],
-                      if (job.status == JobStatus.arrived)
-                        VCard(
-                          child: Row(children: [
-                            const Icon(Icons.location_on_outlined),
-                            const SizedBox(width: 10),
-                            Expanded(child: Text('Your mechanic has arrived and can begin inspection.')),
-                          ]),
-                        ),
-                      if (job.status == JobStatus.inService)
-                        VCard(
-                          child: Row(children: [
-                            const Icon(Icons.handyman_outlined),
-                            const SizedBox(width: 10),
-                            Expanded(child: Text('Service is in progress. Chat with your mechanic if you need help.')),
-                          ]),
-                        ),
-                      if (job.status == JobStatus.completed && job.paymentStatus == PaymentStatus.pending)
-                        VButton(
-                          label: 'Pay now',
-                          icon: Icons.payment_outlined,
-                          onPressed: () => context.push(AppRoutes.payment, extra: job),
-                        ),
-                    ],
                     ),
                   ),
                 ),
@@ -338,23 +365,25 @@ class _JobStep extends StatelessWidget {
   final bool active;
   @override
   Widget build(BuildContext context) => Expanded(
-        child: Column(
-          children: [
-            Icon(active ? Icons.check_circle : Icons.circle_outlined,
-                size: 18,
-                color: active
-                    ? context.vlinkColors.brandDeep
-                    : context.vlinkColors.brandDeep.withAlpha(100)),
-            const SizedBox(height: 3),
-            Text(label, style: Theme.of(context).textTheme.labelSmall),
-          ],
+    child: Column(
+      children: [
+        Icon(
+          active ? Icons.check_circle : Icons.circle_outlined,
+          size: 18,
+          color: active
+              ? context.vlinkColors.brandDeep
+              : context.vlinkColors.brandDeep.withAlpha(100),
         ),
-      );
+        const SizedBox(height: 3),
+        Text(label, style: Theme.of(context).textTheme.labelSmall),
+      ],
+    ),
+  );
 }
 
 class _JobStepLine extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Expanded(
-        child: Divider(color: context.vlinkColors.brandDeep.withAlpha(100)),
-      );
+    child: Divider(color: context.vlinkColors.brandDeep.withAlpha(100)),
+  );
 }

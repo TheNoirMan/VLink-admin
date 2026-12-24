@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:vlink_core/vlink_core.dart';
 import 'package:vlink_mobile/core/supabase/supabase_provider.dart';
 
 class HistoryScreen extends ConsumerStatefulWidget {
@@ -41,7 +42,7 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
   Widget build(BuildContext context) {
     final content = rows.isEmpty
         ? ListView(
-            children: const [
+            children: [
               SizedBox(height: 120),
               VCard(
                 child: VEmptyState(
@@ -61,16 +62,19 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
               return InkWell(
                 onTap: () => context.push('/job/${row['id']}/detail'),
                 child: Card(
-                child: ListTile(
-                  leading: CircleAvatar(
-                    backgroundColor:
-                        Theme.of(context).colorScheme.primaryContainer,
-                    child: const Icon(Icons.directions_car_outlined),
+                  child: ListTile(
+                    leading: CircleAvatar(
+                      backgroundColor: Theme.of(context)
+                          .colorScheme
+                          .primaryContainer,
+                      child: const Icon(Icons.directions_car_outlined),
+                    ),
+                    title: Text('Job ${row['id'].toString().substring(0, 8)}'),
+                    subtitle: Text(
+                      '${row['status']} • ${row['payment_status']}',
+                    ),
+                    trailing: Text('₹${row['final_amount'] ?? 0}'),
                   ),
-                  title: Text('Job ${row['id'].toString().substring(0, 8)}'),
-                  subtitle: Text('${row['status']} • ${row['payment_status']}'),
-                  trailing: Text('₹${row['final_amount'] ?? 0}'),
-                ),
                 ),
               );
             },

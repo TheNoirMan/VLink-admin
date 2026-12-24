@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+
 import 'admin_navigation.dart';
 
 class AdminAudit extends StatefulWidget {
@@ -37,34 +38,61 @@ class _AdminAuditState extends State<AdminAudit> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('Audit log'), actions: const [AdminNavigationActions()]),
+    appBar: AppBar(
+      title: const Text('Audit log'),
+      actions: const [AdminNavigationActions()],
+    ),
     body: loading
         ? const Center(child: CircularProgressIndicator())
         : RefreshIndicator(
             onRefresh: load,
             child: rows.isEmpty
-                ? const ListView(padding: EdgeInsets.all(20), children: [
-                    SizedBox(height: 120),
-                    Card(child: Padding(padding: EdgeInsets.all(28), child: Column(children: [Icon(Icons.fact_check_outlined, size: 44), SizedBox(height: 12), Text('No audit events yet'), Text('Administrative actions will appear here.')])))
-                  ])
+                ? ListView(
+                    padding: EdgeInsets.all(20),
+                    children: [
+                      SizedBox(height: 120),
+                      Card(
+                        child: Padding(
+                          padding: EdgeInsets.all(28),
+                          child: Column(
+                            children: [
+                              Icon(Icons.fact_check_outlined, size: 44),
+                              SizedBox(height: 12),
+                              Text('No audit events yet'),
+                              Text('Administrative actions will appear here.'),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ],
+                  )
                 : ListView.separated(
-              padding: const EdgeInsets.all(16),
-              itemCount: rows.length,
-              separatorBuilder: (_, _) => const SizedBox(height: 8),
-              itemBuilder: (_, i) {
-                final r = rows[i];
-                return Card(
-                  elevation: 0,
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14), side: BorderSide(color: Theme.of(context).colorScheme.outlineVariant)),
-                  child: ListTile(
-                    leading: const Icon(Icons.history_outlined),
-                    title: Text(r['action'] ?? 'Action'),
-                    subtitle: Text('${r['target_type'] ?? ''} ${r['target_id'] ?? ''}'),
-                    trailing: Text((r['created_at'] ?? '').toString().substring(0, 10)),
+                    padding: const EdgeInsets.all(16),
+                    itemCount: rows.length,
+                    separatorBuilder: (_, _) => const SizedBox(height: 8),
+                    itemBuilder: (_, i) {
+                      final r = rows[i];
+                      return Card(
+                        elevation: 0,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(14),
+                          side: BorderSide(
+                            color: Theme.of(context).colorScheme.outlineVariant,
+                          ),
+                        ),
+                        child: ListTile(
+                          leading: const Icon(Icons.history_outlined),
+                          title: Text(r['action'] ?? 'Action'),
+                          subtitle: Text(
+                            '${r['target_type'] ?? ''} ${r['target_id'] ?? ''}',
+                          ),
+                          trailing: Text(
+                            (r['created_at'] ?? '').toString().substring(0, 10),
+                          ),
+                        ),
+                      );
+                    },
                   ),
-                );
-              },
-            ),
           ),
   );
 }

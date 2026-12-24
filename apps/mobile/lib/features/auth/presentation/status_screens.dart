@@ -31,17 +31,26 @@ class AccountBlockedScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = VLinkLocalizations.of(context);
-    final colors = context.vlinkColors;
     return VScaffold(
       title: l10n.appTitle,
       showBack: false,
       children: [
         VCard(
           color: colors.error.withAlpha(18),
-          child: VEmptyState(icon: Icons.block, title: l10n.accountBlockedTitle, message: l10n.accountBlockedBody),
+          child: VEmptyState(
+            icon: Icons.block,
+            title: l10n.accountBlockedTitle,
+            message: l10n.accountBlockedBody,
+          ),
         ),
         const SizedBox(height: 16),
-        VButton(label: l10n.signOut, icon: Icons.logout, kind: VButtonKind.outline, onPressed: () => ref.read(sessionControllerProvider.notifier).signOut()),
+        VButton(
+          label: l10n.signOut,
+          icon: Icons.logout,
+          kind: VButtonKind.outline,
+          onPressed: () =>
+              ref.read(sessionControllerProvider.notifier).signOut(),
+        ),
       ],
     );
   }
@@ -59,10 +68,20 @@ class AdminOnMobileScreen extends ConsumerWidget {
       showBack: false,
       children: [
         VCard(
-          child: VEmptyState(icon: Icons.admin_panel_settings_outlined, title: l10n.adminMobileNoticeTitle, message: l10n.adminMobileNoticeBody),
+          child: VEmptyState(
+            icon: Icons.admin_panel_settings_outlined,
+            title: l10n.adminMobileNoticeTitle,
+            message: l10n.adminMobileNoticeBody,
+          ),
         ),
         const SizedBox(height: 16),
-        VButton(label: l10n.signOut, icon: Icons.logout, kind: VButtonKind.outline, onPressed: () => ref.read(sessionControllerProvider.notifier).signOut()),
+        VButton(
+          label: l10n.signOut,
+          icon: Icons.logout,
+          kind: VButtonKind.outline,
+          onPressed: () =>
+              ref.read(sessionControllerProvider.notifier).signOut(),
+        ),
       ],
     );
   }

@@ -160,54 +160,67 @@ class _PaymentScreenState extends ConsumerState<PaymentScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = VLinkLocalizations.of(context);
-    return Scaffold(
-      appBar: AppBar(title: Text(l10n.paymentTitle)),
-      body: Padding(
-        padding: const EdgeInsets.all(20),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            InfoCard(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(l10n.totalBillLabel),
-                  const SizedBox(height: 8),
-                  PriceText(widget.job.finalAmount ?? 0),
-                ],
-              ),
-            ),
-            const SizedBox(height: 12),
-            VLinkStatusBanner(
-              label: 'Secure payment',
-              message: 'Payment is confirmed by VLink after server verification.',
-              icon: Icons.lock_outline,
-            ),
-            const SizedBox(height: 20),
-            PrimaryButton(
-              label: l10n.payWithRazorpay,
-              icon: Icons.account_balance_wallet,
-              onPressed: _loading ? null : _startPayment,
-            ),
-            const SizedBox(height: 12),
-            OutlinedButton.icon(
-              onPressed: _loading ? null : _declareCash,
-              icon: const Icon(Icons.payments_outlined),
-              label: Text(l10n.payCash),
-            ),
-            if (_loading)
-              const Padding(
-                padding: EdgeInsets.only(top: 16),
-                child: LinearProgressIndicator(),
-              ),
-            if (_message != null)
-              Padding(
-                padding: const EdgeInsets.only(top: 16),
-                child: Text(_message!),
-              ),
-          ],
+    return VScaffold(
+      title: l10n.paymentTitle,
+      showBack: true,
+      children: [
+        const VOverline('Payment summary', icon: Icons.receipt_long_outlined),
+        const SizedBox(height: 8),
+        VCard(
+          color: Theme.of(context).colorScheme.primaryContainer,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(l10n.totalBillLabel, style: Theme.of(context).textTheme.titleMedium),
+              const SizedBox(height: 6),
+              PriceText(widget.job.finalAmount ?? 0),
+              const SizedBox(height: 6),
+              Text('Total payable · no surprise charges', style: Theme.of(context).textTheme.bodyMedium),
+            ],
+          ),
         ),
-      ),
+        const VSectionTitle('Choose payment method'),
+        VCard(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              VButton(
+                label: l10n.payWithRazorpay,
+                icon: Icons.account_balance_wallet_outlined,
+                onPressed: _loading ? null : _startPayment,
+                loading: _loading,
+              ),
+              const SizedBox(height: 10),
+              VButton(
+                label: l10n.payCash,
+                icon: Icons.payments_outlined,
+                kind: VButtonKind.outline,
+                onPressed: _loading ? null : _declareCash,
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 12),
+        VStatusChip(VStatus.info, label: 'Secure · server-confirmed payment'),
+        const SizedBox(height: 8),
+        Text(
+          'Online payments are marked paid only after VLink verifies the server response. Cash remains pending until the mechanic confirms receipt.',
+          style: Theme.of(context).textTheme.bodySmall,
+        ),
+        if (_message != null) ...[
+          const SizedBox(height: 16),
+          VCard(
+            child: Row(
+              children: [
+                Icon(Icons.info_outline, color: Theme.of(context).colorScheme.primary),
+                const SizedBox(width: 10),
+                Expanded(child: Text(_message!)),
+              ],
+            ),
+          ),
+        ],
+        if (_loading) const Padding(padding: EdgeInsets.only(top: 16), child: LinearProgressIndicator()),
+      ],
     );
   }
 }

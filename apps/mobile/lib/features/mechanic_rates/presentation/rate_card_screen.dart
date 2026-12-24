@@ -131,8 +131,13 @@ class _RateCardScreenState extends ConsumerState<RateCardScreen> {
       body: Column(
         children: [
           Padding(
-            padding: const EdgeInsets.all(16),
-            child: SegmentedButton<VehicleType>(
+            padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const VOverline('Vehicle pricing', icon: Icons.tune_outlined),
+                const SizedBox(height: 10),
+                SegmentedButton<VehicleType>(
               segments: [
                 ButtonSegment(
                   value: VehicleType.bike,
@@ -152,6 +157,8 @@ class _RateCardScreenState extends ConsumerState<RateCardScreen> {
                   _syncInputsForType();
                 });
               },
+                ),
+              ],
             ),
           ),
           Expanded(
@@ -189,7 +196,7 @@ class _RateCardScreenState extends ConsumerState<RateCardScreen> {
                         );
                         final active = _activeFlags[svc.id] ?? false;
 
-                        return InfoCard(
+                        return VCard(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
@@ -233,9 +240,11 @@ class _RateCardScreenState extends ConsumerState<RateCardScreen> {
                                       ),
                                     ),
                                     const SizedBox(width: 12),
-                                    FilledButton(
+                                    VButton(
+                                      expand: false,
+                                      kind: VButtonKind.primary,
                                       onPressed: () => _saveService(svc, band),
-                                      child: Text(l10n.save),
+                                      label: l10n.save,
                                     ),
                                   ],
                                 ),

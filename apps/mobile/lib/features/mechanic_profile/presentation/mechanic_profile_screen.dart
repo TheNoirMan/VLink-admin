@@ -90,13 +90,13 @@ class _MechanicProfileScreenState extends ConsumerState<MechanicProfileScreen> {
             padding: EdgeInsets.zero,
             child: Column(
               children: [
-                _ProfileLink(icon: Icons.storefront_outlined, label: 'Shop profile and services', onTap: () {}),
+                _ProfileLink(icon: Icons.storefront_outlined, label: 'Shop profile and services', onTap: () => context.push('/mechanic/profile/shop')),
                 const Divider(height: 1, indent: 64),
                 _ProfileLink(icon: Icons.price_change_outlined, label: 'My rates', onTap: () => context.push('/mechanic/rates')),
                 const Divider(height: 1, indent: 64),
                 _ProfileLink(icon: Icons.account_balance_wallet_outlined, label: 'Earnings and payouts', onTap: () => context.push('/mechanic/earnings')),
                 const Divider(height: 1, indent: 64),
-                _ProfileLink(icon: Icons.folder_copy_outlined, label: 'Documents and verification', onTap: () {}),
+                _ProfileLink(icon: Icons.folder_copy_outlined, label: 'Documents and verification', onTap: () => context.push('/mechanic/profile/documents')),
                 const Divider(height: 1, indent: 64),
                 _ProfileLink(icon: Icons.history_outlined, label: 'Job history', onTap: () => context.push('/history')),
                 const Divider(height: 1, indent: 64),

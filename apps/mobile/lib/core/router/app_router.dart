@@ -26,6 +26,7 @@ import 'package:vlink_mobile/features/mechanic_onboarding/presentation/become_me
 import 'package:vlink_mobile/features/ui_gallery/presentation/ui_gallery_screen.dart';
 import 'package:vlink_mobile/features/settings/presentation/settings_screen.dart';
 import 'package:vlink_mobile/features/settings/presentation/settings_info_screen.dart';
+import 'package:vlink_mobile/features/mechanic_profile/presentation/mechanic_profile_detail_screen.dart';
 
 class AppRoutes {
   const AppRoutes._();
@@ -251,6 +252,8 @@ final mobileRouterProvider = Provider<GoRouter>((ref) {
         path: '/mechanic/profile',
         builder: (_, _) => const MechanicProfileScreen(),
       ),
+      GoRoute(path: '/mechanic/profile/shop', builder: (_, _) => const MechanicProfileDetailScreen(documents: false)),
+      GoRoute(path: '/mechanic/profile/documents', builder: (_, _) => const MechanicProfileDetailScreen(documents: true)),
     ],
   );
 });

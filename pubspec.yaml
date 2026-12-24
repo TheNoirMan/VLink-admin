@@ -1,0 +1,10 @@
+name: vlink_workspace
+publish_to: none
+
+environment:
+  sdk: ^3.10.0
+
+workspace:
+  - packages/vlink_core
+  - apps/mobile
+  - apps/admin

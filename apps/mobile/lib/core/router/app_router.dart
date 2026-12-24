@@ -23,6 +23,7 @@ import 'package:vlink_mobile/features/mechanic_earnings/presentation/earnings_sc
 import 'package:vlink_mobile/features/history/presentation/history_screen.dart';
 import 'package:vlink_mobile/features/mechanic_profile/presentation/mechanic_profile_screen.dart';
 import 'package:vlink_mobile/features/mechanic_onboarding/presentation/become_mechanic_screen.dart';
+import 'package:vlink_mobile/features/ui_gallery/presentation/ui_gallery_screen.dart';
 
 class AppRoutes {
   const AppRoutes._();
@@ -64,6 +65,8 @@ final mobileRouterProvider = Provider<GoRouter>((ref) {
       final session = ref.read(sessionControllerProvider);
       final loc = state.matchedLocation;
 
+      if (kDebugMode && loc == '/__ui_gallery') return null;
+
       if (session.phase == AuthPhase.customer) {
         final active = session.activeJob;
         if (active != null &&
@@ -100,6 +103,11 @@ final mobileRouterProvider = Provider<GoRouter>((ref) {
       return target;
     },
     routes: [
+      if (kDebugMode)
+        GoRoute(
+          path: '/__ui_gallery',
+          builder: (_, _) => const UiGalleryScreen(),
+        ),
       GoRoute(path: AppRoutes.splash, builder: (_, _) => const SplashScreen()),
       GoRoute(
         path: AppRoutes.welcome,

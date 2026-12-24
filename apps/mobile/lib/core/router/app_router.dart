@@ -121,6 +121,10 @@ final mobileRouterProvider = Provider<GoRouter>((ref) {
         builder: (_, _) => const CompleteProfileScreen(),
       ),
       GoRoute(
+        path: '/customer/profile/edit',
+        builder: (_, _) => const CompleteProfileScreen(),
+      ),
+      GoRoute(
         path: AppRoutes.blocked,
         builder: (_, _) => const AccountBlockedScreen(),
       ),

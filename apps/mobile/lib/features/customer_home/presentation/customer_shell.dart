@@ -381,9 +381,27 @@ class _CustomerShellState extends ConsumerState<CustomerShell> {
           ),
           const SizedBox(height: 16),
           SecondaryButton(
+            label: 'Edit profile & emergency contact',
+            icon: Icons.edit_outlined,
+            onPressed: () => context.push('/customer/profile/edit'),
+          ),
+          const SizedBox(height: 12),
+          SecondaryButton(
             label: l10n.manageVehicles,
             icon: Icons.directions_car_outlined,
             onPressed: () => context.push(AppRoutes.vehicles),
+          ),
+          const SizedBox(height: 12),
+          SecondaryButton(
+            label: 'Service history',
+            icon: Icons.history_outlined,
+            onPressed: () => setState(() => _tabIndex = 1),
+          ),
+          const SizedBox(height: 12),
+          SecondaryButton(
+            label: 'Help and support',
+            icon: Icons.help_outline,
+            onPressed: () => context.push('/settings/help'),
           ),
           const SizedBox(height: 12),
           SecondaryButton(

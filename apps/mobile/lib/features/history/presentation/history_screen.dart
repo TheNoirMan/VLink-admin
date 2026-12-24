@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:vlink_mobile/core/supabase/supabase_provider.dart';
 
 class HistoryScreen extends ConsumerStatefulWidget {
@@ -57,7 +58,9 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
             separatorBuilder: (_, _) => const SizedBox(height: 8),
             itemBuilder: (_, i) {
               final row = rows[i];
-              return Card(
+              return InkWell(
+                onTap: () => context.push('/job/${row['id']}/detail'),
+                child: Card(
                 child: ListTile(
                   leading: CircleAvatar(
                     backgroundColor:
@@ -67,6 +70,7 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
                   title: Text('Job ${row['id'].toString().substring(0, 8)}'),
                   subtitle: Text('${row['status']} • ${row['payment_status']}'),
                   trailing: Text('₹${row['final_amount'] ?? 0}'),
+                ),
                 ),
               );
             },

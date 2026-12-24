@@ -116,7 +116,7 @@ class VSectionTitle extends StatelessWidget {
           Expanded(
             child: Text(text, style: Theme.of(context).textTheme.titleMedium),
           ),
-          ...?[trailing],
+          if (trailing case final widget?) widget,
         ],
       ),
     );

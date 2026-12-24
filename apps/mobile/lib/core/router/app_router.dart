@@ -29,6 +29,7 @@ import 'package:vlink_mobile/features/settings/presentation/settings_info_screen
 import 'package:vlink_mobile/features/mechanic_profile/presentation/mechanic_profile_detail_screen.dart';
 import 'package:vlink_mobile/features/history/presentation/job_detail_screen.dart';
 import 'package:vlink_mobile/features/support/presentation/support_screen.dart';
+import 'package:vlink_mobile/features/support/presentation/report_problem_screen.dart';
 
 class AppRoutes {
   const AppRoutes._();
@@ -209,6 +210,7 @@ final mobileRouterProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(path: '/support', builder: (_, _) => const SupportScreen()),
       GoRoute(path: '/feedback', builder: (_, _) => const FeedbackScreen()),
+      GoRoute(path: '/job/:jobId/report', builder: (_, state) => ReportProblemScreen(jobId: state.pathParameters['jobId']!)),
       GoRoute(
         path: '/review/:jobId',
         builder: (_, state) =>

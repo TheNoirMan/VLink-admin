@@ -103,6 +103,8 @@ class _JobDetailScreenState extends ConsumerState<JobDetailScreen> {
             onPressed: () => context.push('/review/${current.id}'),
           ),
         ],
+        const SizedBox(height: 10),
+        VButton(label: 'Report a problem', icon: Icons.flag_outlined, kind: VButtonKind.outline, onPressed: () => context.push('/job/${current.id}/report')),
       ],
     );
   }

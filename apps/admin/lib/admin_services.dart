@@ -12,6 +12,7 @@ class AdminServices extends StatefulWidget {
 class _AdminServicesState extends State<AdminServices> {
   List<Map<String, dynamic>> rows = const [];
   bool loading = true;
+  bool failed = false;
 
   @override
   void initState() { super.initState(); load(); }
@@ -23,7 +24,9 @@ class _AdminServicesState extends State<AdminServices> {
       if (mounted) {
         setState(() { rows = result.map((e) => Map<String, dynamic>.from(e)).toList(); loading = false; });
       }
-    } catch (_) { if (mounted) setState(() => loading = false); }
+    } catch (_) {
+      if (mounted) setState(() { loading = false; failed = true; });
+    }
   }
 
   @override
@@ -33,7 +36,17 @@ class _AdminServicesState extends State<AdminServices> {
             ? const Center(child: CircularProgressIndicator())
             : RefreshIndicator(
                 onRefresh: load,
-                child: rows.isEmpty
+                child: failed
+                    ? _StateMessage(
+                        icon: Icons.cloud_off_outlined,
+                        title: 'Could not load price bands',
+                        action: FilledButton.icon(
+                          onPressed: load,
+                          icon: const Icon(Icons.refresh),
+                          label: const Text('Try again'),
+                        ),
+                      )
+                    : rows.isEmpty
                     ? ListView(padding: const EdgeInsets.all(24), children: const [SizedBox(height: 120), Center(child: Text('No price bands configured.'))])
                     : ListView.separated(
                         padding: const EdgeInsets.all(16), itemCount: rows.length,
@@ -53,5 +66,26 @@ class _AdminServicesState extends State<AdminServices> {
                         },
                       ),
               ),
+      );
+}
+
+class _StateMessage extends StatelessWidget {
+  const _StateMessage({required this.icon, required this.title, required this.action});
+
+  final IconData icon;
+  final String title;
+  final Widget action;
+
+  @override
+  Widget build(BuildContext context) => ListView(
+        padding: const EdgeInsets.all(24),
+        children: [
+          const SizedBox(height: 96),
+          Icon(icon, size: 48, color: Theme.of(context).colorScheme.primary),
+          const SizedBox(height: 16),
+          Center(child: Text(title, textAlign: TextAlign.center)),
+          const SizedBox(height: 16),
+          Center(child: action),
+        ],
       );
 }

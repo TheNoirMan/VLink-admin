@@ -88,6 +88,13 @@ final mobileRouterProvider = Provider<GoRouter>((ref) {
         return AppRoutes.customer;
       }
 
+      if (session.phase == AuthPhase.mechanicApproved &&
+          session.activeJob != null &&
+          session.activeJob!.status != JobStatus.completed &&
+          !loc.startsWith('/mechanic/job/')) {
+        return '/mechanic/job/${session.activeJob!.id}';
+      }
+
       final target = switch (session.phase) {
         AuthPhase.initializing => AppRoutes.splash,
         AuthPhase.welcome => AppRoutes.welcome,

@@ -30,9 +30,18 @@ class _AdminLoginState extends State<AdminLogin> {
         password: password.text,
       );
       if (result.session == null) throw const AuthException('No session returned');
+      final profile = await Supabase.instance.client
+          .from('profiles')
+          .select('role')
+          .eq('id', result.user!.id)
+          .maybeSingle();
+      if (profile?['role'] != 'admin') {
+        await Supabase.instance.client.auth.signOut();
+        throw const AuthException('Not an admin');
+      }
       if (mounted) context.go('/');
     } catch (_) {
-      if (mounted) setState(() { loading = false; error = 'Admin sign-in failed. Check your credentials.'; });
+      if (mounted) setState(() { loading = false; error = 'Admin sign-in failed or this account is not authorized.'; });
     }
   }
 

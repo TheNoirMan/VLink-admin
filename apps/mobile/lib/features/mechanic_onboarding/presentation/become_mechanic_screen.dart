@@ -301,10 +301,11 @@ class _BecomeMechanicScreenState extends ConsumerState<BecomeMechanicScreen> {
                   style: Theme.of(context).textTheme.bodySmall,
                 ),
                 const SizedBox(height: 10),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: [
+                VCard(
+                  child: Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: [
                     VLinkUploadTile(
                       onPressed: () => _pickFile(
                         (p) => _idDoc = p,
@@ -332,8 +333,16 @@ class _BecomeMechanicScreenState extends ConsumerState<BecomeMechanicScreen> {
                       label: 'Shop photo',
                       limit: 'JPG or PNG · maximum 500 KB',
                     ),
-                  ],
+                    ],
+                  ),
                 ),
+                if (_idDoc != null || _licenseDoc != null || _shopPhoto != null) ...[
+                  const SizedBox(height: 10),
+                  VStatusChip(
+                    VStatus.completed,
+                    label: '${[_idDoc, _licenseDoc, _shopPhoto].where((file) => file != null).length}/3 files compressed and ready',
+                  ),
+                ],
                 if (_errorText != null) ...[
                   const SizedBox(height: 14),
                   Text(_errorText!, style: TextStyle(color: colors.error)),

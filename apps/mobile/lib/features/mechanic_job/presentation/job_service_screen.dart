@@ -136,6 +136,23 @@ class _JobServiceScreenState extends ConsumerState<JobServiceScreen> {
           ),
         ),
         const VSectionTitle('Work details'),
+        if (current.status == JobStatus.accepted || current.status == JobStatus.enRoute)
+          VCard(
+            child: Row(
+              children: [
+                Icon(current.status == JobStatus.accepted ? Icons.hourglass_top_outlined : Icons.navigation_outlined),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Text(
+                    current.status == JobStatus.accepted
+                        ? 'Waiting for the customer to confirm. You will be able to travel when the job advances.'
+                        : 'Navigate to the customer. Mark arrived only when you are close to the pickup pin.',
+                  ),
+                ),
+              ],
+            ),
+          ),
+        if (current.status == JobStatus.accepted || current.status == JobStatus.enRoute) const SizedBox(height: 12),
         if (current.status == JobStatus.arrived)
           VButton(
             label: current.requiresQuote ? 'Start inspection' : 'Start service',

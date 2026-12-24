@@ -28,6 +28,7 @@ import 'package:vlink_mobile/features/settings/presentation/settings_screen.dart
 import 'package:vlink_mobile/features/settings/presentation/settings_info_screen.dart';
 import 'package:vlink_mobile/features/mechanic_profile/presentation/mechanic_profile_detail_screen.dart';
 import 'package:vlink_mobile/features/history/presentation/job_detail_screen.dart';
+import 'package:vlink_mobile/features/support/presentation/support_screen.dart';
 
 class AppRoutes {
   const AppRoutes._();
@@ -103,9 +104,10 @@ final mobileRouterProvider = Provider<GoRouter>((ref) {
         AuthPhase.incompleteProfile => AppRoutes.completeProfile,
         AuthPhase.adminOnMobile => AppRoutes.adminNotice,
         AuthPhase.customer => AppRoutes.customer,
-        AuthPhase.mechanicPending => session.mechanic?.shopName == null
-            ? AppRoutes.mechanicApplication
-            : AppRoutes.mechanicPending,
+        AuthPhase.mechanicPending =>
+          session.mechanic?.shopName == null
+              ? AppRoutes.mechanicApplication
+              : AppRoutes.mechanicPending,
         AuthPhase.mechanicApproved => AppRoutes.mechanic,
         AuthPhase.error => AppRoutes.error,
       };
@@ -205,6 +207,8 @@ final mobileRouterProvider = Provider<GoRouter>((ref) {
         path: '/notifications',
         builder: (_, _) => const NotificationsScreen(),
       ),
+      GoRoute(path: '/support', builder: (_, _) => const SupportScreen()),
+      GoRoute(path: '/feedback', builder: (_, _) => const FeedbackScreen()),
       GoRoute(
         path: '/review/:jobId',
         builder: (_, state) =>
@@ -215,15 +219,25 @@ final mobileRouterProvider = Provider<GoRouter>((ref) {
         builder: (_, _) => const EarningsScreen(),
       ),
       GoRoute(path: '/history', builder: (_, _) => const HistoryScreen()),
-      GoRoute(path: '/job/:jobId/detail', builder: (_, state) => JobDetailScreen(jobId: state.pathParameters['jobId']!)),
+      GoRoute(
+        path: '/job/:jobId/detail',
+        builder: (_, state) =>
+            JobDetailScreen(jobId: state.pathParameters['jobId']!),
+      ),
       GoRoute(path: '/settings', builder: (_, _) => const SettingsScreen()),
       GoRoute(
         path: '/settings/privacy',
         builder: (_, _) => const SettingsInfoScreen(
           title: 'Privacy and your data',
           sections: [
-            SettingsInfoSection('Your choices', 'Manage marketing preferences, request a copy or correction of your data, and contact support about account privacy.'),
-            SettingsInfoSection('Account deletion', 'Account deletion is permanent and may be subject to active-job, payment, and legal record requirements. Contact support before requesting deletion.'),
+            SettingsInfoSection(
+              'Your choices',
+              'Manage marketing preferences, request a copy or correction of your data, and contact support about account privacy.',
+            ),
+            SettingsInfoSection(
+              'Account deletion',
+              'Account deletion is permanent and may be subject to active-job, payment, and legal record requirements. Contact support before requesting deletion.',
+            ),
           ],
         ),
       ),
@@ -232,8 +246,14 @@ final mobileRouterProvider = Provider<GoRouter>((ref) {
         builder: (_, _) => const SettingsInfoScreen(
           title: 'Policies',
           sections: [
-            SettingsInfoSection('Cancellation', 'Cancellation is free before the mechanic arrives. After GPS-verified arrival, a distance-based convenience fee may apply and is shown before confirmation.'),
-            SettingsInfoSection('Refunds', 'Online payment outcomes are confirmed by the server. Contact support with the job reference for a payment or refund question.'),
+            SettingsInfoSection(
+              'Cancellation',
+              'Cancellation is free before the mechanic arrives. After GPS-verified arrival, a distance-based convenience fee may apply and is shown before confirmation.',
+            ),
+            SettingsInfoSection(
+              'Refunds',
+              'Online payment outcomes are confirmed by the server. Contact support with the job reference for a payment or refund question.',
+            ),
           ],
         ),
       ),
@@ -242,8 +262,14 @@ final mobileRouterProvider = Provider<GoRouter>((ref) {
         builder: (_, _) => const SettingsInfoScreen(
           title: 'Help and support',
           sections: [
-            SettingsInfoSection('Frequently asked questions', 'You can track an active mechanic, message or call from the live job screen, and find receipts in job history.'),
-            SettingsInfoSection('Contact support', 'When contacting support, include the job reference, a short description, and any relevant screenshot. Never share your password or payment PIN.'),
+            SettingsInfoSection(
+              'Frequently asked questions',
+              'You can track an active mechanic, message or call from the live job screen, and find receipts in job history.',
+            ),
+            SettingsInfoSection(
+              'Contact support',
+              'When contacting support, include the job reference, a short description, and any relevant screenshot. Never share your password or payment PIN.',
+            ),
           ],
         ),
       ),
@@ -253,7 +279,10 @@ final mobileRouterProvider = Provider<GoRouter>((ref) {
           title: 'Terms, privacy and About',
           sections: [
             SettingsInfoSection('VLink', 'Version 1.0.0'),
-            SettingsInfoSection('Terms and privacy', 'VLink uses your account, location, job, payment, and communication data to provide roadside assistance. The full legal documents should be reviewed before release.'),
+            SettingsInfoSection(
+              'Terms and privacy',
+              'VLink uses your account, location, job, payment, and communication data to provide roadside assistance. The full legal documents should be reviewed before release.',
+            ),
           ],
         ),
       ),
@@ -261,8 +290,14 @@ final mobileRouterProvider = Provider<GoRouter>((ref) {
         path: '/mechanic/profile',
         builder: (_, _) => const MechanicProfileScreen(),
       ),
-      GoRoute(path: '/mechanic/profile/shop', builder: (_, _) => const MechanicProfileDetailScreen(documents: false)),
-      GoRoute(path: '/mechanic/profile/documents', builder: (_, _) => const MechanicProfileDetailScreen(documents: true)),
+      GoRoute(
+        path: '/mechanic/profile/shop',
+        builder: (_, _) => const MechanicProfileDetailScreen(documents: false),
+      ),
+      GoRoute(
+        path: '/mechanic/profile/documents',
+        builder: (_, _) => const MechanicProfileDetailScreen(documents: true),
+      ),
     ],
   );
 });

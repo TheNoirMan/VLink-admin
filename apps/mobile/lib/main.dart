@@ -16,6 +16,16 @@ final localeProvider = NotifierProvider<LocaleNotifier, Locale>(
   LocaleNotifier.new,
 );
 
+final themeModeProvider = NotifierProvider<ThemeModeNotifier, ThemeMode>(
+  ThemeModeNotifier.new,
+);
+
+class ThemeModeNotifier extends Notifier<ThemeMode> {
+  @override
+  ThemeMode build() => ThemeMode.system;
+  void setDark(bool dark) => state = dark ? ThemeMode.dark : ThemeMode.light;
+}
+
 class LocaleNotifier extends Notifier<Locale> {
   @override
   Locale build() {
@@ -100,6 +110,7 @@ class _VLinkMobileAppState extends ConsumerState<VLinkMobileApp>
   @override
   Widget build(BuildContext context) {
     final locale = ref.watch(localeProvider);
+    final themeMode = ref.watch(themeModeProvider);
     final router = ref.watch(mobileRouterProvider);
 
     return MaterialApp.router(
@@ -107,7 +118,7 @@ class _VLinkMobileAppState extends ConsumerState<VLinkMobileApp>
       debugShowCheckedModeBanner: false,
       theme: VLinkTheme.light(),
       darkTheme: VLinkTheme.dark(),
-      themeMode: ThemeMode.system,
+      themeMode: themeMode,
       locale: locale,
       supportedLocales: VLinkLocalizations.supportedLocales,
       localizationsDelegates: VLinkLocalizations.localizationsDelegates,

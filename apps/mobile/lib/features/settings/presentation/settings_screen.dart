@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:vlink_core/vlink_core.dart';
-import 'package:vlink_mobile/main.dart' show localeProvider;
+import 'package:vlink_mobile/main.dart' show localeProvider, themeModeProvider;
 import 'package:go_router/go_router.dart';
 
 class SettingsScreen extends ConsumerStatefulWidget {
@@ -18,6 +18,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   @override
   Widget build(BuildContext context) {
     final locale = ref.watch(localeProvider);
+    final dark = ref.watch(themeModeProvider) == ThemeMode.dark;
     return VScaffold(
       title: 'Settings',
       children: [
@@ -48,6 +49,14 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           subtitle: 'Choose whether VLink may send product updates.',
           value: marketing,
           onChanged: (value) => setState(() => marketing = value),
+        ),
+        const SizedBox(height: 12),
+        VToggleTile(
+          icon: Icons.dark_mode_outlined,
+          title: 'Dark mode',
+          subtitle: 'Use a darker surface for low-light environments.',
+          value: dark,
+          onChanged: (value) => ref.read(themeModeProvider.notifier).setDark(value),
         ),
         const VSectionTitle('Privacy and support'),
         _SettingsLink(icon: Icons.privacy_tip_outlined, title: 'Privacy and your data', onTap: () => context.push('/settings/privacy')),

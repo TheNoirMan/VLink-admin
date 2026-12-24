@@ -80,8 +80,9 @@ class _JobServiceScreenState extends ConsumerState<JobServiceScreen> {
     if (repo == null ||
         description.text.trim().isEmpty ||
         amount == null ||
-        amount <= 0)
+        amount <= 0) {
       return;
+    }
     setState(() => busy = true);
     final result = await repo.submitQuote(widget.jobId, [
       {
@@ -115,58 +116,50 @@ class _JobServiceScreenState extends ConsumerState<JobServiceScreen> {
   @override
   Widget build(BuildContext context) {
     final current = job;
-    return Scaffold(
-      appBar: AppBar(title: const Text('Service job')),
-      body: current == null
-          ? const Center(child: CircularProgressIndicator())
-          : Padding(
-              padding: const EdgeInsets.all(20),
-              child: Column(
+    if (current == null) {
+      return const Scaffold(body: Center(child: CircularProgressIndicator()));
+    }
+    return VScaffold(
+      title: 'Service job',
+      children: [
+        VOverline('Job progress', icon: Icons.build_circle_outlined),
+        const SizedBox(height: 8),
+        VCard(
+          child: Row(
+            children: [
+              Expanded(child: Text('Current status', style: Theme.of(context).textTheme.titleMedium)),
+              VStatusChip(
+                current.status == JobStatus.inService ? VStatus.inProgress : VStatus.info,
+                label: current.status.wireValue,
+              ),
+            ],
+          ),
+        ),
+        const VSectionTitle('Work details'),
+        if (current.status == JobStatus.arrived)
+          VButton(
+            label: current.requiresQuote ? 'Start inspection' : 'Start service',
+            icon: Icons.play_arrow_outlined,
+            loading: busy,
+            onPressed: () => action(current.requiresQuote ? 'inspect' : 'service'),
+          ),
+        if (current.status == JobStatus.inspecting) ...[
+          VCard(
+            child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Text(
-                    'Status: ${current.status.wireValue}',
-                    style: Theme.of(context).textTheme.titleLarge,
-                  ),
-                  const SizedBox(height: 20),
-                  if (current.status == JobStatus.arrived)
-                    FilledButton(
-                      onPressed: busy
-                          ? null
-                          : () => action(
-                              current.requiresQuote ? 'inspect' : 'service',
-                            ),
-                      child: Text(
-                        current.requiresQuote
-                            ? 'Start inspection'
-                            : 'Start service',
-                      ),
-                    ),
-                  if (current.status == JobStatus.inspecting) ...[
-                    TextField(
-                      controller: description,
-                      decoration: const InputDecoration(labelText: 'Work item'),
-                    ),
-                    const SizedBox(height: 12),
-                    TextField(
-                      controller: price,
-                      keyboardType: TextInputType.number,
-                      decoration: const InputDecoration(labelText: 'Price'),
-                    ),
-                    const SizedBox(height: 12),
-                    FilledButton(
-                      onPressed: busy ? null : submitQuote,
-                      child: const Text('Send quote'),
-                    ),
-                  ],
-                  if (current.status == JobStatus.inService)
-                    FilledButton(
-                      onPressed: busy ? null : () => action('complete'),
-                      child: const Text('Complete job'),
-                    ),
+                  VField(label: 'Work item', hint: 'Describe the repair', onChanged: (value) => description.text = value),
+                  const SizedBox(height: 12),
+                  VField(label: 'Price', hint: '₹0', keyboardType: TextInputType.number, onChanged: (value) => price.text = value),
+                  const SizedBox(height: 12),
+                  VButton(label: 'Send quote', icon: Icons.send_outlined, loading: busy, onPressed: submitQuote),
                 ],
               ),
-            ),
+          ),
+        ],
+        if (current.status == JobStatus.inService)
+          VButton(label: 'Complete job', icon: Icons.check_circle_outline, loading: busy, onPressed: () => action('complete')),
+      ],
     );
   }
 }

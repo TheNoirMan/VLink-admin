@@ -41,8 +41,14 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
     final content = rows.isEmpty
         ? ListView(
             children: const [
-              SizedBox(height: 220),
-              Center(child: Text('No previous jobs yet.')),
+              SizedBox(height: 120),
+              VCard(
+                child: VEmptyState(
+                  icon: Icons.history_outlined,
+                  title: 'No previous jobs yet',
+                  message: 'Completed jobs and receipts will appear here.',
+                ),
+              ),
             ],
           )
         : ListView.separated(

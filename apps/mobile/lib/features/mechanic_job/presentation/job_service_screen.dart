@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:vlink_core/vlink_core.dart';
 import 'package:vlink_mobile/features/customer_request/data/request_repository.dart';
 
@@ -121,6 +122,10 @@ class _JobServiceScreenState extends ConsumerState<JobServiceScreen> {
     }
     return VScaffold(
       title: 'Service job',
+      actions: [
+        IconButton(tooltip: 'Call customer', onPressed: () {}, icon: const Icon(Icons.call_outlined)),
+        IconButton(tooltip: 'Open chat', onPressed: () => context.push('/job/${widget.jobId}/chat'), icon: const Icon(Icons.chat_bubble_outline)),
+      ],
       children: [
         VOverline('Job progress', icon: Icons.build_circle_outlined),
         const SizedBox(height: 8),

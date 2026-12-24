@@ -279,14 +279,19 @@ class RequestRepository {
     final controller = StreamController<LiveLocation>();
     final channel = _client
         .channel('job:$jobId', opts: const RealtimeChannelConfig(private: true))
-        .onBroadcast(event: 'loc', callback: (payload) {
-          final raw = payload['payload'];
-          final data = raw is Map
-              ? Map<String, dynamic>.from(raw)
-              : Map<String, dynamic>.from(payload);
-          final location = LiveLocation.tryParse(data);
-          if (location != null && !controller.isClosed) controller.add(location);
-        })
+        .onBroadcast(
+          event: 'loc',
+          callback: (payload) {
+            final raw = payload['payload'];
+            final data = raw is Map
+                ? Map<String, dynamic>.from(raw)
+                : Map<String, dynamic>.from(payload);
+            final location = LiveLocation.tryParse(data);
+            if (location != null && !controller.isClosed) {
+              controller.add(location);
+            }
+          },
+        )
         .subscribe();
 
     controller.onCancel = () async {

@@ -31,7 +31,6 @@ class AccountBlockedScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = VLinkLocalizations.of(context);
-    final colors = context.vlinkColors;
     return VScaffold(
       title: l10n.appTitle,
       showBack: false,

@@ -30,8 +30,9 @@ class _JobDetailScreenState extends ConsumerState<JobDetailScreen> {
   @override
   Widget build(BuildContext context) {
     final current = job;
-    if (current == null)
+    if (current == null) {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
+    }
     return VScaffold(
       title: 'Job detail',
       actions: [

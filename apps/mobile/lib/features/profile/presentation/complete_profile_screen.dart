@@ -90,6 +90,8 @@ class _CompleteProfileScreenState extends ConsumerState<CompleteProfileScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
+                      VOverline('Profile details', icon: Icons.person_outline),
+                      const SizedBox(height: 12),
                       Row(
                         children: [
                           AvatarWithFallback(
@@ -128,6 +130,8 @@ class _CompleteProfileScreenState extends ConsumerState<CompleteProfileScreen> {
                         l10n.completeProfileSubtitle,
                         style: Theme.of(context).textTheme.bodyMedium,
                       ),
+                      const SizedBox(height: 10),
+                      VStatusChip(VStatus.info, label: 'Required to continue'),
                       const SizedBox(height: 20),
                       LabeledTextField(
                         label: l10n.fullNameLabel,
@@ -154,11 +158,14 @@ class _CompleteProfileScreenState extends ConsumerState<CompleteProfileScreen> {
                       ),
                       if (_submitError != null) ...[
                         const SizedBox(height: 16),
-                        InfoCard(
+                        VCard(
                           color: colors.error.withAlpha(20),
-                          child: Text(
-                            _submitError!,
-                            style: TextStyle(color: colors.error),
+                          child: Row(
+                            children: [
+                              Icon(Icons.error_outline, color: colors.error),
+                              const SizedBox(width: 10),
+                              Expanded(child: Text(_submitError!, style: TextStyle(color: colors.error))),
+                            ],
                           ),
                         ),
                       ],

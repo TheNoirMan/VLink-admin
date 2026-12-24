@@ -171,11 +171,17 @@ class _PaymentScreenState extends ConsumerState<PaymentScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(l10n.totalBillLabel, style: Theme.of(context).textTheme.titleMedium),
+              Text(
+                l10n.totalBillLabel,
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
               const SizedBox(height: 6),
               PriceText(widget.job.finalAmount ?? 0),
               const SizedBox(height: 6),
-              Text('Total payable · no surprise charges', style: Theme.of(context).textTheme.bodyMedium),
+              Text(
+                'Total payable · no surprise charges',
+                style: Theme.of(context).textTheme.bodyMedium,
+              ),
             ],
           ),
         ),
@@ -184,54 +190,83 @@ class _PaymentScreenState extends ConsumerState<PaymentScreen> {
           VCard(
             child: Row(
               children: [
-                Icon(Icons.check_circle_outline, color: Theme.of(context).colorScheme.primary, size: 30),
+                Icon(
+                  Icons.check_circle_outline,
+                  color: Theme.of(context).colorScheme.primary,
+                  size: 30,
+                ),
                 const SizedBox(width: 12),
-                const Expanded(child: Text('Payment confirmed by VLink. No further payment is required.')),
+                const Expanded(
+                  child: Text(
+                    'Payment confirmed by VLink. No further payment is required.',
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ] else if (widget.job.mechanicReportedCash != null && widget.job.customerDeclaredAmount == null) ...[
+          const VSectionTitle('Cash check'),
+          VCard(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text('Did you pay ${VLinkFormatters.inr(widget.job.mechanicReportedCash!)} in cash?', style: Theme.of(context).textTheme.titleMedium),
+                const SizedBox(height: 8),
+                const Text('Confirm the amount you actually paid. VLink will update the payment only after the server accepts the declaration.'),
+                const SizedBox(height: 12),
+                VButton(label: 'Confirm cash amount', icon: Icons.check_circle_outline, loading: _loading, onPressed: _declareCash),
               ],
             ),
           ),
         ] else ...[
-        const VSectionTitle('Choose payment method'),
-        VCard(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              VButton(
-                label: l10n.payWithRazorpay,
-                icon: Icons.account_balance_wallet_outlined,
-                onPressed: _loading ? null : _startPayment,
-                loading: _loading,
-              ),
-              const SizedBox(height: 10),
-              VButton(
-                label: l10n.payCash,
-                icon: Icons.payments_outlined,
-                kind: VButtonKind.outline,
-                onPressed: _loading ? null : _declareCash,
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 12),
-        VStatusChip(VStatus.info, label: 'Secure · server-confirmed payment'),
-        const SizedBox(height: 8),
-        Text(
-          'Online payments are marked paid only after VLink verifies the server response. Cash remains pending until the mechanic confirms receipt.',
-          style: Theme.of(context).textTheme.bodySmall,
-        ),
-        if (_message != null) ...[
-          const SizedBox(height: 16),
+          const VSectionTitle('Choose payment method'),
           VCard(
-            child: Row(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Icon(Icons.info_outline, color: Theme.of(context).colorScheme.primary),
-                const SizedBox(width: 10),
-                Expanded(child: Text(_message!)),
+                VButton(
+                  label: l10n.payWithRazorpay,
+                  icon: Icons.account_balance_wallet_outlined,
+                  onPressed: _loading ? null : _startPayment,
+                  loading: _loading,
+                ),
+                const SizedBox(height: 10),
+                VButton(
+                  label: l10n.payCash,
+                  icon: Icons.payments_outlined,
+                  kind: VButtonKind.outline,
+                  onPressed: _loading ? null : _declareCash,
+                ),
               ],
             ),
           ),
-        ],
-        if (_loading) const Padding(padding: EdgeInsets.only(top: 16), child: LinearProgressIndicator()),
+          const SizedBox(height: 12),
+          VStatusChip(VStatus.info, label: 'Secure · server-confirmed payment'),
+          const SizedBox(height: 8),
+          Text(
+            'Online payments are marked paid only after VLink verifies the server response. Cash remains pending until the mechanic confirms receipt.',
+            style: Theme.of(context).textTheme.bodySmall,
+          ),
+          if (_message != null) ...[
+            const SizedBox(height: 16),
+            VCard(
+              child: Row(
+                children: [
+                  Icon(
+                    Icons.info_outline,
+                    color: Theme.of(context).colorScheme.primary,
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(child: Text(_message!)),
+                ],
+              ),
+            ),
+          ],
+          if (_loading)
+            const Padding(
+              padding: EdgeInsets.only(top: 16),
+              child: LinearProgressIndicator(),
+            ),
         ],
       ],
     );

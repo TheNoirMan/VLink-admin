@@ -36,13 +36,14 @@ class _AdminFinanceState extends State<AdminFinance> {
           .select()
           .order('created_at', ascending: false)
           .limit(50);
-      if (mounted)
+      if (mounted) {
         setState(() {
           fees = f.map((e) => Map<String, dynamic>.from(e)).toList();
           flags = g.map((e) => Map<String, dynamic>.from(e)).toList();
           payouts = p.map((e) => Map<String, dynamic>.from(e)).toList();
           loading = false;
         });
+      }
     } catch (_) {
       if (mounted) setState(() => loading = false);
     }
@@ -68,7 +69,12 @@ class _AdminFinanceState extends State<AdminFinance> {
                   style: Theme.of(context).textTheme.titleLarge,
                 ),
                 ...fees.map(
-                  (f) => ListTile(
+                  (f) => Card(
+                    elevation: 0,
+                    margin: const EdgeInsets.only(top: 8),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14), side: BorderSide(color: Theme.of(context).colorScheme.outlineVariant)),
+                    child: ListTile(
+                      leading: const Icon(Icons.receipt_long_outlined),
                     title: Text('₹${f['amount'] ?? 0}'),
                     subtitle: Text(f['job_id']?.toString() ?? ''),
                     trailing: TextButton(
@@ -78,6 +84,7 @@ class _AdminFinanceState extends State<AdminFinance> {
                       }),
                       child: const Text('Waive'),
                     ),
+                    ),
                   ),
                 ),
                 const Divider(),
@@ -86,7 +93,12 @@ class _AdminFinanceState extends State<AdminFinance> {
                   style: Theme.of(context).textTheme.titleLarge,
                 ),
                 ...flags.map(
-                  (f) => ListTile(
+                  (f) => Card(
+                    elevation: 0,
+                    margin: const EdgeInsets.only(top: 8),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14), side: BorderSide(color: Theme.of(context).colorScheme.outlineVariant)),
+                    child: ListTile(
+                      leading: const Icon(Icons.flag_outlined),
                     title: Text(f['flag_type'] ?? 'Flag'),
                     subtitle: Text(f['job_id']?.toString() ?? ''),
                     trailing: TextButton(
@@ -96,34 +108,44 @@ class _AdminFinanceState extends State<AdminFinance> {
                       }),
                       child: const Text('Resolve'),
                     ),
+                    ),
                   ),
                 ),
                 const Divider(),
                 Text('Payouts', style: Theme.of(context).textTheme.titleLarge),
                 ...payouts.map(
-                  (p) => ListTile(
+                  (p) => Card(
+                    elevation: 0,
+                    margin: const EdgeInsets.only(top: 8),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14), side: BorderSide(color: Theme.of(context).colorScheme.outlineVariant)),
+                    child: ListTile(
+                      leading: const Icon(Icons.payments_outlined),
                     title: Text('${p['status']} • ₹${p['amount'] ?? 0}'),
                     subtitle: Text(p['reference'] ?? ''),
                     trailing: PopupMenuButton<String>(
                       onSelected: (s) {
-                        if (s == 'approve')
+                        if (s == 'approve') {
                           rpc('admin_approve_payout', {'p_payout_id': p['id']});
-                        if (s == 'paid')
+                        }
+                        if (s == 'paid') {
                           rpc('admin_mark_payout_paid', {
                             'p_payout_id': p['id'],
                             'p_reference': 'Admin recorded',
                           });
-                        if (s == 'fail')
+                        }
+                        if (s == 'fail') {
                           rpc('admin_fail_payout', {
                             'p_payout_id': p['id'],
                             'p_reason': 'Admin review',
                           });
+                        }
                       },
                       itemBuilder: (_) => const [
                         PopupMenuItem(value: 'approve', child: Text('Approve')),
                         PopupMenuItem(value: 'paid', child: Text('Mark paid')),
                         PopupMenuItem(value: 'fail', child: Text('Fail')),
                       ],
+                    ),
                     ),
                   ),
                 ),

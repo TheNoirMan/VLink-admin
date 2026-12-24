@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart';
 import 'package:vlink_core/vlink_core.dart';
 import 'package:vlink_mobile/core/maps/mapbox_rest_service.dart';
@@ -299,6 +300,28 @@ class _TrackingScreenState extends ConsumerState<TrackingScreen> {
                           onPressed: _busy ? null : () => _transition('reject'),
                         ),
                       ],
+                      if (job.status == JobStatus.arrived)
+                        VCard(
+                          child: Row(children: [
+                            const Icon(Icons.location_on_outlined),
+                            const SizedBox(width: 10),
+                            Expanded(child: Text('Your mechanic has arrived and can begin inspection.')),
+                          ]),
+                        ),
+                      if (job.status == JobStatus.inService)
+                        VCard(
+                          child: Row(children: [
+                            const Icon(Icons.handyman_outlined),
+                            const SizedBox(width: 10),
+                            Expanded(child: Text('Service is in progress. Chat with your mechanic if you need help.')),
+                          ]),
+                        ),
+                      if (job.status == JobStatus.completed && job.paymentStatus == PaymentStatus.pending)
+                        VButton(
+                          label: 'Pay now',
+                          icon: Icons.payment_outlined,
+                          onPressed: () => context.push(AppRoutes.payment, extra: job),
+                        ),
                     ],
                     ),
                   ),

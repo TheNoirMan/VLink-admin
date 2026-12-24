@@ -232,7 +232,7 @@ class _CustomerShellState extends ConsumerState<CustomerShell> {
                   label: 'Payment required',
                   message: l10n.customerOpenFeeWarning(
                     VLinkFormatters.inr(session.openFees.first.amount),
-                  ),
+                  ) + ' · Job ${session.openFees.first.jobId.substring(0, 8)}',
                   icon: Icons.warning_amber,
                   color: colors.warning,
                 ),

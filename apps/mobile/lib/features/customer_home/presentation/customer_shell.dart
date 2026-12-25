@@ -234,7 +234,6 @@ class _CustomerShellState extends ConsumerState<CustomerShell> {
                 VLinkStatusBanner(
                   label: 'Payment required',
                   message: '${l10n.customerOpenFeeWarning(VLinkFormatters.inr(session.openFees.first.amount))} - Job ${session.openFees.first.jobId.substring(0, 8)}',
-                      ' · Job ${session.openFees.first.jobId.substring(0, 8)}',
                   icon: Icons.warning_amber,
                   color: colors.warning,
                 ),
